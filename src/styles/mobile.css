@@ -186,8 +186,7 @@
     gap: 16px;
   }
   .soft,
-  .snapshot,
-  .topic {
+  .snapshot {
     padding: 18px;
   }
   .mini-layout {
@@ -277,10 +276,6 @@
 @media (max-width: 575px) {
   .projects {
     grid-template-columns: 1fr;
-  }
-  .topic div a {
-    width: calc(50% - 6px);
-    margin: 0;
   }
   .topics {
     gap: 10px;

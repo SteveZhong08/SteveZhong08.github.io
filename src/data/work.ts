@@ -40,6 +40,12 @@ for (const item of [...projects, ...roles]) {
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const projectURL = (id: string) => base + "projects/" + id + ".html";
 export const roleURL = (id: string) => base + "experience/" + id + ".html";
+export const interestURL = (id: string) => base + "interests/" + id + ".html";
+export const topics = interests.map((topic) => ({
+  ...topic,
+  work: projects.filter((p) => p.interests.includes(topic.id)),
+  jobs: roles.filter((r) => r.interests.includes(topic.id)),
+}));
 export const graphURL = (key = "", value = "") =>
   base +
   "skills.html" +

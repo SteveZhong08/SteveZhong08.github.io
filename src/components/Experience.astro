@@ -1,6 +1,7 @@
 ---
 import { experiences, range } from "../data/experience";
-import { base, projects, graphURL, projectURL } from "../data/work";
+import { base, projects, graphURL, roleURL } from "../data/work";
+import RelatedProjects from "./RelatedProjects.astro";
 import Chips from "./Chips.astro";
 import Coursework from "./Coursework.astro";
 interface Props {
@@ -11,7 +12,11 @@ const { role, standalone } = Astro.props;
 const related = projects.filter((project) => project.roles?.includes(role.id));
 ---
 
-<article class="story experience" data-role-id={role.id}>
+<article
+  class="story experience"
+  data-role-id={role.id}
+  data-page={roleURL(role.id)}
+>
   {standalone && (
     <a class="all" href={base + "#experience"}>
       ← All experience
@@ -37,26 +42,7 @@ const related = projects.filter((project) => project.roles?.includes(role.id));
       </ul>
     </>
   )}
-  {related.length > 0 && (
-    <>
-      <h2>Related projects</h2>
-      <div class="related">
-        {related.map((p) => (
-          <a href={projectURL(p.id)} data-project={p.id}>
-            <img
-              width="800"
-              height="500"
-              src={base + p.media[0].file}
-              loading="lazy"
-              alt=""
-            />
-            <strong>{p.title} →</strong>
-            <span>{p.summary}</span>
-          </a>
-        ))}
-      </div>
-    </>
-  )}
+  <RelatedProjects projects={related} />
   <div class="caption">Skills</div>
   <Chips names={role.skills} />
   {role.id !== "education" && (

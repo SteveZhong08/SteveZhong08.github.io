@@ -11,6 +11,7 @@ export const profile = {
   github: "https://github.com/SteveZhong08",
   school: "Georgia Institute of Technology",
   degree: "B.S. in Mechanical Engineering",
+  gpa: "4.00",
   start: "2026-08",
   graduation: "2029-05",
   focus: [

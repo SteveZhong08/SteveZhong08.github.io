@@ -240,8 +240,7 @@ section {
 .social a {
   border: 1px solid color-mix(in srgb, var(--accent) 40%, white);
 }
-.social a:hover,
-.topics a[aria-expanded="true"] {
+.social a:hover {
   background: var(--accent);
   color: white;
 }
@@ -375,14 +374,6 @@ section > h2::after {
 }
 .subtitle a {
   text-decoration: underline;
-}
-.topic {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 23px 24px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
 }
 .identity {
   gap: 12px;
@@ -520,21 +511,15 @@ section > h2::after {
   width: 26px;
   border-top: 2px dashed var(--accent);
 }
-.period.ongoing,
 .period:has(+ .future) {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
-.ongoing:after {
+.period.ongoing {
+  /* Center the bar's own rounded end on the Today line. */
+  box-sizing: content-box;
+  padding-right: 6px;
   z-index: 1;
-  content: "";
-  position: absolute;
-  right: -6px;
-  width: 6px;
-  height: 6px;
-  border: 3px solid var(--accent);
-  border-radius: 50%;
-  background: white;
 }
 .experience .employer {
   color: var(--accent);
@@ -711,8 +696,7 @@ section > h2::after {
   position: relative;
   overflow: hidden;
 }
-.project img,
-.topic img {
+.project img {
   aspect-ratio: 1.6;
   object-fit: cover;
   width: 100%;
@@ -791,33 +775,19 @@ section > h2::after {
   opacity: 0.75;
   margin-top: 3px;
 }
-.topics a[aria-expanded="true"] i {
-  background: #ffffff30;
-  color: white;
+.interest-nav {
+  margin-bottom: 24px;
 }
-.topic {
-  max-width: 960px;
-  margin: 22px auto 0;
-  text-align: center;
-  font-size: 16px;
-  color: var(--body);
-}
-.topic > div {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-}
-.topic a {
-  display: inline-block;
-  margin: 5px;
+.interest-nav a {
+  padding: 6px 8px;
   font-size: 14px;
 }
-.topic div a {
-  width: 162px;
+.interest-nav a[aria-current] {
+  background: var(--accent);
+  color: white;
 }
-.topic img {
-  border-radius: 10px;
+.interest-nav a[aria-current] i {
+  color: inherit;
 }
 footer {
   text-align: center;

@@ -10,9 +10,17 @@ import Chips from "../components/Chips.astro";
 import Radial from "../components/Radial.astro";
 import Project from "../components/Project.astro";
 import Graph from "../components/Graph.astro";
-import { profile, interests, roles } from "../data/profile";
+import Interest from "../components/Interest.astro";
+import { profile } from "../data/profile";
 import { disciplines, skills, skillByName, demo, rated } from "../data/skills";
-import { projects, graphURL, projectURL, roleURL, base } from "../data/work";
+import {
+  projects,
+  graphURL,
+  projectURL,
+  topics,
+  interestURL,
+  base,
+} from "../data/work";
 const shortcuts = [
   ["briefcase", "Experience", "#experience"],
   ["tools", "Projects", "#projects"],
@@ -20,11 +28,6 @@ const shortcuts = [
   ["heart", "Interests", "#interests"],
 ];
 const top = [...skills].sort((a, b) => b.level - a.level).slice(0, 12);
-const topics = interests.map((t) => ({
-  ...t,
-  work: projects.filter((p) => p.interests.includes(t.id)),
-  jobs: roles.filter((r) => r.interests.includes(t.id)),
-}));
 function counts(p: number, r: number) {
   return [
     p && p + " project" + (p > 1 ? "s" : ""),
@@ -89,7 +92,7 @@ function counts(p: number, r: number) {
         <div class="soft focus">
           <div class="caption">My interests</div>
           {profile.focus.map(([icon, name, text, id]) => (
-            <a href={"#interest=" + id}>
+            <a href={interestURL(id)} data-interest={id} aria-haspopup="dialog">
               <i class={"round bi bi-" + icon}></i>
               <div>
                 <h3>{name}</h3>
@@ -197,36 +200,20 @@ function counts(p: number, r: number) {
       <div class="topics">
         {topics.map((t) => (
           <a
-            href={"#interest=" + t.id}
-            aria-controls={"topic-" + t.id}
-            aria-expanded="false"
+            href={interestURL(t.id)}
+            data-interest={t.id}
+            aria-haspopup="dialog"
           >
             <i class={"round bi bi-" + t.icon}></i>
             <span>
               {t.name}
-              <small>{counts(t.work.length, t.jobs.length)}</small>
+              {(t.work.length > 0 || t.jobs.length > 0) && (
+                <small>{counts(t.work.length, t.jobs.length)}</small>
+              )}
             </span>
           </a>
         ))}
       </div>
-      {topics.map((t) => (
-        <div id={"topic-" + t.id} class="topic" hidden>
-          <p>{t.description}</p>
-          <div>
-            {t.work.map((p) => (
-              <a href={projectURL(p.id)} data-project={p.id}>
-                <img src={base + p.media[0].file} alt="" loading="lazy" />
-                {p.title}
-              </a>
-            ))}
-          </div>
-          {t.jobs.map((r) => (
-            <a href={roleURL(r.id)} data-role={r.id}>
-              {r.name} →
-            </a>
-          ))}
-        </div>
-      ))}
     </section>
   </div>
   <dialog id="drawer" aria-labelledby="drawer-title">
@@ -241,6 +228,9 @@ function counts(p: number, r: number) {
     </div>
     <div class="drawer-body">
       <Graph />
+      {topics.map((topic) => (
+        <Interest topic={topic} />
+      ))}
       {experiences.map((role) => (
         <Experience role={role} />
       ))}

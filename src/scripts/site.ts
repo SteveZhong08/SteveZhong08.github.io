@@ -42,24 +42,6 @@ function updateNav() {
 addEventListener("scroll", updateNav, { passive: true });
 updateNav();
 
-function showTopic(hash: string, scroll: boolean) {
-  const id = hash.startsWith("#interest=") ? hash.slice(10) : "";
-  const selected = id && document.getElementById("topic-" + id);
-  document
-    .querySelectorAll<HTMLElement>(".topic")
-    .forEach((t) => (t.hidden = t !== selected));
-  document
-    .querySelectorAll(".topics a")
-    .forEach((a) =>
-      a.setAttribute(
-        "aria-expanded",
-        String(!!selected && a.getAttribute("aria-controls") === selected.id),
-      ),
-    );
-  if (scroll && selected)
-    document.getElementById("interests")!.scrollIntoView();
-}
-
 const body = drawer?.querySelector<HTMLElement>(".drawer-body");
 const positions = new Map<
   number,
@@ -80,7 +62,9 @@ function render(restore = false) {
   const story = stories.find(({ dataset }) =>
     dataset.roleId
       ? hash === "#role=" + dataset.roleId || hash === "#" + dataset.roleId
-      : hash === "#project=" + dataset.id,
+      : dataset.interestId
+        ? hash === "#interest=" + dataset.interestId
+        : hash === "#project=" + dataset.id,
   );
   const depth = history.state?.depth || 0;
   const previous = restore && drawer.open ? positions.get(depth) : null;
@@ -90,14 +74,7 @@ function render(restore = false) {
     drawer.querySelector("#drawer-title")!.textContent =
       story?.querySelector("h1")?.textContent || "Skill Graph";
     const permanent = drawer.querySelector<HTMLAnchorElement>(".permalink")!;
-    if (story) {
-      const { roleId, id } = story.dataset;
-      const selector = roleId
-        ? '.time-row[data-role="' + roleId + '"]'
-        : '.project[data-project="' + id + '"]';
-      permanent.href =
-        document.querySelector<HTMLAnchorElement>(selector)!.href;
-    }
+    if (story) permanent.href = story.dataset.page!;
     if (!drawer.open) drawer.showModal();
     if (graph) document.dispatchEvent(new Event("graph-open"));
     body.scrollTop = previous?.scroll || 0;
@@ -109,7 +86,6 @@ function render(restore = false) {
   if (drawer.open) drawer.close();
   if (hash === "#resume")
     document.getElementById("experience")?.scrollIntoView();
-  showTopic(hash, !previous);
   if (previous) {
     scrollTo({ top: previous.scroll, behavior: "instant" });
     previous.focus?.focus({ preventScroll: true });
@@ -132,7 +108,9 @@ function closeDrawer() {
         ? "#projects"
         : location.hash.startsWith("#skill-graph")
           ? "#skills"
-          : "#experience",
+          : location.hash.startsWith("#interest=")
+            ? "#interests"
+            : "#experience",
     );
     render();
     document.querySelector(location.hash)?.scrollIntoView();
@@ -199,14 +177,20 @@ document.addEventListener("click", (event) => {
   } else if (link.dataset.role) {
     event.preventDefault();
     openHash("#role=" + link.dataset.role);
-  } else if (link.hash.startsWith("#interest=")) {
+  } else if (link.dataset.interest) {
     event.preventDefault();
-    history.pushState(
-      {},
-      "",
-      location.hash === link.hash ? "#interests" : link.hash,
-    );
-    render();
+    const hash = "#interest=" + link.dataset.interest;
+    if (link.closest(".interest-nav")) {
+      if (location.hash === hash) return;
+      // Switching tabs keeps Close pointed at the original page or project.
+      history.replaceState(history.state, "", hash);
+      render();
+      body
+        ?.querySelector<HTMLElement>(".story:not([hidden]) [aria-current]")
+        ?.focus({ preventScroll: true });
+    } else {
+      openHash(hash);
+    }
   } else if (link.hash && document.getElementById(link.hash.slice(1))) {
     if (drawer?.open) drawer.close();
   }

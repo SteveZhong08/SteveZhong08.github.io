@@ -1,5 +1,12 @@
 ---
-import { projects, base, projectURL, graphURL, roleURL } from "../data/work";
+import {
+  projects,
+  base,
+  projectURL,
+  graphURL,
+  roleURL,
+  interestURL,
+} from "../data/work";
 import { interests, roles } from "../data/profile";
 import Chips from "./Chips.astro";
 interface Props {
@@ -12,7 +19,7 @@ const i = projects.indexOf(p);
 const linked = roles.filter((role) => p.roles?.includes(role.id));
 ---
 
-<article class="story" data-id={p.id}>
+<article class="story" data-id={p.id} data-page={projectURL(p.id)}>
   {standalone && (
     <a class="all" href={base + "#projects"}>
       ←  All projects
@@ -41,7 +48,7 @@ const linked = roles.filter((role) => p.roles?.includes(role.id));
     {interests
       .filter((t) => p.interests.includes(t.id))
       .map((t) => (
-        <a href={base + "#interest=" + t.id}>
+        <a href={interestURL(t.id)} data-interest={t.id}>
           <i class={"bi bi-" + t.icon}></i>
           {t.name}
         </a>

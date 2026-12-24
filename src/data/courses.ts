@@ -21,7 +21,7 @@ export const terms: { title: string; status: string; courses: Course[] }[] = [
       ["COE 3001", "Mechanics of Deformable Bodies", true],
       ["CS 1371", "Computing for Engineers", true],
       ["MATH 2552", "Differential Equations", true],
-      ["VIP 2601", "Vertically Integrated Project", true],
+      ["VIP 2601", "Vertically Integrated Project · Hypersonics", true],
       ["ENGL 1102", "English Composition II"],
       [
         "MUSI 3630",

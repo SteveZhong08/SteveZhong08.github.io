@@ -1,0 +1,47 @@
+---
+import { base, topics, interestURL, roleURL } from "../data/work";
+import RelatedProjects from "./RelatedProjects.astro";
+interface Props {
+  topic: (typeof topics)[number];
+  standalone?: boolean;
+}
+const { topic, standalone } = Astro.props;
+---
+
+<article
+  class="story"
+  data-interest-id={topic.id}
+  data-page={interestURL(topic.id)}
+>
+  {standalone && (
+    <a class="all" href={base + "#interests"}>
+      ← All interests
+    </a>
+  )}
+  <div class="caption">Interests</div>
+  <nav class="chips interest-nav" aria-label="Browse interests">
+    {topics.map((t) => (
+      <a
+        href={interestURL(t.id)}
+        data-interest={t.id}
+        aria-current={topic.id === t.id ? "page" : undefined}
+      >
+        <i class={"bi bi-" + t.icon}></i>
+        {t.name}
+      </a>
+    ))}
+  </nav>
+  <h1>{topic.name}</h1>
+  <p>{topic.description}</p>
+  {topic.jobs.map((role) => (
+    <a
+      class="action outline role-link"
+      href={roleURL(role.id)}
+      data-role={role.id}
+    >
+      <i class={"bi bi-" + role.icon}></i>
+      {role.name}
+    </a>
+  ))}
+  <RelatedProjects projects={topic.work} />
+</article>

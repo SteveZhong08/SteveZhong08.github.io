@@ -1,0 +1,13 @@
+---
+import { topics } from "../../data/work";
+import Interest from "../../components/Interest.astro";
+import Layout from "../../components/Layout.astro";
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { id: topic.id } }));
+}
+const topic = topics.find((topic) => topic.id === Astro.params.id)!;
+---
+
+<Layout title={topic.name} active="Interests">
+  <Interest topic={topic} standalone />
+</Layout>
