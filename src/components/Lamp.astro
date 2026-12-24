@@ -6,7 +6,8 @@ interface Props {
 const {
   media: [photo, sketch],
 } = Astro.props;
-const model = base + "images/lotus/assembly.png";
+const model = base + "images/lotus/cad.png";
+const exploded = base + "images/lotus/assembly.png";
 const views = ["Prototype", "CAD model", "Exploded view"];
 // Callouts follow the item numbers in the original SOLIDWORKS drawing.
 const parts = [
@@ -36,18 +37,35 @@ const parts = [
         <img loading="lazy" src={base + photo.file} alt={photo.caption} />
       </button>
       <div class="compare" data-view="1" hidden>
-        <svg
-          viewBox="0 24 452 310"
-          aria-label="Assembled SOLIDWORKS model"
-          role="img"
-        >
-          <image href={model} width="452" height="759" />
+        <!-- Register the pearl centers at (360, 213), with a 302-unit diameter.
+             Each source keeps its own aspect ratio and original petal geometry. -->
+        <svg viewBox="0 0 720 590" aria-hidden="true">
+          <defs>
+            <linearGradient id="reflection" x2="0" y2="1">
+              <stop stop-color="white" stop-opacity="0" />
+              <stop offset="1" stop-color="white" />
+            </linearGradient>
+          </defs>
+          <image href={model} x="-115" y="53" width="955" height="706" />
+          <rect y="493" width="720" height="97" fill="url(#reflection)" />
         </svg>
-        <img
-          loading="lazy"
-          src={base + sketch.file}
-          alt={sketch.caption}
-          draggable="false"
+        <svg class="sketch" viewBox="0 0 720 590" aria-hidden="true">
+          <image
+            href={base + sketch.file}
+            x="-67"
+            y="59"
+            width="823"
+            height="502.24"
+          />
+          <rect y="58" width="720" height="4" fill="white" />
+        </svg>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="50"
+          aria-label="Compare sketch with CAD"
         />
         <span aria-hidden="true"></span>
       </div>
@@ -59,7 +77,7 @@ const parts = [
           aria-label="Exploded CAD assembly. From the base up, eight petals surround the seed pod, LED and two pearl halves."
         >
           <defs>
-            <image id="lamp-cad" href={model} width="452" height="759" />
+            <image id="lamp-cad" href={exploded} width="452" height="759" />
             <!-- The lower half of the exported CAD sheet shows the separated assembly. -->
             <clipPath id="pearl-top">
               <path d="M100 365H350V456H302Q295 479 235 482Q177 480 168 456H100Z" />
@@ -99,10 +117,12 @@ const parts = [
     </div>
     <div class="notes">
       <div data-view="0">
-        <h3>Printed in PLA</h3>
+        <h3>From a pagoda to a lotus</h3>
         <p>
-          I built the lamp around an LED tea light. Eight red petals frame the
-          pearl, and the cutout on top forms the Chinese character for love.
+          My first sketch put a tea light in a pagoda. Zhou Dunyi’s{" "}
+          <em>On Loving the Lotus</em> inspired me to try a flower instead. Its
+          flat base suited my dorm wall, and I cut the Chinese character for
+          love into the pearl.
         </p>
         <button class="jump" data-explode>
           Explore the assembly <i class="bi bi-arrow-right"></i>
@@ -111,13 +131,18 @@ const parts = [
       <div data-view="1" hidden>
         <h3>From sketch to CAD</h3>
         <p>
-          I enlarged the pearl and curved each petal around it. Slide across to
-          compare my pencil sketch with the assembled model.
+          Drag the divider to compare my sketch with the SOLIDWORKS model. I
+          enlarged the pearl and curved the petals around it.
         </p>
-        <label>
-          <span>All CAD</span> <span>All sketch</span>
-          <input type="range" value="50" aria-label="Compare sketch with CAD" />
-        </label>
+        <button class="enlarge" aria-label="Enlarge CAD model">
+          <img
+            loading="lazy"
+            hidden
+            src={model}
+            alt="SOLIDWORKS assembly with a transparent pearl over the seed pod and eight petals."
+          />
+          View full CAD model <i class="bi bi-arrows-fullscreen"></i>
+        </button>
         <button class="enlarge" aria-label="Enlarge perspective sketch">
           <img
             loading="lazy"
@@ -153,7 +178,11 @@ const parts = [
     const range = lamp.querySelector<HTMLInputElement>("input")!;
     const split = () => {
       compare.style.setProperty("--split", range.value + "%");
-      range.setAttribute("aria-valuetext", range.value + "% sketch");
+      const percent = Math.round(range.valueAsNumber);
+      range.setAttribute(
+        "aria-valuetext",
+        percent + "% sketch, " + (100 - percent) + "% CAD",
+      );
     };
     function show(index: number) {
       views.forEach((btn, i) =>
@@ -179,19 +208,14 @@ const parts = [
       show(1);
       views[1].focus({ preventScroll: true });
     };
+    split();
     range.oninput = split;
-    function drag(e: PointerEvent) {
-      const box = compare.getBoundingClientRect();
-      range.value = String((100 * (e.clientX - box.left)) / box.width);
+    range.onkeydown = (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      range.valueAsNumber +=
+        (e.key === "ArrowRight" ? 1 : -1) * (e.shiftKey ? 10 : 1);
       split();
-    }
-    compare.onpointerdown = (e) => {
-      if (e.button !== 0) return;
-      compare.setPointerCapture(e.pointerId);
-      drag(e);
-    };
-    compare.onpointermove = (e) => {
-      if (compare.hasPointerCapture(e.pointerId)) drag(e);
     };
   }
 </script>
@@ -259,18 +283,19 @@ const parts = [
     --split: 50%;
     overflow: hidden;
   }
-  .compare img {
+  .compare .sketch {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
     background: white;
     clip-path: inset(0 calc(100% - var(--split)) 0 0);
   }
   .compare span {
     position: absolute;
+    pointer-events: none;
     left: var(--split);
+    translate: -50% 0;
     top: 0;
     bottom: 0;
     width: 2px;
@@ -284,7 +309,13 @@ const parts = [
     border-radius: 50%;
     background: var(--accent);
     color: white;
-    padding: 3px 8px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid white;
+    box-shadow: 0 2px 10px #142e5133;
+    font-size: 20px;
   }
   .notes {
     display: flex;
@@ -314,7 +345,7 @@ const parts = [
   }
   .notes a,
   .notes button {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 8px;
     font-weight: 600;
@@ -329,18 +360,41 @@ const parts = [
   .notes :is(a, button):hover {
     text-decoration: underline;
   }
-  .notes label {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    font-size: 13px;
-  }
-  input {
+  .compare input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    accent-color: var(--accent);
-    margin: 5px 0 12px;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .compare input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+    height: 100%;
+  }
+  .compare input::-moz-range-thumb {
+    width: 1px;
+    height: 100%;
+    border: 0;
+  }
+  .compare:has(input:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 3px solid var(--accent);
   }
   @media (prefers-reduced-motion: no-preference) {
+    .sketch {
+      transition: clip-path 65ms linear;
+    }
+    .compare span {
+      transition: left 65ms linear;
+    }
     @keyframes separate {
       from {
         transform: translateY(var(--lift));

@@ -3,6 +3,8 @@ id: pump-flow
 roles: [yjsp]
 title: Pump Flow Meshing
 date: "2026-09"
+period: "Fall 2026"
+contribution: Turbomachinery engineer
 context: Yellow Jacket Space Program
 summary: Practice meshes for studying how propellant flows through a pump.
 featured: false
@@ -11,10 +13,16 @@ interests: ["space"]
 media: []
 ---
 
-## My contribution
+## Problem and goal
 
-I worked through introductory STAR-CCM+ tutorials with the turbomachinery team. I prepared the geometry and generated practice meshes for pump flow analysis.
+I joined the turbomachinery team to learn how engineers study propellant flow. My first task was to turn solid pump geometry into a computational mesh.
 
-## Results
+## What I did
 
-The exercises gave me practice turning solid geometry into a mesh for a flow study.
+- I worked through introductory **STAR-CCM+** tutorials with the team.
+- I prepared the pump geometry for meshing.
+- I generated **practice meshes** for a pump flow study.
+
+## Result
+
+I completed the workflow from solid geometry to a mesh. The next step would be to check mesh quality before running a flow simulation.

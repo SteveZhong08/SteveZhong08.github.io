@@ -1043,6 +1043,41 @@ main > .story {
   font-size: 26px;
   margin-top: 32px;
 }
+.project-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 18px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.project-byline strong {
+  color: var(--accent);
+}
+.case-study {
+  margin-bottom: 28px;
+}
+.case-study ul {
+  padding-inline-start: 21px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.case-study li {
+  margin-block: 9px;
+  padding-inline-start: 4px;
+}
+.case-study li::marker {
+  color: var(--accent);
+}
+.case-study strong {
+  color: var(--navy);
+}
+.case-study p:last-child {
+  padding: 14px 18px;
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
 .action.outline {
   color: var(--accent);
   background: white;

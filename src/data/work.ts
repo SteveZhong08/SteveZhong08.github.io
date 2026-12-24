@@ -6,6 +6,7 @@ export type Project = {
   title: string;
   date: string;
   period?: string;
+  contribution?: string;
   context: string;
   summary: string;
   featured?: boolean;

@@ -4,6 +4,7 @@ roles: [frc]
 title: Cage Climbing Claw
 date: "2026"
 period: "2024–26"
+contribution: Mechanical lead
 context: FIRST Robotics · Team 5160
 summary: A passive locking claw for a robot climbing onto a swinging cage.
 featured: false
@@ -19,10 +20,16 @@ interests: ["robotics", "design"]
 media: []
 ---
 
-## My contribution
+## Problem and goal
 
-I calculated moments and designed a claw that locked onto the swinging cage as the robot engaged it.
+Our robot had to catch a swinging cage to climb. I needed a claw that would lock as the robot engaged the cage.
 
-## Results
+## What I did
 
-I helped evaluate when the team should climb and when continuing to score game pieces was worth more.
+- I used **moment calculations** to evaluate how the claw would rotate under load.
+- I modeled a **passive locking mechanism** in Onshape.
+- I compared the points available from climbing with those from continuing to score game pieces.
+
+## Result
+
+The claw locked on contact with the cage. My scoring comparison helped the team decide when to attempt the climb.

@@ -2,6 +2,8 @@
 id: pearl-lotus
 title: Lotus Pearl Wall Lamp
 date: "2026-12"
+period: "Fall 2026"
+contribution: Individual designer and fabricator
 context: Georgia Tech · ME 1670
 summary: I designed and 3D-printed a bedside lamp with eight lotus petals and a removable pearl that houses an LED.
 featured: true
@@ -20,35 +22,38 @@ skills:
 interests: ["design", "fabrication"]
 media:
   - file: images/lotus/prototype.png
-    caption: "The assembled PLA prototype with red petals and a cutout in the upper pearl."
+    caption: "The finished PLA lamp with red petals and a removable pearl."
   - file: images/lotus/sketch.jpg
-    caption: "My perspective sketch of the pearl and petal arrangement."
+    caption: "Pencil study of the pearl and eight petals."
   - file: images/lotus/joints.png
-    caption: "Early ideas for joining the parts with dowels, adhesive and friction fits."
+    caption: "Early joint sketches for the removable shell."
   - file: images/lotus/components.png
-    caption: "SOLIDWORKS models of the five part types, the mock LED and the underside of the base."
+    caption: "Five part designs and a mock LED in SOLIDWORKS."
   - file: images/lotus/base.png
-    caption: "Working drawing of the lily pad base with its eight mounting slots."
+    caption: "Eight slots locate the petals on the lily pad."
+  - file: images/lotus/seed-pod.png
+    caption: "A recessed seat holds the LED inside the seed pod."
+  - file: images/lotus/lower-shell.png
+    caption: "Section C–C shows the lower shell and its mounting lip."
   - file: images/lotus/drawing.png
-    caption: "Exploded assembly and bill of materials. I printed the prototype in PLA."
+    caption: "Assembly drawing and bill of materials."
   - file: images/lotus/slicer.jpg
-    caption: "The curved petals arranged for printing in the slicer."
+    caption: "Petal orientation on the print bed."
   - file: images/lotus/parts.png
-    caption: "The two pearl halves, lily pad, seed pod and two of the eight printed petals before assembly."
+    caption: "Printed shells, base, seed pod and two petals."
 ---
 
-## From a pagoda to a lotus
+## Problem and goal
 
-I wanted a light for my dorm wall that reflected my Chinese heritage. My first sketch was a pagoda with an LED tea light inside. A lotus gave me a flatter profile, and the broad lily pad left room on the back for Command strips.
+I wanted a bedside light for my dorm wall that reflected my Chinese heritage. The design needed a flat mounting surface, petals that fit the printer and a way to reach the LED after assembly.
 
-Zhou Dunyi’s *On Loving the Lotus* describes a flower rising clean from the mud. That image of purity stayed with me. I sketched the Earth and the Moon at the center of the flower before choosing a dragon pearl. I see the dragon chasing the pearl as a pursuit of knowledge, so I made the pearl itself glow.
+## What I did
 
-## Keeping the curve
+- I sketched a pagoda and a lotus, then chose the lotus for its broad lily pad. I placed the LED inside a **dragon pearl** to represent the pursuit of knowledge.
+- In **SOLIDWORKS**, I moved each petal’s attachment point so it would fit the print bed without losing its curve.
+- I split the pearl into **two thin shells** and added chamfers to guide the press fit. I could then open the pearl to reach the LED in the seed pod.
+- I used **GD&T** to specify base flatness and shell circularity, then printed each part separately in PLA to control color and support placement.
 
-In SOLIDWORKS, I moved the attachment point of each petal to fit the printer’s build envelope without shrinking its curve. Printing the parts separately let me choose a different orientation for each shape, plan for support removal and use several colors of PLA.
+## Result and takeaway
 
-## Making the light accessible
-
-The seed pod holds the LED. I split the thin pearl shell into two hemispheres so I could print them separately and open the lamp again. I added chamfers to guide the parts together. On the drawings I specified flatness for the lily pad, parallelism for the petal and seed pod, and circularity for the pearl.
-
-My next test would be a small section of the pearl joint. I’d open and close it repeatedly and hold the LED behind a thin sample of the same PLA to check how much light gets through before printing another full shell.
+I assembled **12 printed pieces from five part designs**. Eight petals fit around the seed pod, and the pearl opens without disturbing them. Next time, I’d test the joint on a small print and check how much light passes through the shell before printing the entire lamp.

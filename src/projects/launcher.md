@@ -4,6 +4,7 @@ roles: [frc]
 title: Robot Launcher Prototypes
 date: "2026"
 period: "2024–26"
+contribution: Mechanical lead
 context: FIRST Robotics · Team 5160
 summary: I compared exit velocity and throughput on two launchers, one with an adjustable hood and one that fired multiple balls at once.
 featured: true
@@ -20,10 +21,16 @@ interests: ["robotics", "design", "fabrication"]
 media: []
 ---
 
-## My contribution
+## Problem and goal
 
-I designed and physically tested two launchers. An adjustable hood let me change the launch angle. A wider design let the robot shoot multiple balls together.
+Our robot needed to score game pieces quickly. I wanted to see how controlling the launch angle compared with firing several balls at once.
 
-## Results
+## What I did
 
-I compared exit velocity and throughput to evaluate what each design could offer the team.
+- I designed an **adjustable hood** in Onshape to change the launch angle.
+- I built a wider launcher to fire multiple balls together.
+- I tested both prototypes and compared **exit velocity and throughput**.
+
+## Result
+
+The two prototypes demonstrated different advantages. The hood let us adjust the shot angle, while the wider launcher fired several balls in one cycle.

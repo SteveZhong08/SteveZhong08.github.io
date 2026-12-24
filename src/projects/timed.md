@@ -2,6 +2,8 @@
 id: timed
 title: TiMED Modular Pill Dispenser
 date: "2026-09"
+period: "September 2026"
+contribution: Mechanical lead · Team of four
 context: HackGT 13
 summary: I designed seven parts in 36 hours and tested the dispenser with four capsule sizes and two tablet shapes.
 featured: true
@@ -18,10 +20,16 @@ interests: ["design", "fabrication", "robotics"]
 media: []
 ---
 
-## My contribution
+## Problem and goal
 
-I led mechanical design on a four-person team during a 36-hour hackathon. I modeled seven custom parts, added magnetic connections and adjusted rotational clearances over three design iterations to reduce jamming.
+At HackGT, our team had 36 hours to build a dispenser for pills of different shapes. I needed to keep the rotating parts from jamming.
 
-## Results
+## What I did
 
-I designed for ten capsule sizes and tested four of them, along with round and parallelogram-shaped tablets. Both modules dispensed successfully in every demo.
+- I modeled **seven custom parts** in SOLIDWORKS for two modules that attach with magnets.
+- I adjusted **rotational clearances** over three design iterations.
+- I tested four of the ten capsule sizes I designed for, plus round and parallelogram-shaped tablets.
+
+## Result
+
+**Both modules dispensed successfully in every demo.** The tests covered four capsule sizes and two tablet shapes.

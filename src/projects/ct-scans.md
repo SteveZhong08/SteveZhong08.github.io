@@ -3,6 +3,7 @@ id: ct-scans
 title: CT Scan Classification
 date: "2024"
 period: "2023–24"
+contribution: Independent researcher
 context: Independent research
 summary: A Python pipeline for training and comparing image classifiers.
 featured: false
@@ -18,10 +19,16 @@ interests: ["computing"]
 media: []
 ---
 
-## My contribution
+## Problem and goal
 
-I built a Python pipeline to train and evaluate classifiers for detecting abnormalities in CT scans.
+I wanted to compare image classifiers for detecting abnormalities in CT scans. I needed a consistent way to train and evaluate each model.
 
-## Results
+## What I did
 
-I documented the methods and results in a research paper and submitted it for review.
+- I built a **Python** pipeline for the CT images.
+- I trained and evaluated **image classifiers** using the same workflow.
+- I documented the methods and results in a research paper.
+
+## Result
+
+I submitted the paper for review with the classifier comparison and the methods behind it.

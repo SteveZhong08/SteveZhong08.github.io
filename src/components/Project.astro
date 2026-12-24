@@ -20,7 +20,10 @@ const { Content } = p;
 const i = projects.indexOf(p);
 const linked = roles.filter((role) => p.roles?.includes(role.id));
 const lamp = p.id === "pearl-lotus";
-const gallery = lamp ? p.media.slice(2) : p.media;
+const gallery = lamp ? p.media.slice(1) : p.media;
+const tools = lamp
+  ? ["SOLIDWORKS", "GD&T", "FDM printing"]
+  : p.skills.slice(0, 3);
 ---
 
 <article class="story" data-id={p.id} data-page={projectURL(p.id)}>
@@ -30,15 +33,20 @@ const gallery = lamp ? p.media.slice(2) : p.media;
     </a>
   )}
   <div class="caption">
-    Project · {p.context} · {p.period ?? p.date.slice(0, 4)}
+    {p.context} · {p.period ?? p.date.slice(0, 4)}
   </div>
   <h1>{p.title}</h1>
-  <p>{p.summary}</p>
+  <div class="project-byline">
+    {p.contribution && <strong>{p.contribution}</strong>}
+    <span>{tools.join(" · ")}</span>
+  </div>
   {lamp && <Lamp media={p.media} />}
-  {lamp && <Content />}
+  <div class="case-study">
+    <Content />
+  </div>
   {gallery.length > 0 && (
     <div class:list={["gallery", { notebook: lamp }]}>
-      {lamp && <h2>Design notebook</h2>}
+      {lamp && <h2>Design process and drawings</h2>}
       {gallery.map((m, index) => (
         <figure hidden={!lamp && index !== 0}>
           <button aria-label={"Enlarge " + m.caption} class="enlarge">
@@ -86,7 +94,6 @@ const gallery = lamp ? p.media.slice(2) : p.media;
   </div>
   <div class="caption">Skills used</div>
   <Chips names={p.skills} />
-  {!lamp && <Content />}
   <div class="adjacent">
     {[projects[i - 1], projects[i + 1]].map((item, index) =>
       item ? (
