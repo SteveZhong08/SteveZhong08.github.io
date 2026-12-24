@@ -301,6 +301,12 @@
   .toolbar h3 {
     font-size: 16px;
   }
+  .collection-back {
+    padding: 0 10px;
+  }
+  .collection-back span {
+    display: none;
+  }
   .permalink {
     font-size: 12px;
   }

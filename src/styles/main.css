@@ -949,6 +949,24 @@ dialog::backdrop {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.collection-back {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+.collection-back i {
+  font-size: 18px;
+}
+.collection-back:is(:hover, :focus-visible) {
+  background: var(--active);
+}
 .permalink {
   font-size: 14px;
   margin-left: auto;

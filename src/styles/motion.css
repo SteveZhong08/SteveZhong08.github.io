@@ -125,14 +125,11 @@
       opacity: 0;
     }
   }
-  .portrait {
+  .intro-enter .portrait {
     animation: rise 0.85s 0.1s ease-out backwards;
   }
-  .facts,
-  .downloads,
-  .portrait-block .social,
-  .bio > *,
-  .invite {
+  .intro-enter
+    :where(.facts, .downloads, .portrait-block .social, .bio > *, .invite) {
     animation: arrive 0.7s ease-out backwards;
   }
   .bio h1 {
@@ -310,10 +307,9 @@
     background: white;
     position: relative;
   }
-  .gallery figure:not([hidden]),
-  .drawer-body > .collection:not([hidden]),
-  .drawer-body > .story:not([hidden]),
-  .explorer .selection {
+  .gallery figure.entered,
+  .drawer-body > [data-page].entered,
+  .explorer .selection.entered {
     animation: arrive 0.4s ease-out;
   }
   dialog,

@@ -42,21 +42,48 @@ function countUp(stats: Element) {
 }
 
 if (motion.matches && "IntersectionObserver" in window) {
+  // Remember only entrances that actually played, even across a tab refresh.
+  const storageKey = "portfolio:entrances:" + location.pathname;
+  const seen = new Set<string>();
+  try {
+    for (const key of JSON.parse(sessionStorage.getItem(storageKey) ?? "[]"))
+      seen.add(key);
+  } catch {
+    // Storage may be unavailable. In-memory tracking still works.
+  }
+  window.addEventListener("pagehide", () => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify([...seen]));
+    } catch {
+      // Leave the current page's tracking intact.
+    }
+  });
+
+  const about = document.querySelector("#about");
+  if (about && !seen.has("intro")) {
+    about.classList.add("intro-enter");
+    seen.add("intro");
+  }
+
   // Trigger after part of each element is in view. Stagger rows that arrive
   // in separate frames, as well as cards that come into view together.
-  function observe(selector: string, threshold: number) {
+  function observe(group: string, selector: string, threshold: number) {
+    const keys = new WeakMap<Element, string>();
     const observer = new IntersectionObserver(
       (entries) => {
         const siblings = new Map<Element, number>();
         for (const entry of entries) {
           const element = entry.target as HTMLElement | SVGSVGElement;
-          if (!entry.isIntersecting) element.classList.remove("entered");
-          if (
-            entry.intersectionRatio < threshold ||
-            element.classList.contains("entered")
-          ) {
+          if (element.classList.contains("entered")) {
+            // A hidden drawer would otherwise restart CSS animations on reopen.
+            if (!entry.isIntersecting) {
+              observer.unobserve(element);
+              element.classList.remove("reveal", "entered");
+            }
             continue;
           }
+          if (entry.intersectionRatio < threshold) continue;
+          seen.add(keys.get(element)!);
           const parent = element.parentElement!;
           const index = element.matches(".time-row, .breakdown a")
             ? Array.from(parent.querySelectorAll(":scope > a")).indexOf(element)
@@ -72,18 +99,27 @@ if (motion.matches && "IntersectionObserver" in window) {
       },
       { threshold: [0, threshold] },
     );
-    document.querySelectorAll(selector).forEach((target) => {
+    document.querySelectorAll(selector).forEach((target, index) => {
+      const key = group + index;
+      if (seen.has(key)) return;
+      keys.set(target, key);
       target.classList.add("reveal");
       observer.observe(target);
     });
   }
   observe(
+    "section",
     "section > h2, .shortcuts a, .degree-card, .credential, .time-row, .stats, .breakdown a, .topics a, .focus a",
     0.35,
   );
-  observe(".project, .snapshot .chips", 0.22);
-  observe(".preview", 0.55);
-  observe(".radial", 0.3);
+  observe("card", ".project, .snapshot .chips", 0.22);
+  observe("preview", ".preview", 0.55);
+  observe("graph", ".radial", 0.3);
+  observe(
+    "view",
+    ".drawer-body > [data-page], .gallery figure, .explorer .selection",
+    0.01,
+  );
 }
 
 for (const card of document.querySelectorAll<HTMLElement>(".project")) {

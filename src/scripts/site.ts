@@ -42,6 +42,8 @@ addEventListener("scroll", updateNav, { passive: true });
 updateNav();
 
 const body = drawer?.querySelector<HTMLElement>(".drawer-body");
+const collectionBack =
+  drawer?.querySelector<HTMLButtonElement>(".collection-back");
 const positions = new Map<
   number,
   { scroll: number; focus: HTMLElement | null }
@@ -72,6 +74,8 @@ function render(restore = false) {
   const depth = history.state?.depth || 0;
   const previous = restore && drawer.open ? positions.get(depth) : null;
   if (graph || story) {
+    collectionBack!.hidden =
+      !story?.dataset.id || history.state?.collectionDepth == null;
     stories.forEach((p) => (p.hidden = p !== story));
     body.querySelector<HTMLElement>(".explorer")!.hidden = !graph;
     drawer.querySelector("#drawer-title")!.textContent =
@@ -84,7 +88,8 @@ function render(restore = false) {
     if (graph) document.dispatchEvent(new Event("graph-open"));
     body.scrollTop = previous?.scroll || 0;
     (
-      previous?.focus || drawer.querySelector<HTMLButtonElement>(".close")!
+      previous?.focus ||
+      drawer.querySelector<HTMLButtonElement>("button:not([hidden])")!
     ).focus({ preventScroll: true });
     return;
   }
@@ -100,7 +105,12 @@ function openHash(hash: string) {
   remember();
   const depth = (history.state?.depth || 0) + 1;
   positions.delete(depth);
-  history.pushState({ depth }, "", hash);
+  // Keep the collection as the return point while browsing adjacent projects.
+  const collectionDepth =
+    location.hash === "#all-projects"
+      ? depth - 1
+      : history.state?.collectionDepth;
+  history.pushState({ depth, collectionDepth }, "", hash);
   render();
 }
 function closeDrawer() {
@@ -122,6 +132,10 @@ function closeDrawer() {
   }
 }
 if (drawer) {
+  collectionBack!.onclick = () => {
+    const { collectionDepth, depth } = history.state;
+    history.go(collectionDepth - depth);
+  };
   drawer.querySelector<HTMLButtonElement>(".close")!.onclick = closeDrawer;
   drawer.oncancel = (e) => {
     e.preventDefault();
