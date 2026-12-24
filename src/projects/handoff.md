@@ -9,9 +9,7 @@ summary: A transfer mechanism to carry game pieces from the intake to the scorin
 featured: false
 skills: ["Material selection", "Testing", "Mechanisms", "Prototyping"]
 interests: ["robotics", "design"]
-media:
-  - file: images/handoff.svg
-    caption: "Concept illustration. Parallel polycord loops running over a pair of shafts."
+media: []
 ---
 
 ## My contribution

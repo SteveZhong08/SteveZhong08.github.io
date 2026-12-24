@@ -15,9 +15,7 @@ skills:
     "Technical writing",
   ]
 interests: ["computing"]
-media:
-  - file: images/ct-scans.svg
-    caption: "Concept illustration. A conceptual stack of scan slices."
+media: []
 ---
 
 ## My contribution

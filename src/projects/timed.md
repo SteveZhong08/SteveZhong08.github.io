@@ -3,7 +3,7 @@ id: timed
 title: TiMED Modular Pill Dispenser
 date: "2026-09"
 context: HackGT 13
-summary: Two magnetic modules that dispense capsules and tablets of different shapes.
+summary: I designed seven parts in 36 hours and tested the dispenser with four capsule sizes and two tablet shapes.
 featured: true
 skills:
   [
@@ -15,9 +15,7 @@ skills:
     "Prototyping",
   ]
 interests: ["design", "fabrication", "robotics"]
-media:
-  - file: images/timed.svg
-    caption: "Concept illustration. Two dispensing modules and a capsule tray."
+media: []
 ---
 
 ## My contribution

@@ -8,9 +8,7 @@ summary: Practice meshes for studying how propellant flows through a pump.
 featured: false
 skills: ["STAR-CCM+", "CFD", "Meshing", "Propulsion"]
 interests: ["space"]
-media:
-  - file: images/pump-flow.svg
-    caption: "Concept illustration. An impeller and a schematic mesh across the blades."
+media: []
 ---
 
 ## My contribution

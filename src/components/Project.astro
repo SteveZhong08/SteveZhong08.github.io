@@ -19,6 +19,8 @@ const { project: p, standalone } = Astro.props;
 const { Content } = p;
 const i = projects.indexOf(p);
 const linked = roles.filter((role) => p.roles?.includes(role.id));
+const lamp = p.id === "pearl-lotus";
+const gallery = lamp ? p.media.slice(2) : p.media;
 ---
 
 <article class="story" data-id={p.id} data-page={projectURL(p.id)}>
@@ -32,7 +34,32 @@ const linked = roles.filter((role) => p.roles?.includes(role.id));
   </div>
   <h1>{p.title}</h1>
   <p>{p.summary}</p>
-  {p.id === "pearl-lotus" && <Lamp />}
+  {lamp && <Lamp media={p.media} />}
+  {lamp && <Content />}
+  {gallery.length > 0 && (
+    <div class:list={["gallery", { notebook: lamp }]}>
+      {lamp && <h2>Design notebook</h2>}
+      {gallery.map((m, index) => (
+        <figure hidden={!lamp && index !== 0}>
+          <button aria-label={"Enlarge " + m.caption} class="enlarge">
+            <img loading="lazy" src={base + m.file} alt={m.caption} />
+          </button>
+          <figcaption>{m.caption}</figcaption>
+        </figure>
+      ))}
+      {!lamp && gallery.length > 1 && (
+        <div class="gallery-controls">
+          <button aria-label="Previous image" data-step="-1">
+            ←
+          </button>
+          <span aria-live="polite">1 / {gallery.length}</span>
+          <button aria-label="Next image" data-step="1">
+            →
+          </button>
+        </div>
+      )}
+    </div>
+  )}
   {linked.map((role) => (
     <a
       class="action outline role-link"
@@ -59,34 +86,7 @@ const linked = roles.filter((role) => p.roles?.includes(role.id));
   </div>
   <div class="caption">Skills used</div>
   <Chips names={p.skills} />
-  <div class="gallery">
-    {p.media.map((m, index) => (
-      <figure hidden={index !== 0}>
-        <button aria-label="View full size" class="enlarge">
-          <img
-            loading="lazy"
-            width="800"
-            height="500"
-            src={base + m.file}
-            alt={m.caption}
-          />
-        </button>
-        <figcaption>{m.caption}</figcaption>
-      </figure>
-    ))}
-    {p.media.length > 1 && (
-      <div class="gallery-controls">
-        <button aria-label="Previous image" data-step="-1">
-          ←
-        </button>
-        <span aria-live="polite">1 / {p.media.length}</span>
-        <button aria-label="Next image" data-step="1">
-          →
-        </button>
-      </div>
-    )}
-  </div>
-  <Content />
+  {!lamp && <Content />}
   <div class="adjacent">
     {[projects[i - 1], projects[i + 1]].map((item, index) =>
       item ? (

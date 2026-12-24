@@ -1,9 +1,9 @@
 ---
 id: pearl-lotus
-title: Pearl Lotus Lamp
+title: Lotus Pearl Wall Lamp
 date: "2026-12"
 context: Georgia Tech · ME 1670
-summary: A five-part lamp designed around the fit between 3D-printed parts.
+summary: I designed and 3D-printed a bedside lamp with eight lotus petals and a removable pearl that houses an LED.
 featured: true
 skills:
   [
@@ -14,19 +14,41 @@ skills:
     "Engineering drawings",
     "Parametric modeling",
     "FDM printing",
+    "Slicer setup",
+    "Prototyping",
   ]
 interests: ["design", "fabrication"]
 media:
-  - file: images/pearl-lotus.svg
-    caption: "Concept illustration. A glowing pearl surrounded by overlapping petals."
-  - file: images/petals.svg
-    caption: "Concept illustration. A top view of the petal arrangement."
+  - file: images/lotus/prototype.png
+    caption: "The assembled PLA prototype with red petals and a cutout in the upper pearl."
+  - file: images/lotus/sketch.jpg
+    caption: "My perspective sketch of the pearl and petal arrangement."
+  - file: images/lotus/joints.png
+    caption: "Early ideas for joining the parts with dowels, adhesive and friction fits."
+  - file: images/lotus/components.png
+    caption: "SOLIDWORKS models of the five part types, the mock LED and the underside of the base."
+  - file: images/lotus/base.png
+    caption: "Working drawing of the lily pad base with its eight mounting slots."
+  - file: images/lotus/drawing.png
+    caption: "Exploded assembly and bill of materials. I printed the prototype in PLA."
+  - file: images/lotus/slicer.jpg
+    caption: "The curved petals arranged for printing in the slicer."
+  - file: images/lotus/parts.png
+    caption: "The two pearl halves, lily pad, seed pod and two of the eight printed petals before assembly."
 ---
 
-## My contribution
+## From a pagoda to a lotus
 
-I started with thumbnail sketches and built a five-part assembly in SOLIDWORKS. On the drawings, I used flatness, parallelism and perpendicularity tolerances to show how the parts should line up.
+I wanted a light for my dorm wall that reflected my Chinese heritage. My first sketch was a pagoda with an LED tea light inside. A lotus gave me a flatter profile, and the broad lily pad left room on the back for Command strips.
 
-## Results
+Zhou Dunyi’s *On Loving the Lotus* describes a flower rising clean from the mud. That image of purity stayed with me. I sketched the Earth and the Moon at the center of the flower before choosing a dragon pearl. I see the dragon chasing the pearl as a pursuit of knowledge, so I made the pearl itself glow.
 
-The first prints fit together too loosely. I revised the dimensions for the slip and friction fits, then manufactured and assembled a working lamp.
+## Keeping the curve
+
+In SOLIDWORKS, I moved the attachment point of each petal to fit the printer’s build envelope without shrinking its curve. Printing the parts separately let me choose a different orientation for each shape, plan for support removal and use several colors of PLA.
+
+## Making the light accessible
+
+The seed pod holds the LED. I split the thin pearl shell into two hemispheres so I could print them separately and open the lamp again. I added chamfers to guide the parts together. On the drawings I specified flatness for the lily pad, parallelism for the petal and seed pod, and circularity for the pearl.
+
+My next test would be a small section of the pearl joint. I’d open and close it repeatedly and hold the LED behind a thin sample of the same PLA to check how much light gets through before printing another full shell.

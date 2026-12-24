@@ -16,9 +16,7 @@ skills:
     "Design comparison",
   ]
 interests: ["robotics", "design"]
-media:
-  - file: images/climber.svg
-    caption: "Concept illustration. A hooked jaw closing around a cage bar."
+media: []
 ---
 
 ## My contribution

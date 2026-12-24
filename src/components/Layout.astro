@@ -47,7 +47,7 @@ const links = [
     </button>
     <header id="header">
       <a class="brand" href={base + "#about"}>
-        <img src={base + profile.portrait} alt="" />
+        {profile.portrait && <img src={base + profile.portrait} alt="" />}
         {profile.name}
       </a>
       <Social />
@@ -76,7 +76,9 @@ const links = [
     <footer>
       Thanks for stopping by 💌
       <p>
-        <a href={"mailto:" + profile.email + "?subject=Full%20resume%20request"}>
+        <a
+          href={"mailto:" + profile.email + "?subject=Full%20resume%20request"}
+        >
           Email me for a copy of my full résumé.
         </a>
       </p>

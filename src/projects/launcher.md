@@ -5,7 +5,7 @@ title: Robot Launcher Prototypes
 date: "2026"
 period: "2024–26"
 context: FIRST Robotics · Team 5160
-summary: Two approaches to launching game pieces, one adjustable and one built for throughput.
+summary: I compared exit velocity and throughput on two launchers, one with an adjustable hood and one that fired multiple balls at once.
 featured: true
 skills:
   [
@@ -17,9 +17,7 @@ skills:
     "Performance testing",
   ]
 interests: ["robotics", "design", "fabrication"]
-media:
-  - file: images/launcher.svg
-    caption: "Concept illustration. A ball at the exit of a wheeled launcher."
+media: []
 ---
 
 ## My contribution

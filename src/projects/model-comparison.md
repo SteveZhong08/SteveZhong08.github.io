@@ -15,9 +15,7 @@ skills:
     "Data analysis",
   ]
 interests: ["computing"]
-media:
-  - file: images/model-comparison.svg
-    caption: "Concept illustration. A schematic comparison of model curves, without patient data."
+media: []
 ---
 
 ## My contribution

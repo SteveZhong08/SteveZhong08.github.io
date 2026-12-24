@@ -1,7 +1,7 @@
 export const profile = {
   name: "Steve Zhong",
   greeting: "Hi, I’m Steve",
-  portrait: "images/portrait.svg",
+  portrait: "",
   intro: [
     "I’m a mechanical engineering student at Georgia Tech. I like figuring out how a mechanism should work, then building it to see what I missed. I’m especially interested in propulsion and the hardware that makes space exploration possible.",
     "I also enjoy robotics. What draws me in is seeing how a small change in a part can affect the way an entire assembly moves. On my FIRST team, I built launchers and a climbing claw. Away from the workbench, I play clarinet and table tennis, and I crochet.",

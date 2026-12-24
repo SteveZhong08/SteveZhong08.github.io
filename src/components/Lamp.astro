@@ -1,339 +1,388 @@
 ---
-const labels = [
-  ["Pearl", 80, 311],
-  ["Inner petals", 200, 339],
-  ["Outer petals", 292, 389],
-  ["Trim ring", 366, 317],
-  ["Base", 426, 315],
+import { base, type Project } from "../data/work";
+interface Props {
+  media: Project["media"];
+}
+const {
+  media: [photo, sketch],
+} = Astro.props;
+const model = base + "images/lotus/assembly.png";
+const views = ["Prototype", "CAD model", "Exploded view"];
+// Callouts follow the item numbers in the original SOLIDWORKS drawing.
+const parts = [
+  { name: "Lily pad base", point: "211,659", x: 56, y: 699 },
+  { name: "Lotus petals × 8", point: "122,588", x: 38, y: 561 },
+  { name: "Seed pod", point: "261,592", x: 405, y: 552 },
+  { name: "Lower hemisphere", point: "284,505", x: 405, y: 488 },
+  { name: "Upper hemisphere", point: "288,429", x: 405, y: 404 },
 ];
 ---
 
-<figure class="lamp" data-lamp>
-  <div class="lamp-controls">
-    <button aria-pressed="false" class="action">
-      <i class="bi bi-layers"></i>
-      <span>Explode view</span>
-    </button>
-    <label>
-      Drawing{" "}
-      <input type="range" value="48" aria-label="Compare drawing with render" />{" "}
-      Render
-    </label>
+<div class="lamp" data-lamp>
+  <div class="views" role="group" aria-label="Lamp views">
+    {views.map((label, i) => (
+      <button type="button" aria-pressed={i === 0}>
+        {label}
+      </button>
+    ))}
   </div>
-  <svg
-    viewBox="0 0 740 480"
-    role="img"
-    aria-label="Concept assembly of the Pearl Lotus Lamp with a pearl, inner and outer petals, trim ring and base."
-  >
-    <defs>
-      <pattern
-        id="lamp-grid"
-        width="24"
-        height="24"
-        patternUnits="userSpaceOnUse"
+  <div class="presentation">
+    <div class="stage">
+      <button
+        class="enlarge"
+        data-view="0"
+        aria-label="Enlarge the prototype photo"
       >
-        <path d="M24 0H0V24" fill="none" stroke="#c8d8e7" stroke-width="1" />
-      </pattern>
-      <radialGradient id="lamp-bg">
-        <stop stop-color="#794327" />
-        <stop offset="1" stop-color="#171827" />
-      </radialGradient>
-      <radialGradient id="lamp-orb" cx=".4" cy=".35" r=".7">
-        <stop stop-color="#fff" />
-        <stop offset=".55" stop-color="#fff6c4" />
-        <stop offset="1" stop-color="#eea544" />
-      </radialGradient>
-      <linearGradient id="lamp-trim">
-        <stop stop-color="#9f4823" />
-        <stop offset=".27" stop-color="#ffdfa0" />
-        <stop offset=".66" stop-color="#df924d" />
-        <stop offset="1" stop-color="#79311d" />
-      </linearGradient>
-      <linearGradient id="lamp-base">
-        <stop stop-color="#151627" />
-        <stop offset=".28" stop-color="#536075" />
-        <stop offset=".68" stop-color="#232537" />
-        <stop offset="1" stop-color="#080c1a" />
-      </linearGradient>
-      <linearGradient id="lamp-petal" x2=".85" y2=".4">
-        <stop stop-color="#cc6930" />
-        <stop offset=".52" stop-color="#ffcc7b" />
-        <stop offset=".88" stop-color="#fff9d5" />
-        <stop offset="1" stop-color="#fff" />
-      </linearGradient>
-      <g id="lotus">
-        <g id="part-base">
-          <path
-            fill="var(--base-fill)"
-            d="M278 310v48a92 21 0 0 0 184 0v-48Z"
-          />
-          <ellipse fill="var(--base-fill)" cx="370" cy="310" rx="92" ry="21" />
-        </g>
-        <g id="part-trim">
-          <path
-            fill="var(--trim-fill)"
-            d="M274 299v13a96 22 0 0 0 192 0v-13Z"
-          />
-          <path
-            fill="var(--trim-fill)"
-            fill-rule="evenodd"
-            d="M274 299a96 22 0 1 0 192 0a96 22 0 1 0 -192 0M303 299a67 14 0 1 0 134 0a67 14 0 1 0 -134 0"
-          />
-        </g>
-        <g id="part-outer">
-          <g
-            transform="translate(370 284) scale(1 .32)"
-            fill="var(--petal-fill)"
-            stroke-width="2"
-          >
-            {Array.from({ length: 12 }, (_, i) => (
-              <path
-                transform={`rotate(${i * 30})`}
-                d="M0 8Q-92 -88 0 -212Q88 -92 0 8Z"
+        <img loading="lazy" src={base + photo.file} alt={photo.caption} />
+      </button>
+      <div class="compare" data-view="1" hidden>
+        <svg
+          viewBox="0 24 452 310"
+          aria-label="Assembled SOLIDWORKS model"
+          role="img"
+        >
+          <image href={model} width="452" height="759" />
+        </svg>
+        <img
+          loading="lazy"
+          src={base + sketch.file}
+          alt={sketch.caption}
+          draggable="false"
+        />
+        <span aria-hidden="true"></span>
+      </div>
+      <div data-view="2" hidden>
+        <svg
+          class="exploded"
+          viewBox="0 360 452 396"
+          role="img"
+          aria-label="Exploded CAD assembly. From the base up, eight petals surround the seed pod, LED and two pearl halves."
+        >
+          <defs>
+            <image id="lamp-cad" href={model} width="452" height="759" />
+            <!-- The lower half of the exported CAD sheet shows the separated assembly. -->
+            <clipPath id="pearl-top">
+              <path d="M100 365H350V456H302Q295 479 235 482Q177 480 168 456H100Z" />
+            </clipPath>
+            <clipPath id="pearl-bottom">
+              <path d="M160 456H168Q177 480 235 482Q295 479 302 456H308V515L270 545H200L160 515Z" />
+            </clipPath>
+            <clipPath id="flower">
+              <path d="M0 515H160L200 545H270L308 515H452V759H0Z" />
+            </clipPath>
+          </defs>
+          <use href="#lamp-cad" clip-path="url(#flower)" class="flower" />
+          <use href="#lamp-cad" clip-path="url(#pearl-bottom)" class="bottom" />
+          <use href="#lamp-cad" clip-path="url(#pearl-top)" class="top" />
+          {parts.map(({ point, x, y }, i) => (
+            <g class="pin">
+              <polyline
+                points={point + " " + x + "," + y}
+                stroke="currentColor"
+                stroke-width="1.4"
               />
-            ))}
-          </g>
-        </g>
-        <g id="part-orb">
-          <circle fill="var(--orb-fill)" cx="370" cy="182" r="86" />
-        </g>
-        <g id="part-inner">
-          <g transform="translate(370 300)" fill="var(--petal-fill)">
-            {[-67, -46, -24, 0, 24, 46, 67].map((a) => (
-              <path
-                transform={`rotate(${a})`}
-                d="M0 0Q-62 -46 0 -158Q65 -41 0 0Z"
-              />
-            ))}
-          </g>
-        </g>
-      </g>
-      <clipPath id="lamp-cut">
-        <rect class="cut" width="740" height="480" />
-      </clipPath>
-    </defs>
-    <rect width="740" height="480" fill="url(#lamp-bg)" />
-    <ellipse
-      class="shadow"
-      cx="370"
-      cy="376"
-      rx="168"
-      ry="23"
-      fill="#0d0e19"
-      opacity=".5"
-    />
-    <path
-      class="guides"
-      d="M246 77V443"
-      stroke="#ffd090"
-      stroke-width="1.5"
-      stroke-dasharray="5 6"
-    />
-    <g class="render">
-      {["base", "trim", "outer", "orb", "inner"].map((part) => (
-        <use class={"piece " + part} href={"#part-" + part} />
-      ))}
-    </g>
-    <g class="blueprint" clip-path="url(#lamp-cut)">
-      <rect width="740" height="480" fill="#f4f8fc" />
-      <rect width="740" height="480" fill="url(#lamp-grid)" />
-      <path
-        d="M370 34V445M84 284H656M158 284V416M582 284V416M158 404H582"
-        stroke="#6586ac"
-        stroke-dasharray="6 6"
-      />
-      <use href="#lotus" class="drawing" />
-    </g>
-    <g class="divider">
-      <path d="M0 0V480" stroke="white" stroke-width="3" />
-      <circle cy="240" r="21" fill="#373eb9" stroke="white" stroke-width="2" />
-      <path
-        d="M-4 233l-7 7 7 7M4 233l7 7 -7 7"
-        stroke="#fff"
-        stroke-width="3"
-        fill="none"
-      />
-    </g>
-    <g class="guides">
-      {labels.map(([label, y, x], index) => (
-        <g transform={`translate(0 ${y})`}>
-          <path d={`M${x} 0H466`} stroke="#ffd79e" stroke-width="1.5" />
-          <circle cx={x} r="4" fill="#ffd79e" />
-          <text x="480" y="7" fill="#ffd79e" font-size="19">
-            0{index + 1}
-          </text>
-          <text x="518" y="8" fill="#fff" font-size="26" font-weight="600">
-            {label}
-          </text>
-        </g>
-      ))}
-    </g>
-  </svg>
-  <figcaption>
-    Concept illustration of the five-part assembly. Drag the divider to compare
-    the drawing and render.
-  </figcaption>
-</figure>
+              <circle cx={x} cy={y} r="14" fill="currentColor" />
+              <text
+                x={x}
+                y={y + 5}
+                text-anchor="middle"
+                fill="white"
+                font-size="15"
+                font-weight="700"
+              >
+                {i + 1}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </div>
+    <div class="notes">
+      <div data-view="0">
+        <h3>Printed in PLA</h3>
+        <p>
+          I built the lamp around an LED tea light. Eight red petals frame the
+          pearl, and the cutout on top forms the Chinese character for love.
+        </p>
+        <button class="jump" data-explode>
+          Explore the assembly <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+      <div data-view="1" hidden>
+        <h3>From sketch to CAD</h3>
+        <p>
+          I enlarged the pearl and curved each petal around it. Slide across to
+          compare my pencil sketch with the assembled model.
+        </p>
+        <label>
+          <span>All CAD</span> <span>All sketch</span>
+          <input type="range" value="50" aria-label="Compare sketch with CAD" />
+        </label>
+        <button class="enlarge" aria-label="Enlarge perspective sketch">
+          <img
+            loading="lazy"
+            hidden
+            src={base + sketch.file}
+            alt={sketch.caption}
+          />
+          View full sketch <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+      </div>
+      <div data-view="2" hidden>
+        <h3>12 printed pieces</h3>
+        <ol>
+          {parts.map(({ name }) => (
+            <li>{name}</li>
+          ))}
+        </ol>
+        <button class="jump" data-assemble>
+          <i class="bi bi-layers"></i> Reassemble
+        </button>
+      </div>
+      <a download href={base + "Lotus-Pearl-Wall-Lamp-Design-Report.pdf"}>
+        <i class="bi bi-download"></i> Design report (PDF)
+      </a>
+    </div>
+  </div>
+</div>
+
 <script>
   for (const lamp of document.querySelectorAll<HTMLElement>("[data-lamp]")) {
-    const button = lamp.querySelector("button")!;
-    const range = lamp.querySelector("input")!;
-    const svg = lamp.querySelector("svg")!;
+    const views = lamp.querySelectorAll<HTMLButtonElement>(".views button");
+    const compare = lamp.querySelector<HTMLElement>(".compare")!;
+    const range = lamp.querySelector<HTMLInputElement>("input")!;
     const split = () => {
-      lamp.style.setProperty("--split", range.value + "%");
-      range.setAttribute("aria-valuetext", range.value + "% drawing");
+      compare.style.setProperty("--split", range.value + "%");
+      range.setAttribute("aria-valuetext", range.value + "% sketch");
+    };
+    function show(index: number) {
+      views.forEach((btn, i) =>
+        btn.setAttribute("aria-pressed", String(i === index)),
+      );
+      lamp
+        .querySelectorAll("[data-view]")
+        .forEach((el) =>
+          el.toggleAttribute(
+            "hidden",
+            el.getAttribute("data-view") !== String(index),
+          ),
+        );
+    }
+    views.forEach((btn, index) => (btn.onclick = () => show(index)));
+    lamp.querySelector<HTMLButtonElement>("[data-explode]")!.onclick = () => {
+      show(2);
+      views[2].focus({ preventScroll: true });
+    };
+    lamp.querySelector<HTMLButtonElement>("[data-assemble]")!.onclick = () => {
+      range.value = "0";
+      split();
+      show(1);
+      views[1].focus({ preventScroll: true });
     };
     range.oninput = split;
-    split();
-    button.onclick = () => {
-      const open = lamp.classList.toggle("exploded");
-      button.setAttribute("aria-pressed", String(open));
-      button.querySelector("span")!.textContent = open
-        ? "Reassemble"
-        : "Explode view";
-      range.disabled = open;
-      lamp.querySelector("figcaption")!.textContent = open
-        ? "Concept illustration. Components are separated along the assembly axis."
-        : "Concept illustration of the five-part assembly. Drag the divider to compare the drawing and render.";
-    };
     function drag(e: PointerEvent) {
-      const box = svg.getBoundingClientRect();
-      range.value = String(
-        Math.round((100 * (e.clientX - box.left)) / box.width),
-      );
+      const box = compare.getBoundingClientRect();
+      range.value = String((100 * (e.clientX - box.left)) / box.width);
       split();
     }
-    svg.onpointerdown = (e) => {
-      if (range.disabled || e.button !== 0) return;
-      svg.setPointerCapture(e.pointerId);
+    compare.onpointerdown = (e) => {
+      if (e.button !== 0) return;
+      compare.setPointerCapture(e.pointerId);
       drag(e);
     };
-    svg.onpointermove = (e) => {
-      if (svg.hasPointerCapture(e.pointerId)) drag(e);
+    compare.onpointermove = (e) => {
+      if (compare.hasPointerCapture(e.pointerId)) drag(e);
     };
   }
 </script>
+
 <style>
   .lamp {
-    margin: 20px auto 22px;
-    max-width: clamp(520px, 81vh, 740px);
-    --split: 48%;
+    margin: 22px 0;
   }
-  .lamp-controls,
-  .lamp label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .lamp-controls {
+  .views {
+    display: inline-flex;
+    background: var(--soft);
+    padding: 4px;
+    border-radius: 12px;
     margin-bottom: 12px;
   }
-  .lamp button {
+  .views button {
+    padding: 9px 15px;
+    border-radius: 9px;
     font-size: 14px;
+    font-weight: 600;
   }
-  .lamp label {
-    font-size: 14px;
-    flex-wrap: nowrap;
-    color: var(--navy);
+  .views button[aria-pressed="false"]:hover {
+    background: var(--tint);
   }
-  .lamp input {
-    accent-color: var(--accent);
-    width: clamp(100px, 18vw, 175px);
+  .views [aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
   }
-  .lamp svg {
-    border-radius: 14px;
+  .presentation {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+  }
+  .stage {
+    display: grid;
+    place-items: center;
+    background: white;
+    min-width: 0;
+    aspect-ratio: 1764 / 1453;
     width: 100%;
-    touch-action: pan-y;
+    align-self: center;
+  }
+  .stage > * {
+    grid-area: 1/1;
+    width: 100%;
+  }
+  .stage .enlarge {
+    border-radius: 0;
+  }
+  .stage .enlarge img {
+    width: 100%;
+  }
+  .exploded {
+    width: 100%;
+    max-height: 400px;
+    color: var(--accent);
+  }
+  .compare {
+    position: relative;
     cursor: ew-resize;
+    touch-action: pan-y;
     user-select: none;
+    --split: 50%;
+    overflow: hidden;
   }
-  .lamp figcaption {
-    text-align: center;
-    margin-top: 9px;
+  .compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: white;
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
   }
-  .render {
-    --base-fill: url(#lamp-base);
-    --trim-fill: url(#lamp-trim);
-    --petal-fill: url(#lamp-petal);
-    --orb-fill: url(#lamp-orb);
-    stroke: #ffe8b9;
-    stroke-width: 0.7;
+  .compare span {
+    position: absolute;
+    left: var(--split);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
   }
-  .drawing {
-    --base-fill: #dae6f5;
-    --trim-fill: #dfeafa;
-    --orb-fill: #fff;
-    --petal-fill: #f9fcff;
-    stroke: #245580;
-    stroke-width: 1.8;
+  .compare span::after {
+    content: "↔";
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    padding: 3px 8px;
   }
-  .cut {
-    width: var(--split);
+  .notes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 18px;
+    padding: clamp(18px, 3vw, 32px);
+    background: var(--soft);
+    font-size: 15px;
   }
-  .divider {
-    transform: translateX(var(--split));
+  .notes h3 {
+    font-size: 22px;
   }
-  .guides {
-    opacity: 0;
-    transition: opacity 0.18s;
+  .lamp .notes p {
+    font-size: 16px;
+    line-height: 1.5;
   }
-  .piece {
-    transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  .notes ol {
+    padding-left: 23px;
+    line-height: 1.9;
+    margin-bottom: 10px;
   }
-  .base {
-    transform-origin: 370px 335px;
-    --lift: 91px;
+  li::marker {
+    color: var(--accent);
+    font-weight: 700;
   }
-  .trim {
-    transform-origin: 370px 304px;
-    --lift: 62px;
+  .notes a,
+  .notes button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    width: auto;
+    min-height: 32px;
   }
-  .outer {
-    transform-origin: 370px 284px;
-    --lift: 8px;
+  .notes a {
+    border-top: 1px solid var(--border);
+    width: 100%;
+    padding-top: 16px;
   }
-  .inner {
-    transform-origin: 370px 230px;
-    --lift: -30px;
+  .notes :is(a, button):hover {
+    text-decoration: underline;
   }
-  .orb {
-    transform-origin: 370px 182px;
-    --lift: -102px;
+  .notes label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 13px;
   }
-  .exploded .piece {
-    transform: translate(-124px, var(--lift)) scale(0.62);
+  input {
+    width: 100%;
+    accent-color: var(--accent);
+    margin: 5px 0 12px;
   }
-  .blueprint,
-  .divider,
-  .shadow {
-    transition: opacity 0.18s 0.58s;
-  }
-  .exploded :is(.blueprint, .divider, .shadow) {
-    transition-delay: 0s;
-    opacity: 0;
-  }
-  .exploded svg {
-    cursor: default;
-    touch-action: auto;
-  }
-  .exploded .guides {
-    opacity: 1;
-    transition-delay: 0.49s;
-  }
-  .exploded label {
-    opacity: 0.5;
-  }
-  @media (max-width: 570px) {
-    .lamp-controls {
-      justify-content: center;
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes separate {
+      from {
+        transform: translateY(var(--lift));
+        opacity: 0;
+      }
     }
-    .lamp label {
-      width: 100%;
+    .top {
+      --lift: 114px;
     }
-    .lamp input {
-      flex: 1;
+    .bottom {
+      --lift: 60px;
+    }
+    .flower {
+      --lift: -28px;
+    }
+    .pin {
+      --lift: 5px;
+    }
+    .exploded use {
+      animation: separate 0.68s cubic-bezier(0.22, 0.72, 0.25, 1);
+    }
+    .pin {
+      animation: separate 0.25s 0.45s backwards;
+    }
+  }
+  @media (max-width: 680px) {
+    .presentation {
+      grid-template-columns: 1fr;
+    }
+    .views {
+      display: flex;
+    }
+    .views button {
+      flex: 1 auto;
+      font-size: 13px;
+      padding: 9px 3px;
+    }
+    .notes {
+      gap: 10px;
+    }
+    .notes h3 {
+      font-size: 20px;
     }
   }
 </style>

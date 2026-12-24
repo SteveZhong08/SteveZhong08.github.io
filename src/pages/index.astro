@@ -46,13 +46,22 @@ function counts(p: number, r: number) {
     <section id="about">
       <div class="intro">
         <div class="portrait-block">
-          <img
-            class="portrait"
-            src={base + profile.portrait}
-            alt={profile.name}
-            width="250"
-            height="250"
-          />
+          {profile.portrait ? (
+            <img
+              class="portrait"
+              src={base + profile.portrait}
+              alt={profile.name}
+              width="250"
+              height="250"
+            />
+          ) : (
+            <span class="portrait initials" aria-hidden="true">
+              {profile.name
+                .split(" ")
+                .map((part) => part[0])
+                .join("")}
+            </span>
+          )}
           <div class="facts">
             <strong>
               Georgia Tech · Class of {profile.graduation.slice(0, 4)}
