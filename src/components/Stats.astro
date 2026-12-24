@@ -7,7 +7,8 @@ import { projects } from "../data/work";
 <div class="stats">
   {Object.entries({ skills, disciplines, roles, projects }).map(([k, v]) => (
     <span>
-      <strong>{v.length}</strong>
+      <strong data-total={v.length} aria-hidden="true">{v.length}</strong>
+      <span class="stat-value">{v.length} </span>
       {k}
     </span>
   ))}

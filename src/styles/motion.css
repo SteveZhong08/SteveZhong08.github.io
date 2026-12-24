@@ -1,0 +1,371 @@
+/* Keep navigation usable when transitions are disabled. */
+.menu span,
+.menu span::before,
+.menu span::after {
+  width: 21px;
+  height: 2px;
+  border-radius: 2px;
+  display: block;
+  background: currentColor;
+  transition:
+    transform 0.26s ease,
+    background-color 0.2s ease;
+}
+.menu span::before,
+.menu span::after {
+  content: "";
+  position: absolute;
+}
+.menu span::before {
+  transform: translateY(-7px);
+}
+.menu span::after {
+  transform: translateY(7px);
+}
+.menu-open .menu span {
+  background: transparent;
+}
+.menu-open .menu span::before {
+  transform: rotate(45deg);
+}
+.menu-open .menu span::after {
+  transform: rotate(-45deg);
+}
+.nav-marker {
+  display: none;
+}
+@media (min-width: 1200px) {
+  header nav {
+    position: relative;
+    isolation: isolate;
+  }
+  .has-marker .nav-marker {
+    display: block;
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    background: var(--active);
+    border-radius: 9px;
+    transition:
+      transform 0.32s cubic-bezier(0.2, 0.75, 0.2, 1),
+      width 0.28s ease;
+  }
+  header .has-marker a.active {
+    background: transparent;
+  }
+}
+.assembly-link {
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.stat-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.stats strong {
+  font-variant-numeric: tabular-nums;
+}
+.download {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 26px;
+    }
+  }
+  @keyframes extend {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      translate: 30px 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      scale: 0.86;
+      translate: 0 18px;
+    }
+    70% {
+      scale: 1.025;
+    }
+  }
+  @keyframes pulse {
+    from {
+      box-shadow: 0 0 0 0 var(--accent);
+      opacity: 0.65;
+    }
+    to {
+      box-shadow: 0 0 0 10px var(--accent);
+      opacity: 0;
+    }
+  }
+  .portrait {
+    animation: rise 0.85s 0.1s ease-out backwards;
+  }
+  .facts,
+  .downloads,
+  .portrait-block .social,
+  .bio > *,
+  .invite {
+    animation: arrive 0.7s ease-out backwards;
+  }
+  .bio h1 {
+    animation-delay: 0.12s;
+  }
+  .facts,
+  .bio p:first-of-type {
+    animation-delay: 0.24s;
+  }
+  .downloads,
+  .bio p + p {
+    animation-delay: 0.38s;
+  }
+  .portrait-block .social,
+  .invite {
+    animation-delay: 0.5s;
+  }
+  .reveal:not(.entered):not(:focus-within):is(.degree-card, .chips),
+  :is(.topics, .shortcuts, .focus) a.reveal:not(.entered):not(:focus-visible),
+  .time-row.reveal:not(.entered) .period,
+  .breakdown .reveal:not(.entered) .stack {
+    opacity: 0;
+  }
+  .project.reveal:not(.entered) img {
+    scale: 1.1;
+  }
+  .project.entered img {
+    transition:
+      transform 0.32s ease,
+      scale 0.85s var(--stagger) cubic-bezier(0.22, 0.75, 0.25, 1);
+  }
+  .project.entered .description {
+    animation: arrive 0.58s var(--stagger) ease-out backwards;
+  }
+  .preview.reveal:not(.entered) .mini {
+    opacity: 0.22;
+  }
+  .preview.entered .mini {
+    animation: appear 0.55s ease-out;
+  }
+  .entered:is(h2, .degree-card, .credential),
+  .topics a.entered,
+  .focus a.entered {
+    animation: arrive 0.7s var(--stagger) cubic-bezier(0.18, 0.72, 0.26, 1)
+      backwards;
+  }
+  .shortcuts .entered {
+    animation: rise 0.62s calc(0.25s + var(--stagger)) ease-out backwards;
+  }
+  .chips.entered a {
+    animation: rise 0.56s ease-out backwards;
+  }
+  .chips.entered a:nth-child(n + 4) {
+    animation-delay: 0.12s;
+  }
+  .chips.entered a:nth-child(n + 7) {
+    animation-delay: 0.24s;
+  }
+  .chips.entered a:nth-child(n + 10) {
+    animation-delay: 0.36s;
+  }
+  .time-row.entered .identity {
+    animation: slide-in 0.55s var(--stagger) ease-out backwards;
+  }
+  h2.entered::after,
+  .time-row.entered .period,
+  .breakdown .entered .stack {
+    transform-origin: left;
+    animation: extend 0.94s calc(0.12s + var(--stagger))
+      cubic-bezier(0.22, 0.75, 0.25, 1) backwards;
+  }
+  .time-row.entered .future {
+    animation-delay: calc(0.8s + var(--stagger));
+  }
+  .time-row.entered .ongoing::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 12px;
+    border-radius: 50%;
+    opacity: 0;
+    animation: pulse 1.35s calc(1.08s + var(--stagger)) ease-out 3;
+  }
+  .preview.entered .mini,
+  .radial.entered {
+    --phase: 0.35s;
+  }
+  :is(.preview.entered .mini, .radial.entered) path[data-depth] {
+    stroke-dasharray: 1;
+    animation: draw 0.64s ease-out var(--delay, 0s) backwards;
+  }
+  :is(.preview.entered .mini, .radial.entered) path[data-depth="2"] {
+    --delay: var(--phase);
+  }
+  :is(.preview.entered .mini, .radial.entered) path[data-depth="3"] {
+    --delay: calc(2 * var(--phase));
+  }
+  :is(.preview.entered .mini, .radial.entered) g {
+    animation: appear 0.46s ease-out var(--delay, 0.24s) backwards;
+  }
+  .branch {
+    --delay: 0.59s;
+  }
+  .leaf {
+    --delay: 0.96s;
+  }
+  .radial :is(g, path) {
+    transition: opacity 0.2s;
+  }
+  .download::before,
+  .download::after {
+    position: absolute;
+    content: "";
+    width: 110%;
+    aspect-ratio: 1;
+    border-radius: 43% 56% 42% 50%;
+    background: var(--navy);
+    z-index: -1;
+    transform: translate(-35%, 75%) rotate(25deg);
+    transition: transform 0.52s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .download::after {
+    right: 0;
+    transform: translate(38%, 78%) rotate(-28deg);
+  }
+  .download:hover {
+    background: transparent;
+  }
+  .download:is(:hover, :focus-visible)::before {
+    transform: translate(-30%, 10%) rotate(-40deg);
+  }
+  .download:is(:hover, :focus-visible)::after {
+    transform: translate(32%, 16%) rotate(60deg);
+  }
+  .download .bi,
+  .action .bi,
+  .round,
+  .project img {
+    transition: transform 0.32s ease;
+  }
+  .download:hover .bi {
+    transform: translateY(2px);
+  }
+  .action:hover .bi-arrow-right {
+    transform: translateX(4px);
+  }
+  .more-projects:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px var(--active);
+  }
+  .credential.entered .award {
+    animation: rise 0.65s 0.2s ease-out backwards;
+  }
+  .credential-links i {
+    display: inline-block;
+    transition: transform 0.25s ease;
+  }
+  .credential-links a:is(:hover, :focus-visible) i {
+    transform: translate(2px, -2px);
+  }
+  a:hover .round {
+    transform: rotate(-7deg) scale(1.08);
+  }
+  .social a:hover {
+    transform: translateY(-4px) scale(1.08);
+  }
+  .project:hover {
+    transform: perspective(950px) translateY(-4px) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg));
+  }
+  .project:hover img {
+    transform: scale(1.065);
+  }
+  .description {
+    background: white;
+    position: relative;
+  }
+  .gallery figure:not([hidden]),
+  .drawer-body > .collection:not([hidden]),
+  .drawer-body > .story:not([hidden]),
+  .explorer .selection {
+    animation: arrive 0.4s ease-out;
+  }
+  dialog,
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.28s ease,
+      translate 0.36s ease,
+      display 0.36s allow-discrete,
+      overlay 0.36s allow-discrete;
+  }
+  dialog {
+    translate: 0 32px;
+  }
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 1;
+    translate: none;
+  }
+  @starting-style {
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+    dialog[open] {
+      translate: 0 32px;
+    }
+  }
+  @media (max-width: 1199px) {
+    header {
+      translate: 100% 0;
+      transition:
+        translate 0.32s cubic-bezier(0.2, 0.75, 0.25, 1),
+        display 0.32s allow-discrete;
+    }
+    .menu-open header {
+      translate: none;
+      box-shadow: -10px 0 35px #142e5130;
+    }
+    .menu-open header nav a {
+      animation: slide-in 0.32s 0.07s ease-out backwards;
+    }
+    .menu-open header nav a:nth-of-type(n + 4) {
+      animation-delay: 0.13s;
+    }
+    .menu {
+      transition: right 0.32s cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+    @starting-style {
+      .menu-open header {
+        translate: 100% 0;
+      }
+    }
+  }
+}

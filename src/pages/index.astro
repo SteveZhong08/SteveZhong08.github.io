@@ -9,21 +9,24 @@ import Breakdown from "../components/Breakdown.astro";
 import Chips from "../components/Chips.astro";
 import Radial from "../components/Radial.astro";
 import Project from "../components/Project.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
 import Graph from "../components/Graph.astro";
 import Interest from "../components/Interest.astro";
 import { profile } from "../data/profile";
-import { disciplines, skills, skillByName, demo, rated } from "../data/skills";
+import { disciplines, skills, demo, rated } from "../data/skills";
 import {
   projects,
+  collectionURL,
   graphURL,
   projectURL,
   topics,
   interestURL,
   base,
 } from "../data/work";
+const featured = projects.filter((p) => p.featured);
 const shortcuts = [
-  ["briefcase", "Experience", "#experience"],
   ["tools", "Projects", "#projects"],
+  ["briefcase", "Experience", "#experience"],
   ["diagram-3", "Skill graph", graphURL()],
   ["heart", "Interests", "#interests"],
 ];
@@ -55,8 +58,9 @@ function counts(p: number, r: number) {
               Georgia Tech · Class of {profile.graduation.slice(0, 4)}
             </strong>
             <span>{profile.degree}</span>
+            <span class="gpa">GPA {profile.gpa} / 4.00</span>
           </div>
-          <div class="profile-actions">
+          <div class="downloads" role="group" aria-label="Download PDFs">
             <a
               class="download"
               href={base + "Steve-Zhong-Resume.pdf"}
@@ -66,8 +70,17 @@ function counts(p: number, r: number) {
             >
               <i class="bi bi-download"></i> Resume
             </a>
-            <Social />
+            <a
+              class="download"
+              href={base + "Steve-Zhong-Portfolio.pdf"}
+              download
+              aria-label="Download portfolio PDF"
+              title="Download portfolio (PDF)"
+            >
+              Portfolio PDF
+            </a>
           </div>
+          <Social />
         </div>
         <div class="bio">
           <h1>{profile.greeting}</h1>
@@ -88,42 +101,88 @@ function counts(p: number, r: number) {
           </a>
         ))}
       </nav>
-      <div class="panels">
-        <div class="soft focus">
-          <div class="caption">My interests</div>
-          {profile.focus.map(([icon, name, text, id]) => (
-            <a href={interestURL(id)} data-interest={id} aria-haspopup="dialog">
-              <i class={"round bi bi-" + icon}></i>
-              <div>
-                <h3>{name}</h3>
-                {text}
-              </div>
-            </a>
-          ))}
-        </div>
-        <a class="soft preview" href={graphURL()} data-graph>
-          <div class="caption">
-            Skill graph {demo && <small>Demo skills & ratings</small>}
-          </div>
-          <div class="mini-layout">
-            <Radial mini />
-            <div class="legend">
-              {disciplines.map((d) => (
-                <span>
-                  <i class="dot" style={{ background: d.color }}></i>
-                  {d.name}
-                  <b>{skills.filter((s) => s.discipline === d.name).length}</b>
-                </span>
-              ))}
-              <strong>
-                Explore the skill graph  <i class="bi bi-arrow-right"></i>
-              </strong>
-            </div>
-          </div>
-        </a>
-      </div>
     </section>
+    <section id="projects">
+      <h2>{featured.length ? "Featured Projects" : "Projects"}</h2>
+      {featured.length > 0 && featured.length < projects.length && (
+        <a
+          class="action more-projects"
+          href={collectionURL}
+          data-collection
+          aria-haspopup="dialog"
+          aria-label={`See More projects, view all ${projects.length}`}
+        >
+          See More <i class="bi bi-arrow-right"></i>
+        </a>
+      )}
+      <ProjectGrid
+        items={featured.length ? featured : projects}
+        featuredOnly={!!featured.length}
+      />
+    </section>
+    <div class="panels">
+      <div class="soft focus">
+        <div class="caption">My interests</div>
+        {profile.focus.map(([icon, name, text, id]) => (
+          <a href={interestURL(id)} data-interest={id} aria-haspopup="dialog">
+            <i class={"round bi bi-" + icon}></i>
+            <div>
+              <h3>{name}</h3>
+              {text}
+            </div>
+          </a>
+        ))}
+      </div>
+      <a class="soft preview" href={graphURL()} data-graph>
+        <div class="caption">
+          Skill graph {demo && <small>Demo skills & ratings</small>}
+        </div>
+        <div class="mini-layout">
+          <Radial mini />
+          <div class="legend">
+            {disciplines.map((d) => (
+              <span>
+                <i class="dot" style={{ background: d.color }}></i>
+                {d.name}
+                <b>{skills.filter((s) => s.discipline === d.name).length}</b>
+              </span>
+            ))}
+            <strong>
+              Explore the skill graph  <i class="bi bi-arrow-right"></i>
+            </strong>
+          </div>
+        </div>
+      </a>
+    </div>
     <Timeline />
+    <section id="certifications">
+      <h2>Certifications</h2>
+      {profile.certifications.map((cert) => {
+        const examples = projects.filter((p) => p.skills.includes(cert.skill));
+        return (
+          <article class="credential">
+            <span class="award" aria-hidden="true">
+              <i class="bi bi-award"></i>
+            </span>
+            <div>
+              <h3>
+                {cert.name} ({cert.abbreviation})
+              </h3>
+              {examples.length > 0 && (
+                <div class="credential-links">
+                  <span>Projects using {cert.skill}</span>
+                  {examples.map((p) => (
+                    <a href={projectURL(p.id)} data-project={p.id}>
+                      {p.title} <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </section>
     <section id="skills">
       <h2>Skills</h2>
       <p class="subtitle">
@@ -148,48 +207,6 @@ function counts(p: number, r: number) {
         <a class="action" data-graph href={graphURL()}>
           Explore the full skill graph <i class="bi bi-arrow-right"></i>
         </a>
-      </div>
-    </section>
-    <section id="projects">
-      <h2>Projects</h2>
-      <p class="subtitle">
-        From competition robots to class projects. Open one for the full story.
-      </p>
-      <div class="projects">
-        {projects.map((p) => (
-          <a class="project panel" href={projectURL(p.id)} data-project={p.id}>
-            <img
-              loading="lazy"
-              alt={p.media[0].caption}
-              src={base + p.media[0].file}
-              width="800"
-              height="500"
-            />
-            {p.featured && <b>Featured</b>}
-            <span class="media-count">
-              <i class="bi bi-images"></i> {p.media.length}
-            </span>
-            <div class="description">
-              <small>
-                {p.period ?? p.date.slice(0, 4)} · {p.context}
-              </small>
-              <h3>{p.title}</h3>
-              <p>{p.summary}</p>
-              <div>
-                {p.skills.slice(0, 4).map((s) => (
-                  <span>
-                    <i
-                      class="dot"
-                      style={{ background: skillByName.get(s)?.color }}
-                    ></i>
-                    {s}
-                  </span>
-                ))}
-                {p.skills.length > 4 && <strong>+{p.skills.length - 4}</strong>}
-              </div>
-            </div>
-          </a>
-        ))}
       </div>
     </section>
     <section id="interests">
@@ -228,6 +245,14 @@ function counts(p: number, r: number) {
     </div>
     <div class="drawer-body">
       <Graph />
+      <div
+        class="container collection"
+        data-page={collectionURL}
+        data-collection="All Projects"
+        hidden
+      >
+        <ProjectGrid items={projects} />
+      </div>
       {topics.map((topic) => (
         <Interest topic={topic} />
       ))}

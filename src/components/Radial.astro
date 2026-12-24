@@ -107,6 +107,8 @@ for (const [index, d] of families.entries()) {
   {nodes.map((n) => (
     <path
       d={n.path}
+      pathLength="1"
+      data-depth={n.depth}
       stroke={n.color}
       fill="none"
       stroke-linecap="round"

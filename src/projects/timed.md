@@ -4,7 +4,7 @@ title: TiMED Modular Pill Dispenser
 date: "2026-09"
 context: HackGT 13
 summary: Two magnetic modules that dispense capsules and tablets of different shapes.
-featured: false
+featured: true
 skills:
   [
     "SOLIDWORKS",

@@ -38,6 +38,7 @@ for (const item of [...projects, ...roles]) {
       throw new Error("Unknown interest: " + id);
 }
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+export const collectionURL = base + "projects.html";
 export const projectURL = (id: string) => base + "projects/" + id + ".html";
 export const roleURL = (id: string) => base + "experience/" + id + ".html";
 export const interestURL = (id: string) => base + "interests/" + id + ".html";

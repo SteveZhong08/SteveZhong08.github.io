@@ -2,7 +2,7 @@
 import { terms } from "../data/courses";
 import { profile } from "../data/profile";
 import "../styles/education.css";
-import { projectURL, projects } from "../data/work";
+import { base, projectURL, projects } from "../data/work";
 const count = terms.reduce((sum, term) => sum + term.courses.length, 0);
 const lamp = projects.find((p) => p.id === "pearl-lotus");
 ---
@@ -12,8 +12,14 @@ const lamp = projects.find((p) => p.id === "pearl-lotus");
     <strong>Cumulative GPA {profile.gpa} / 4.00</strong>
     <br />
     Faculty Honors · Fall 2026
-    <br />
-    Certified SOLIDWORKS Associate (CSWA)
+    {profile.certifications.map((cert) => (
+      <>
+        <br />
+        <a href={base + "#certifications"}>
+          {cert.name} ({cert.abbreviation})
+        </a>
+      </>
+    ))}
   </p>
   <fieldset>
     <legend>Coursework</legend>

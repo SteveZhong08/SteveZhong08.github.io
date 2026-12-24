@@ -12,7 +12,6 @@ function toggleMenu(open: boolean) {
     "aria-label",
     open ? "Close navigation" : "Open navigation",
   );
-  menu.firstElementChild!.className = open ? "bi bi-x" : "bi bi-list";
   document.querySelector("main")!.inert = open;
 }
 menu.onclick = () => toggleMenu(!document.body.classList.contains("menu-open"));
@@ -58,21 +57,27 @@ function render(restore = false) {
   if (!drawer || !body) return;
   const hash = location.hash;
   const graph = hash.startsWith("#skill-graph");
-  const stories = Array.from(body.querySelectorAll<HTMLElement>(".story"));
-  const story = stories.find(({ dataset }) =>
-    dataset.roleId
-      ? hash === "#role=" + dataset.roleId || hash === "#" + dataset.roleId
-      : dataset.interestId
-        ? hash === "#interest=" + dataset.interestId
-        : hash === "#project=" + dataset.id,
+  const stories = Array.from(
+    body.querySelectorAll<HTMLElement>(":scope > [data-page]"),
   );
+  const story = stories.find(({ dataset }) => {
+    if (dataset.collection) return hash === "#all-projects";
+    if (dataset.roleId)
+      return (
+        hash === "#role=" + dataset.roleId || hash === "#" + dataset.roleId
+      );
+    if (dataset.interestId) return hash === "#interest=" + dataset.interestId;
+    return hash === "#project=" + dataset.id;
+  });
   const depth = history.state?.depth || 0;
   const previous = restore && drawer.open ? positions.get(depth) : null;
   if (graph || story) {
     stories.forEach((p) => (p.hidden = p !== story));
     body.querySelector<HTMLElement>(".explorer")!.hidden = !graph;
     drawer.querySelector("#drawer-title")!.textContent =
-      story?.querySelector("h1")?.textContent || "Skill Graph";
+      story?.dataset.collection ||
+      story?.querySelector("h1")?.textContent ||
+      "Skill Graph";
     const permanent = drawer.querySelector<HTMLAnchorElement>(".permalink")!;
     if (story) permanent.href = story.dataset.page!;
     if (!drawer.open) drawer.showModal();
@@ -104,7 +109,7 @@ function closeDrawer() {
     history.replaceState(
       {},
       "",
-      location.hash.startsWith("#project=")
+      location.hash.startsWith("#project=") || location.hash === "#all-projects"
         ? "#projects"
         : location.hash.startsWith("#skill-graph")
           ? "#skills"
@@ -171,6 +176,9 @@ document.addEventListener("click", (event) => {
   if (link.hasAttribute("data-graph")) {
     event.preventDefault();
     openHash("#skill-graph" + link.search);
+  } else if (link.hasAttribute("data-collection")) {
+    event.preventDefault();
+    openHash("#all-projects");
   } else if (link.dataset.project) {
     event.preventDefault();
     openHash("#project=" + link.dataset.project);

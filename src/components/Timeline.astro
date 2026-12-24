@@ -79,7 +79,7 @@ const interval = (a: number, b: number) => ({
           ))}
           {start < now && (
             <span
-              class:list={["period", { ongoing: !role.end }]}
+              class:list={["period", { ongoing: end >= now }]}
               style={interval(start, Math.min(now, end))}
             ></span>
           )}

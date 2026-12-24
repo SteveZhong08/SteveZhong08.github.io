@@ -10,6 +10,9 @@
   :root {
     --offset: 0px;
   }
+  #projects {
+    scroll-margin-top: 34px;
+  }
   .container {
     max-width: 960px;
   }
@@ -104,6 +107,15 @@
   }
 }
 @media (max-width: 991px) {
+  .projects.featured {
+    gap: 14px;
+  }
+  .featured .description {
+    padding: 14px;
+  }
+  .featured .description h3 {
+    font-size: 18px;
+  }
   .container {
     max-width: 720px;
   }
@@ -148,6 +160,35 @@
   }
 }
 @media (max-width: 767px) {
+  .projects.featured {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .credential {
+    align-items: start;
+    gap: 12px;
+    padding: 16px;
+  }
+  .award {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+  .credential h3 {
+    font-size: 17px;
+  }
+  .credential-links {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #projects h2::after {
+    display: none;
+  }
+  .more-projects {
+    font-size: 14px;
+    padding: 9px 14px;
+  }
   .container {
     max-width: 540px;
   }
@@ -274,6 +315,13 @@
   }
 }
 @media (max-width: 575px) {
+  #projects h2 {
+    font-size: clamp(21px, 6.3vw, 29px);
+  }
+  .more-projects {
+    gap: 5px;
+    padding: 9px 12px;
+  }
   .projects {
     grid-template-columns: 1fr;
   }

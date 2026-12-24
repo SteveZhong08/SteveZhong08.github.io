@@ -1,0 +1,51 @@
+---
+import { base, projectURL, type Project } from "../data/work";
+import { skillByName } from "../data/skills";
+interface Props {
+  items: Project[];
+  featuredOnly?: boolean;
+}
+const { items, featuredOnly = false } = Astro.props;
+---
+
+<div class:list={["projects", { featured: featuredOnly }]}>
+  {items.map((p) => (
+    <a class="project panel" href={projectURL(p.id)} data-project={p.id}>
+      <img
+        loading="lazy"
+        alt={p.media[0].caption}
+        src={base + p.media[0].file}
+        width="800"
+        height="500"
+      />
+      {!featuredOnly && p.featured && <b>Featured</b>}
+      <span class="media-count">
+        <i class="bi bi-images"></i> {p.media.length}
+      </span>
+      <div class="description">
+        <small>
+          {p.period ?? p.date.slice(0, 4)} · {p.context}
+        </small>
+        <h3>{p.title}</h3>
+        <p>{p.summary}</p>
+        {p.id === "pearl-lotus" && (
+          <strong class="assembly-link">
+            <i class="bi bi-layers"></i> Explore the assembly →
+          </strong>
+        )}
+        <div>
+          {p.skills.slice(0, 4).map((s) => (
+            <span>
+              <i
+                class="dot"
+                style={{ background: skillByName.get(s)?.color }}
+              ></i>
+              {s}
+            </span>
+          ))}
+          {p.skills.length > 4 && <strong>+{p.skills.length - 4}</strong>}
+        </div>
+      </div>
+    </a>
+  ))}
+</div>

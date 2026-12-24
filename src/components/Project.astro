@@ -1,6 +1,7 @@
 ---
 import {
   projects,
+  collectionURL,
   base,
   projectURL,
   graphURL,
@@ -9,6 +10,7 @@ import {
 } from "../data/work";
 import { interests, roles } from "../data/profile";
 import Chips from "./Chips.astro";
+import Lamp from "./Lamp.astro";
 interface Props {
   project: (typeof projects)[number];
   standalone?: boolean;
@@ -21,7 +23,7 @@ const linked = roles.filter((role) => p.roles?.includes(role.id));
 
 <article class="story" data-id={p.id} data-page={projectURL(p.id)}>
   {standalone && (
-    <a class="all" href={base + "#projects"}>
+    <a class="all" href={collectionURL}>
       ←  All projects
     </a>
   )}
@@ -30,6 +32,7 @@ const linked = roles.filter((role) => p.roles?.includes(role.id));
   </div>
   <h1>{p.title}</h1>
   <p>{p.summary}</p>
+  {p.id === "pearl-lotus" && <Lamp />}
   {linked.map((role) => (
     <a
       class="action outline role-link"

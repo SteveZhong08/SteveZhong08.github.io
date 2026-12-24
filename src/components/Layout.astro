@@ -6,6 +6,7 @@ import "bootstrap-icons/font/bootstrap-icons.min.css";
 import "../styles/theme.css";
 import "../styles/main.css";
 import "../styles/mobile.css";
+import "../styles/motion.css";
 import { profile } from "../data/profile";
 import { base, graphURL } from "../data/work";
 import Social from "./Social.astro";
@@ -16,10 +17,11 @@ const {
 } = Astro.props;
 const links = [
   "About",
+  "Projects",
   "Experience",
+  "Certifications",
   "Skills",
   "Skill Graph",
-  "Projects",
   "Interests",
 ];
 ---
@@ -41,7 +43,7 @@ const links = [
       aria-controls="header"
       aria-expanded="false"
     >
-      <i class="bi bi-list"></i>
+      <span aria-hidden="true"></span>
     </button>
     <header id="header">
       <a class="brand" href={base + "#about"}>
@@ -50,6 +52,7 @@ const links = [
       </a>
       <Social />
       <nav aria-label="Main navigation">
+        <span class="nav-marker" aria-hidden="true"></span>
         {links.map((label) => (
           <a
             data-graph={label === "Skill Graph" && home ? "" : undefined}
@@ -90,6 +93,7 @@ const links = [
     </dialog>
     <script>
       import "../scripts/site";
+      import "../scripts/motion";
     </script>
   </body>
 </html>

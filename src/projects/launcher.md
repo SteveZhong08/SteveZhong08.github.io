@@ -6,7 +6,7 @@ date: "2026"
 period: "2024–26"
 context: FIRST Robotics · Team 5160
 summary: Two approaches to launching game pieces, one adjustable and one built for throughput.
-featured: false
+featured: true
 skills:
   [
     "Onshape",

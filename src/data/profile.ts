@@ -12,6 +12,13 @@ export const profile = {
   school: "Georgia Institute of Technology",
   degree: "B.S. in Mechanical Engineering",
   gpa: "4.00",
+  certifications: [
+    {
+      name: "Certified SOLIDWORKS Associate",
+      abbreviation: "CSWA",
+      skill: "SOLIDWORKS",
+    },
+  ],
   start: "2026-08",
   graduation: "2029-05",
   focus: [
