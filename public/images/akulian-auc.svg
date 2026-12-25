@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Change in ROC AUC after feature selection</title>
+  <desc id="desc">Compared with the full feature set, KNN improved by 6.3 percent, the average for all five models fell 2.9 percent, and logistic regression declined 6.9 percent.</desc>
+  <rect width="640" height="360" fill="white"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#1b356a">
+    <text x="26" y="46" font-size="26" font-weight="700">Change in ROC AUC</text>
+    <text x="26" y="78" font-size="20" fill="#4d6380">Reduced vs. full feature set</text>
+    <rect x="15" y="178" width="610" height="66" rx="9" fill="#f1f5ff"/>
+    <path d="M414 107V316" stroke="#788ba6" stroke-width="2"/>
+    <g font-size="20">
+      <text x="26" y="146">KNN</text>
+      <text x="26" y="218" font-weight="700">Five-model mean</text>
+      <text x="26" y="290">Logistic regression</text>
+    </g>
+    <!-- The bars use 19 units per percent change relative to the full feature set. -->
+    <path d="M415 139h119.7" stroke="#147769" stroke-width="26"/>
+    <path d="M413 211h-55.1" stroke="#3f46c6" stroke-width="26"/>
+    <path d="M413 283h-131.1" stroke="#3f46c6" stroke-width="26"/>
+    <g font-size="22" font-weight="700">
+      <text x="545" y="147" fill="#147769">+6.3%</text>
+      <text x="348" y="219" text-anchor="end">−2.9%</text>
+      <text x="272" y="291" text-anchor="end">−6.9%</text>
+    </g>
+    <text x="414" y="340" font-size="18" text-anchor="middle" fill="#4d6380">0%</text>
+  </g>
+</svg>

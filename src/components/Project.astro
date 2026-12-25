@@ -181,7 +181,12 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
       <div>
         <div class="caption">Research abstract</div>
         <h3>{p.paper.title}</h3>
-        <a class="action outline" href={base + p.paper.file} target="_blank" rel="noopener">
+        <a
+          class="action outline"
+          href={base + p.paper.file}
+          target="_blank"
+          rel="noopener"
+        >
           <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
           Read abstract (PDF)
         </a>
