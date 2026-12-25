@@ -917,7 +917,7 @@ section {
   scale: 1.28;
   transform-origin: 50% 0;
 }
-.project[data-project="timed"] .model-badge {
+.featured .project[data-project="timed"] .model-badge {
   inset: 9px auto auto 9px;
 }
 .project[data-project="timed"] img,

@@ -9,7 +9,6 @@ summary: I modeled the entire track system from scratch, including the drive, ca
 featured: true
 featuredOrder: 1
 model: models/tread.glb
-modelNote: Track model under revision for part interference.
 skills:
   [
     "SOLIDWORKS",
@@ -82,4 +81,4 @@ Our three-person team designed a robot to cross rubble and give the operator a v
 
 ## Design review and next steps
 
-I documented the **124-link track assembly** in eight engineering drawings and integrated it with the team’s robot model. I found interference between parts during the CAD review. The next step is to revise the affected parts and check clearance through a full cycle of motion.
+I documented the **124-link track assembly** in eight engineering drawings and integrated it with the team’s robot model. After spotting interference in CAD, I revised both leg adapters. I still need to check clearance through a full track cycle.
