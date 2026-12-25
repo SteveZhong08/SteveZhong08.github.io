@@ -7,8 +7,7 @@ export type Credential = {
   status: string;
   description: string;
   skill?: string;
-  icon?: string;
-  logo?: string;
+  logo: string;
   file?: string;
   // Left edge of the certificate in the supplied Coursera screenshot.
   proofX?: number;
@@ -29,6 +28,8 @@ export const cswa = {
   skill: "SOLIDWORKS",
 };
 
+const mathWorksLogo = "images/mathworks.png";
+
 const samples: Credential[] = [
   {
     id: "sample-cswp",
@@ -44,7 +45,7 @@ const samples: Credential[] = [
     id: "sample-simulink",
     issuer: "MathWorks",
     name: "Simulink Onramp",
-    icon: "diagram-3",
+    logo: mathWorksLogo,
     status: "Sample only",
     description:
       "Preview of a Simulink course entry. This example does not represent a completed course.",
@@ -62,7 +63,7 @@ export const credentials: Credential[] = [
     description:
       "Computational fluid dynamics (CFD) and the use of numerical models to study fluid flow.",
     proofX: 36,
-    icon: "wind",
+    logo: "images/siemens.svg",
     skill: "CFD",
   },
   {
@@ -72,7 +73,7 @@ export const credentials: Credential[] = [
     status: "Learning path completed",
     description:
       "Programming in MATLAB builds on the fundamentals of writing scripts, working with data and organizing code into functions.",
-    icon: "code-slash",
+    logo: mathWorksLogo,
   },
   {
     id: "matlab-onramp",
@@ -81,7 +82,7 @@ export const credentials: Credential[] = [
     status: "Course completed",
     description:
       "An introduction to MATLAB through hands-on exercises with arrays, calculations and plots.",
-    icon: "graph-up",
+    logo: mathWorksLogo,
   },
   {
     id: "export-compliance",
@@ -90,7 +91,7 @@ export const credentials: Credential[] = [
     status: "Issued September 2026 · Expires September 2029",
     description:
       "Training in export compliance for research and the handling of technical information.",
-    icon: "shield-check",
+    logo: "images/citi-program.svg",
   },
   {
     id: "r-programming",
@@ -100,7 +101,7 @@ export const credentials: Credential[] = [
     description:
       "Working with data in R, from preparing datasets to visualizing the results.",
     proofX: 613,
-    icon: "google",
+    logo: "images/google.png",
   },
   {
     id: "data-science",
@@ -110,7 +111,7 @@ export const credentials: Credential[] = [
     description:
       "An introduction to data science tools and the ways practitioners use them to answer questions with data.",
     proofX: 1189,
-    icon: "database",
+    logo: "images/ibm.svg",
   },
   ...(import.meta.env.DEV ? samples : []),
 ];

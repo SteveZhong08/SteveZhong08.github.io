@@ -198,11 +198,7 @@ function counts(p: number, r: number) {
             aria-haspopup="dialog"
           >
             <span class="award" aria-hidden="true">
-              {cert.logo ? (
-                <img src={base + cert.logo} alt="" width="48" height="48" />
-              ) : (
-                <i class={"bi bi-" + (cert.icon || "award")}></i>
-              )}
+              <img src={base + cert.logo} alt="" width="48" height="48" />
             </span>
             <div>
               <span class="issuer">

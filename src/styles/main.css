@@ -1146,9 +1146,8 @@ section {
   flex: none;
   display: grid;
   place-items: center;
-  font-size: 22px;
   border-radius: 50%;
-  width: 46px;
+  width: 54px;
   aspect-ratio: 1;
   padding: 5px;
   overflow: hidden;
@@ -1156,6 +1155,12 @@ section {
   box-shadow:
     0 0 0 1px var(--line),
     0 4px 12px var(--soft);
+}
+.award img {
+  width: 100%;
+  height: 100%;
+  max-height: 34px;
+  object-fit: contain;
 }
 #interests {
   padding-bottom: 36px;
