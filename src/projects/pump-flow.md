@@ -13,16 +13,16 @@ interests: ["space"]
 media: []
 ---
 
-## Problem and goal
+## Engineering objective
 
 I joined the turbomachinery team to learn how engineers study propellant flow. My first task was to turn solid pump geometry into a computational mesh.
 
-## What I did
+## Geometry preparation and meshing
 
 - I worked through introductory **STAR-CCM+** tutorials with the team.
 - I prepared the pump geometry for meshing.
 - I generated **practice meshes** for a pump flow study.
 
-## Result
+## Results
 
 I completed the workflow from solid geometry to a mesh. The next step would be to check mesh quality before running a flow simulation.

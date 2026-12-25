@@ -1,4 +1,5 @@
 ---
+import ProjectViews from "./ProjectViews.astro";
 import { base, type Project } from "../data/work";
 interface Props {
   media: Project["media"];
@@ -7,27 +8,29 @@ const {
   media: [photo, sketch],
 } = Astro.props;
 const model = base + "images/lotus/cad.png";
-const exploded = base + "images/lotus/assembly.png";
-const views = ["Prototype", "CAD model", "Exploded view"];
-// Callouts follow the item numbers in the original SOLIDWORKS drawing.
 const parts = [
-  { name: "Lily pad base", point: "211,659", x: 56, y: 699 },
-  { name: "Lotus petals × 8", point: "122,588", x: 38, y: 561 },
-  { name: "Seed pod", point: "261,592", x: 405, y: 552 },
-  { name: "Lower hemisphere", point: "284,505", x: 405, y: 488 },
-  { name: "Upper hemisphere", point: "288,429", x: 405, y: 404 },
+  { name: "Lily pad base", point: "254,426", x: 161, y: 472 },
+  { name: "Lotus petals × 8", point: "158,358", x: 59, y: 280 },
+  { name: "Seed pod", point: "343,324", x: 502, y: 268 },
+  { name: "Lower shell", point: "381,218", x: 502, y: 189 },
+  { name: "Upper shell", point: "382,94", x: 502, y: 58 },
 ];
 ---
 
 <div class="lamp" data-lamp>
-  <div class="views" role="group" aria-label="Lamp views">
-    {views.map((label, i) => (
-      <button type="button" aria-pressed={i === 0}>
-        {label}
-      </button>
-    ))}
-  </div>
-  <div class="presentation">
+  <ProjectViews
+    labels={["Prototype", "Sketch to CAD", "Exploded view"]}
+    title="Lamp views"
+  >
+    <a
+      aria-label="Download design report (PDF)"
+      slot="action"
+      download
+      href={base + "Lotus-Pearl-Wall-Lamp-Design-Report.pdf"}
+    >
+      <i class="bi bi-file-earmark-pdf"></i>{" "}
+      <span class="report-text">Design report</span>
+    </a>
     <div class="stage">
       <button
         class="enlarge"
@@ -72,26 +75,18 @@ const parts = [
       <div data-view="2" hidden>
         <svg
           class="exploded"
-          viewBox="0 360 452 396"
+          viewBox="0 0 600 500"
           role="img"
-          aria-label="Exploded CAD assembly. From the base up, eight petals surround the seed pod, LED and two pearl halves."
+          aria-label="Exploded CAD assembly. From the base up, eight petals surround the seed pod and two pearl halves."
         >
-          <defs>
-            <image id="lamp-cad" href={exploded} width="452" height="759" />
-            <!-- The lower half of the exported CAD sheet shows the separated assembly. -->
-            <clipPath id="pearl-top">
-              <path d="M100 365H350V456H302Q295 479 235 482Q177 480 168 456H100Z" />
-            </clipPath>
-            <clipPath id="pearl-bottom">
-              <path d="M160 456H168Q177 480 235 482Q295 479 302 456H308V515L270 545H200L160 515Z" />
-            </clipPath>
-            <clipPath id="flower">
-              <path d="M0 515H160L200 545H270L308 515H452V759H0Z" />
-            </clipPath>
-          </defs>
-          <use href="#lamp-cad" clip-path="url(#flower)" class="flower" />
-          <use href="#lamp-cad" clip-path="url(#pearl-bottom)" class="bottom" />
-          <use href="#lamp-cad" clip-path="url(#pearl-top)" class="top" />
+          {["base", "bottom", "top"].map((layer) => (
+            <image
+              class={layer}
+              href={base + "images/lotus/exploded-" + layer + ".png"}
+              width="600"
+              height="500"
+            />
+          ))}
           {parts.map(({ point, x, y }, i) => (
             <g class="pin">
               <polyline
@@ -99,13 +94,13 @@ const parts = [
                 stroke="currentColor"
                 stroke-width="1.4"
               />
-              <circle cx={x} cy={y} r="14" fill="currentColor" />
+              <circle cx={x} cy={y} r="17" fill="currentColor" />
               <text
                 x={x}
-                y={y + 5}
+                y={y + 6}
                 text-anchor="middle"
                 fill="white"
-                font-size="15"
+                font-size="18"
                 font-weight="700"
               >
                 {i + 1}
@@ -117,63 +112,39 @@ const parts = [
     </div>
     <div class="notes">
       <div data-view="0">
-        <h3>From a pagoda to a lotus</h3>
-        <p>
-          My first sketch put a tea light in a pagoda. Zhou Dunyi’s{" "}
-          <em>On Loving the Lotus</em> inspired me to try a flower instead. Its
-          flat base suited my dorm wall, and I cut the Chinese character for
-          love into the pearl.
-        </p>
-        <button class="jump" data-explode>
-          Explore the assembly <i class="bi bi-arrow-right"></i>
-        </button>
+        <span>
+          Eight printed petals surround a removable pearl that houses the LED.
+        </span>
+        <button data-select="2">See the parts →</button>
       </div>
       <div data-view="1" hidden>
-        <h3>From sketch to CAD</h3>
-        <p>
-          Drag the divider to compare my sketch with the SOLIDWORKS model. I
-          enlarged the pearl and curved the petals around it.
-        </p>
-        <button class="enlarge" aria-label="Enlarge CAD model">
-          <img
-            loading="lazy"
-            hidden
-            src={model}
-            alt="SOLIDWORKS assembly with a transparent pearl over the seed pod and eight petals."
-          />
-          View full CAD model <i class="bi bi-arrows-fullscreen"></i>
-        </button>
-        <button class="enlarge" aria-label="Enlarge perspective sketch">
-          <img
-            loading="lazy"
-            hidden
-            src={base + sketch.file}
-            alt={sketch.caption}
-          />
-          View full sketch <i class="bi bi-arrows-fullscreen"></i>
+        <span>
+          Drag the divider to compare the pencil sketch with the CAD model.
+        </span>
+        <button class="enlarge">
+          <img hidden loading="lazy" src={model} alt="Lotus CAD model" />
+          Enlarge CAD ↗
         </button>
       </div>
       <div data-view="2" hidden>
-        <h3>12 printed pieces</h3>
         <ol>
-          {parts.map(({ name }) => (
-            <li>{name}</li>
+          {parts.map(({ name }, i) => (
+            <li>
+              <b>{i + 1}</b>
+              {name}
+            </li>
           ))}
         </ol>
-        <button class="jump" data-assemble>
-          <i class="bi bi-layers"></i> Reassemble
+        <button data-select="1" data-assemble>
+          Reassemble
         </button>
       </div>
-      <a download href={base + "Lotus-Pearl-Wall-Lamp-Design-Report.pdf"}>
-        <i class="bi bi-download"></i> Design report (PDF)
-      </a>
     </div>
-  </div>
+  </ProjectViews>
 </div>
 
 <script>
   for (const lamp of document.querySelectorAll<HTMLElement>("[data-lamp]")) {
-    const views = lamp.querySelectorAll<HTMLButtonElement>(".views button");
     const compare = lamp.querySelector<HTMLElement>(".compare")!;
     const range = lamp.querySelector<HTMLInputElement>("input")!;
     const split = () => {
@@ -184,30 +155,10 @@ const parts = [
         percent + "% sketch, " + (100 - percent) + "% CAD",
       );
     };
-    function show(index: number) {
-      views.forEach((btn, i) =>
-        btn.setAttribute("aria-pressed", String(i === index)),
-      );
-      lamp
-        .querySelectorAll("[data-view]")
-        .forEach((el) =>
-          el.toggleAttribute(
-            "hidden",
-            el.getAttribute("data-view") !== String(index),
-          ),
-        );
-    }
-    views.forEach((btn, index) => (btn.onclick = () => show(index)));
-    lamp.querySelector<HTMLButtonElement>("[data-explode]")!.onclick = () => {
-      show(2);
-      views[2].focus({ preventScroll: true });
-    };
-    lamp.querySelector<HTMLButtonElement>("[data-assemble]")!.onclick = () => {
+    lamp.querySelector("[data-assemble]")!.addEventListener("click", () => {
       range.value = "0";
       split();
-      show(1);
-      views[1].focus({ preventScroll: true });
-    };
+    });
     split();
     range.oninput = split;
     range.onkeydown = (e) => {
@@ -221,59 +172,73 @@ const parts = [
 </script>
 
 <style>
-  .lamp {
-    margin: 22px 0;
-  }
-  .views {
-    display: inline-flex;
-    background: var(--soft);
-    padding: 4px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-  }
-  .views button {
-    padding: 9px 15px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 600;
-  }
-  .views button[aria-pressed="false"]:hover {
-    background: var(--tint);
-  }
-  .views [aria-pressed="true"] {
-    background: var(--accent);
-    color: white;
-  }
-  .presentation {
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1.45fr 1fr;
+  @media (max-width: 600px) {
+    .report-text {
+      display: none;
+    }
   }
   .stage {
     display: grid;
     place-items: center;
-    background: white;
-    min-width: 0;
-    aspect-ratio: 1764 / 1453;
-    width: 100%;
-    align-self: center;
+    padding: 14px 0;
   }
   .stage > * {
     grid-area: 1/1;
-    width: 100%;
-  }
-  .stage .enlarge {
-    border-radius: 0;
+    width: min(100%, 540px, max(360px, 51vh));
   }
   .stage .enlarge img {
     width: 100%;
+    border-radius: 9px;
   }
   .exploded {
     width: 100%;
-    max-height: 400px;
     color: var(--accent);
+  }
+  .notes > div,
+  .notes ol,
+  .notes li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .notes > div {
+    justify-content: center;
+    gap: 12px 22px;
+    padding: 14px 18px;
+    font-size: 14px;
+    background: var(--soft);
+  }
+  .notes button {
+    width: auto;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .notes ol {
+    margin: 0;
+    padding: 0;
+    gap: 10px 18px;
+  }
+  .notes li {
+    gap: 6px;
+  }
+  .notes b {
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+  }
+  @media (max-width: 600px) {
+    .notes ol {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      font-size: 13px;
+    }
   }
   .compare {
     position: relative;
@@ -316,49 +281,6 @@ const parts = [
     border: 2px solid white;
     box-shadow: 0 2px 10px #142e5133;
     font-size: 20px;
-  }
-  .notes {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: start;
-    gap: 18px;
-    padding: clamp(18px, 3vw, 32px);
-    background: var(--soft);
-    font-size: 15px;
-  }
-  .notes h3 {
-    font-size: 22px;
-  }
-  .lamp .notes p {
-    font-size: 16px;
-    line-height: 1.5;
-  }
-  .notes ol {
-    padding-left: 23px;
-    line-height: 1.9;
-    margin-bottom: 10px;
-  }
-  li::marker {
-    color: var(--accent);
-    font-weight: 700;
-  }
-  .notes a,
-  .notes button {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    width: auto;
-    min-height: 32px;
-  }
-  .notes a {
-    border-top: 1px solid var(--border);
-    width: 100%;
-    padding-top: 16px;
-  }
-  .notes :is(a, button):hover {
-    text-decoration: underline;
   }
   .compare input {
     appearance: none;
@@ -407,36 +329,17 @@ const parts = [
     .bottom {
       --lift: 60px;
     }
-    .flower {
+    .base {
       --lift: -28px;
     }
     .pin {
       --lift: 5px;
     }
-    .exploded use {
+    .exploded image {
       animation: separate 0.68s cubic-bezier(0.22, 0.72, 0.25, 1);
     }
     .pin {
       animation: separate 0.25s 0.45s backwards;
-    }
-  }
-  @media (max-width: 680px) {
-    .presentation {
-      grid-template-columns: 1fr;
-    }
-    .views {
-      display: flex;
-    }
-    .views button {
-      flex: 1 auto;
-      font-size: 13px;
-      padding: 9px 3px;
-    }
-    .notes {
-      gap: 10px;
-    }
-    .notes h3 {
-      font-size: 20px;
     }
   }
 </style>

@@ -1,0 +1,46 @@
+---
+interface Props {
+  labels: string[];
+  title: string;
+}
+const { labels, title } = Astro.props;
+---
+
+<div class="project-views">
+  <div class="view-bar">
+    <div class="view-buttons" role="group" aria-label={title}>
+      {labels.map((label, i) => (
+        <button type="button" aria-pressed={i === 0} data-select={i}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <slot name="action" />
+  </div>
+  <slot />
+</div>
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>(
+    ".project-views",
+  )) {
+    const buttons = group.querySelectorAll<HTMLButtonElement>(
+      ".view-buttons button",
+    );
+    for (const control of group.querySelectorAll<HTMLButtonElement>(
+      "[data-select]",
+    )) {
+      control.addEventListener("click", () => {
+        const key = control.dataset.select!;
+        group.querySelector("video")?.pause();
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.select === key)),
+        );
+        group
+          .querySelectorAll<HTMLElement>("[data-view]")
+          .forEach((el) => (el.hidden = el.dataset.view !== key));
+        if (control.hidden || !control.closest(".view-buttons"))
+          buttons[Number(key)].focus({ preventScroll: true });
+      });
+    }
+  }
+</script>

@@ -1,0 +1,289 @@
+.project-heading,
+.project-actions,
+.tag-row,
+.view-bar,
+.view-buttons,
+.view-bar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.project-heading {
+  justify-content: space-between;
+  gap: 24px;
+}
+.project-heading h1 {
+  font-size: clamp(27px, 3.1vw, 38px);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.project-role {
+  margin-top: 6px;
+  color: var(--body);
+  font-size: 15px;
+}
+.project-actions {
+  flex-shrink: 0;
+}
+.project-actions .action {
+  padding: 9px 15px;
+  min-height: 40px;
+  font-size: 14px;
+  justify-content: center;
+  gap: 7px;
+}
+.project-tags {
+  margin: 18px 0;
+  display: grid;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.tag-row {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag-row strong {
+  width: 74px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body);
+}
+.story .tag-row .chips {
+  display: contents;
+}
+.tag-row button {
+  color: var(--accent);
+  font: 600 13px var(--copy);
+  padding: 4px 6px;
+}
+.tag-row button:hover {
+  text-decoration: underline;
+}
+.tag-row:first-child:has([aria-expanded="false"]) a:nth-child(n + 4),
+.tag-row:last-child:has([aria-expanded="false"]) a:nth-child(n + 3) {
+  display: none;
+}
+.model-note {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  gap: 7px;
+  margin-top: -3px;
+}
+.project-views {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 18px 0 28px;
+  background: white;
+}
+.view-bar {
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  padding: 0 18px;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+.view-buttons {
+  gap: 22px;
+}
+.view-bar button,
+.view-bar a {
+  font: 500 14px/1.3 var(--copy);
+  min-height: 46px;
+  padding: 10px 0;
+}
+.view-bar a {
+  gap: 6px;
+}
+.view-buttons button {
+  color: var(--muted);
+  box-shadow: inset 0 -3px transparent;
+}
+.view-buttons button[aria-pressed="true"],
+.view-buttons button:hover {
+  color: var(--accent);
+  box-shadow: inset 0 -3px currentColor;
+}
+.view-buttons button:focus-visible {
+  outline-offset: -4px;
+}
+.robot-hero,
+.assembly-video {
+  text-align: center;
+}
+.robot-hero img,
+.assembly-video video {
+  display: block;
+  margin: auto;
+  width: 100%;
+  object-fit: contain;
+  height: clamp(215px, 43vh, 385px);
+}
+.robot-hero img {
+  max-width: 500px;
+  padding: 12px 0;
+}
+.assembly-video video {
+  max-width: 660px;
+}
+.robot-hero figcaption,
+.assembly-video figcaption {
+  background: var(--soft);
+  color: var(--body);
+  padding: 12px 18px;
+}
+.story[data-id] :is(.notebook, .case-study) h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font: 650 clamp(19px, 2vw, 23px)/1.25 var(--copy);
+  letter-spacing: -0.015em;
+  color: var(--navy);
+  margin: 30px 0 12px;
+}
+.story[data-id] :is(.notebook, .case-study) h2::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+  margin: 0;
+  vertical-align: baseline;
+}
+.story .case-study p,
+.story .case-study ul {
+  font-size: 16px;
+  line-height: 1.65;
+  margin-block: 10px;
+}
+.story .case-study li {
+  padding-inline-start: 6px;
+  margin-block: 10px;
+}
+.story .notebook {
+  padding: 0;
+  text-align: left;
+}
+.notebook .project-views {
+  margin-top: 0;
+  border: none;
+  border-radius: 0;
+}
+.notebook .view-bar {
+  padding: 0;
+}
+.drawing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+  padding: 18px 0 4px;
+}
+@media (min-width: 660px) {
+  .drawing-grid:has(> figure:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.drawing-grid figure {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.drawing-grid .enlarge {
+  position: relative;
+  overflow: hidden;
+  background: white;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.46;
+}
+.drawing-grid .enlarge img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  transition: transform 0.28s ease;
+}
+.drawing-grid .enlarge:is(:hover, :focus-visible) img {
+  transform: scale(1.05);
+}
+.drawing-grid .enlarge:focus-visible {
+  outline-offset: -4px;
+}
+.drawing-grid .enlarge i {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  background: #ffffffed;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  height: 30px;
+  width: 30px;
+  font-size: 13px;
+}
+.drawing-grid figcaption {
+  padding: 11px 14px 13px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--body);
+}
+@media (max-width: 850px) {
+  .project-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .project-tags {
+    margin-block: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .tag-row strong {
+    width: 100%;
+  }
+  .view-bar {
+    padding: 0 10px;
+  }
+  .view-buttons {
+    gap: 12px;
+  }
+  .view-bar button,
+  .view-bar a {
+    font-size: 13px;
+    min-height: 40px;
+  }
+  .view-bar a {
+    font-size: 12px;
+  }
+  .project-actions .action {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .project-heading h1 {
+    font-size: 27px;
+  }
+  .tag-row a {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+  .story[data-id] :is(.case-study, .notebook) h2::after {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .view-buttons {
+    gap: 8px;
+  }
+  .view-buttons button {
+    font-size: 12px;
+  }
+}

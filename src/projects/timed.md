@@ -21,16 +21,16 @@ interests: ["design", "fabrication", "robotics"]
 media: []
 ---
 
-## Problem and goal
+## Design requirements
 
 At HackGT, our team had 36 hours to build a dispenser for pills of different shapes. I needed to keep the rotating parts from jamming.
 
-## What I did
+## Prototyping and testing
 
 - I modeled **seven custom parts** in SOLIDWORKS for two modules that attach with magnets.
 - I adjusted **rotational clearances** over three design iterations.
 - I tested four of the ten capsule sizes I designed for, plus round and parallelogram-shaped tablets.
 
-## Result
+## Test results
 
 **Both modules dispensed successfully in every demo.** The tests covered four capsule sizes and two tablet shapes.

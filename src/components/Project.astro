@@ -11,6 +11,8 @@ import {
 import { interests, roles } from "../data/profile";
 import Chips from "./Chips.astro";
 import Lamp from "./Lamp.astro";
+import ProjectViews from "./ProjectViews.astro";
+import "../styles/project.css";
 interface Props {
   project: (typeof projects)[number];
   standalone?: boolean;
@@ -20,11 +22,9 @@ const { Content } = p;
 const i = projects.indexOf(p);
 const linked = roles.filter((role) => p.roles?.includes(role.id));
 const lamp = p.id === "pearl-lotus";
-const notebook = lamp || !!p.video;
-const gallery = notebook || p.model ? p.media.slice(1) : p.media;
-const tools = lamp
-  ? ["SOLIDWORKS", "GD&T", "FDM printing"]
-  : p.skills.slice(0, 3);
+const gallery = lamp || p.model || p.video ? p.media.slice(1) : p.media;
+const topics = interests.filter((t) => p.interests.includes(t.id));
+const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
 ---
 
 <article class="story" data-id={p.id} data-page={projectURL(p.id)}>
@@ -33,25 +33,103 @@ const tools = lamp
       ←  All projects
     </a>
   )}
-  <div class="caption">
-    {p.context} · {p.period ?? p.date.slice(0, 4)}
+  <div class="project-heading">
+    <div>
+      <div class="caption">
+        {p.context} · {p.period ?? p.date.slice(0, 4)}
+      </div>
+      <h1>{p.title}</h1>
+      {p.contribution && <div class="project-role">{p.contribution}</div>}
+    </div>
+    <div class="project-actions">
+      {p.model && (
+        <button
+          type="button"
+          class="action open-cad"
+          data-model={base + p.model}
+          data-title={p.title}
+          aria-haspopup="dialog"
+        >
+          <i class="bi bi-box" aria-hidden="true"></i> View in 3D
+        </button>
+      )}
+      <a class="action outline" href={graphURL("project", p.id)} data-graph>
+        <i class="bi bi-diagram-3" aria-hidden="true"></i> Skill graph
+      </a>
+    </div>
   </div>
-  <h1>{p.title}</h1>
-  <div class="project-byline">
-    {p.contribution && <strong>{p.contribution}</strong>}
-    <span>{tools.join(" · ")}</span>
-    {p.model && (
-      <button
-        type="button"
-        class="action open-cad"
-        data-model={base + p.model}
-        data-title={p.title}
-        aria-haspopup="dialog"
-      >
-        <i class="bi bi-box" aria-hidden="true"></i> View in 3D
-      </button>
-    )}
+  <div class="project-tags">
+    <div class="tag-row">
+      <strong>Skills</strong>
+      <Chips names={p.skills} />
+      {p.skills.length > 3 && (
+        <button
+          type="button"
+          aria-expanded="false"
+          data-more={"+" + (p.skills.length - 3) + " more"}
+        >
+          +{p.skills.length - 3} more
+        </button>
+      )}
+    </div>
+    <div class="tag-row">
+      <strong>Interests</strong>
+      <div class="chips">
+        {topics.map((t) => (
+          <a href={interestURL(t.id)} data-interest={t.id}>
+            <i class={"bi bi-" + t.icon}></i>
+            {t.name}
+          </a>
+        ))}
+      </div>
+      {topics.length > 2 && (
+        <button
+          type="button"
+          aria-expanded="false"
+          data-more={"+" + (topics.length - 2) + " more"}
+        >
+          +{topics.length - 2} more
+        </button>
+      )}
+    </div>
   </div>
+  {p.modelNote && (
+    <div class="model-note">
+      <i class="bi bi-info-circle"></i> {p.modelNote}
+    </div>
+  )}
+  {lamp && <Lamp media={p.media} />}
+  {p.video && (
+    <ProjectViews
+      title="Assembly views"
+      labels={["Full robot", "Track animation"]}
+    >
+      <figure data-view="0" class="robot-hero">
+        <button class="enlarge" aria-label="Enlarge full robot">
+          <img
+            loading="lazy"
+            src={base + p.media[0].file}
+            alt={p.media[0].caption}
+          />
+        </button>
+        <figcaption>{p.media[0].caption}</figcaption>
+      </figure>
+      <figure data-view="1" class="assembly-video" hidden>
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster={base + (p.media[1] ?? p.media[0]).file}
+          src={base + p.video}
+          aria-label={p.title + " assembly animation"}
+        ></video>
+        <figcaption>
+          Camera and light housing rotating into position above the track.{" "}
+          <a href={base + p.video}>Open video ↗</a>
+        </figcaption>
+      </figure>
+    </ProjectViews>
+  )}
   {p.model && !lamp && !p.video && (
     <button class="enlarge model-photo" aria-label={"Enlarge " + p.title}>
       <img
@@ -61,47 +139,29 @@ const tools = lamp
       />
     </button>
   )}
-  {lamp && <Lamp media={p.media} />}
-  {p.video && (
-    <figure class="assembly-video">
-      <video
-        controls
-        playsinline
-        preload="none"
-        poster={base + p.media[0].file}
-        src={base + p.video}
-        aria-label={p.title + " assembly animation"}
-      ></video>
-      <figcaption>
-        {p.media[0].caption} <a href={base + p.video}>Open animation ↗</a>
-      </figcaption>
-    </figure>
-  )}
   <div class="case-study">
     <Content />
   </div>
   {gallery.length > 0 && (
-    <div class:list={["gallery", { notebook }]}>
-      {notebook && <h2>Design process and drawings</h2>}
-      {gallery.map((m, index) => (
-        <figure hidden={!notebook && index !== 0}>
-          <button aria-label={"Enlarge " + m.caption} class="enlarge">
-            <img loading="lazy" src={base + m.file} alt={m.caption} />
-          </button>
-          <figcaption>{m.caption}</figcaption>
-        </figure>
-      ))}
-      {!notebook && gallery.length > 1 && (
-        <div class="gallery-controls">
-          <button aria-label="Previous image" data-step="-1">
-            ←
-          </button>
-          <span aria-live="polite">1 / {gallery.length}</span>
-          <button aria-label="Next image" data-step="1">
-            →
-          </button>
-        </div>
-      )}
+    <div class="gallery notebook">
+      <h2>Design documentation</h2>
+      <ProjectViews labels={groups} title="Image categories">
+        {groups.map((group, i) => (
+          <div class="drawing-grid" data-view={i} hidden={i !== 0}>
+            {gallery
+              .filter((m) => (m.group ?? "Gallery") === group)
+              .map((m) => (
+                <figure>
+                  <button class="enlarge" aria-label={"Enlarge " + m.caption}>
+                    <img loading="lazy" src={base + m.file} alt={m.caption} />
+                    <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                  </button>
+                  <figcaption>{m.caption}</figcaption>
+                </figure>
+              ))}
+          </div>
+        ))}
+      </ProjectViews>
     </div>
   )}
   {linked.map((role) => (
@@ -114,22 +174,6 @@ const tools = lamp
       {role.name}
     </a>
   ))}
-  <a class="action outline" href={graphURL("project", p.id)} data-graph>
-    <i class="bi bi-diagram-3"></i> Its skills in the skill graph
-  </a>
-  <div class="caption">Interests</div>
-  <div class="chips">
-    {interests
-      .filter((t) => p.interests.includes(t.id))
-      .map((t) => (
-        <a href={interestURL(t.id)} data-interest={t.id}>
-          <i class={"bi bi-" + t.icon}></i>
-          {t.name}
-        </a>
-      ))}
-  </div>
-  <div class="caption">Skills used</div>
-  <Chips names={p.skills} />
   <div class="adjacent">
     {[projects[i - 1], projects[i + 1]].map((item, index) =>
       item ? (
@@ -144,3 +188,14 @@ const tools = lamp
     )}
   </div>
 </article>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    ".tag-row button[data-more]",
+  )) {
+    button.onclick = () => {
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!expanded));
+      button.textContent = expanded ? button.dataset.more! : "Show less";
+    };
+  }
+</script>

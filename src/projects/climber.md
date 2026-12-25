@@ -20,16 +20,16 @@ interests: ["robotics", "design"]
 media: []
 ---
 
-## Problem and goal
+## Design objective
 
 Our robot had to catch a swinging cage to climb. I needed a claw that would lock as the robot engaged the cage.
 
-## What I did
+## Mechanism design
 
 - I used **moment calculations** to evaluate how the claw would rotate under load.
 - I modeled a **passive locking mechanism** in Onshape.
 - I compared the points available from climbing with those from continuing to score game pieces.
 
-## Result
+## Results
 
 The claw locked on contact with the cage. My scoring comparison helped the team decide when to attempt the climb.

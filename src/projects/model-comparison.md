@@ -20,16 +20,16 @@ interests: ["computing"]
 media: []
 ---
 
-## Problem and goal
+## Research objective
 
 Our lab wanted to predict pleural fluid culture results using fewer inputs. I led a study to measure how much predictive performance changed when we reduced the number of variables.
 
-## What I did
+## Comparison methods
 
 - I analyzed records from **1,599 patients**.
 - I compared three reduced feature sets across **five models**.
 - I used **bootstrapping** to estimate confidence intervals for the performance comparison.
 
-## Result
+## Findings
 
 One method reduced **77 candidate variables to five predictors**. Mean ROC AUC fell by 2.9% from a baseline of 0.70.

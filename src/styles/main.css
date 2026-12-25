@@ -106,7 +106,6 @@ header nav,
 .stats,
 .toolbar,
 .adjacent,
-.gallery-controls,
 .action,
 .chips a {
   display: flex;
@@ -619,8 +618,7 @@ section > h2::after {
   background: white;
 }
 .chips a:hover,
-.action.outline:hover,
-.gallery-controls button:hover {
+.action.outline:hover {
   border-color: var(--accent);
   background: var(--soft);
 }
@@ -770,12 +768,51 @@ section > h2::after {
   object-fit: cover;
   object-position: center 53%;
 }
-.project[data-project="rescue-robot"] img {
-  /* Frame the exposed track above its reflection. */
-  width: 140%;
-  max-width: none;
-  height: auto;
-  margin: 1% 0 0 -18%;
+.project[data-project="rescue-robot"] img,
+.related a[data-project="rescue-robot"] img {
+  object-fit: contain;
+}
+.featured {
+  align-items: start;
+}
+.featured .project-cover {
+  aspect-ratio: 1.45;
+}
+.featured .description {
+  padding: 14px 16px 16px;
+}
+.featured .description h3 {
+  margin: 4px 0 0;
+}
+.featured .description small {
+  display: block;
+  min-height: 1.5em;
+}
+.featured .description .quick-look {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+  margin: 0;
+  font-size: 14px;
+}
+.quick-look > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.featured .quick-look p {
+  margin: 10px 0 4px;
+}
+.featured .quick-look strong {
+  font-size: 13px;
+  color: var(--accent);
+}
+.featured .project:focus-visible .quick-look {
+  grid-template-rows: 1fr;
+}
+@media (hover: hover) {
+  .featured .project:hover .quick-look {
+    grid-template-rows: 1fr;
+  }
 }
 .photo-placeholder {
   --ink: var(--accent);
@@ -799,20 +836,6 @@ section > h2::after {
 .photo-placeholder i {
   font-size: 46px;
   line-height: 1;
-}
-.assembly-video {
-  margin: 18px 0 24px;
-  text-align: center;
-}
-.assembly-video video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 52vh;
-  margin-bottom: 8px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
 }
 .related a[data-project="pearl-lotus"] img {
   aspect-ratio: 1764 / 1453;
@@ -1074,22 +1097,6 @@ main > .story {
   font-size: 26px;
   margin-top: 32px;
 }
-.project-byline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 5px 18px;
-  margin-top: 10px;
-  font-size: 15px;
-}
-.project-byline strong {
-  color: var(--accent);
-}
-.project-byline .open-cad {
-  font-size: 14px;
-  padding: 9px 16px;
-  margin: 5px 0;
-}
 .model-photo {
   display: block;
   background: white;
@@ -1138,53 +1145,15 @@ main > .story {
   margin-top: 17px;
   letter-spacing: 0.6px;
 }
-.gallery {
-  margin: 24px 0;
-  text-align: center;
-}
-.notebook {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
-  gap: 22px 16px;
-  text-align: left;
-}
-.story .notebook h2 {
-  grid-column: 1 / -1;
-  margin-top: 8px;
-}
-.notebook .enlarge {
-  background: white;
-  border: 1px solid var(--border);
-  margin-bottom: 6px;
-}
-.notebook .enlarge:hover {
-  border-color: var(--accent);
-}
-.notebook img {
-  height: 185px;
-  object-fit: contain;
-}
 .enlarge,
 .gallery img {
   width: 100%;
   border-radius: 12px;
   cursor: zoom-in;
 }
-figcaption,
-.gallery-controls {
+figcaption {
   font-size: 14px;
   color: var(--muted);
-}
-.gallery-controls {
-  justify-content: center;
-  gap: 12px;
-  margin-top: 10px;
-}
-.gallery-controls button {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
 }
 .adjacent {
   margin-top: 40px;

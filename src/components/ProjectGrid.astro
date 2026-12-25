@@ -37,24 +37,37 @@ const { items, featuredOnly = false } = Astro.props;
         <h3>
           {p.title} <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
         </h3>
-        <p>{p.summary}</p>
-        {p.model && (
-          <strong class="assembly-link">
-            <i class="bi bi-box" aria-hidden="true"></i> Explore in 3D →
-          </strong>
+        {featuredOnly ? (
+          <div class="quick-look">
+            <div>
+              <p>{p.summary}</p>
+              <strong>
+                {p.model ? "Project and 3D model →" : "View project →"}
+              </strong>
+            </div>
+          </div>
+        ) : (
+          <>
+            <p>{p.summary}</p>
+            {p.model && (
+              <strong class="assembly-link">
+                <i class="bi bi-box" aria-hidden="true"></i> Explore in 3D →
+              </strong>
+            )}
+            <div>
+              {p.skills.slice(0, 4).map((s) => (
+                <span>
+                  <i
+                    class="dot"
+                    style={{ background: skillByName.get(s)?.color }}
+                  ></i>
+                  {s}
+                </span>
+              ))}
+              {p.skills.length > 4 && <strong>+{p.skills.length - 4}</strong>}
+            </div>
+          </>
         )}
-        <div>
-          {p.skills.slice(0, 4).map((s) => (
-            <span>
-              <i
-                class="dot"
-                style={{ background: skillByName.get(s)?.color }}
-              ></i>
-              {s}
-            </span>
-          ))}
-          {p.skills.length > 4 && <strong>+{p.skills.length - 4}</strong>}
-        </div>
       </div>
     </a>
   ))}

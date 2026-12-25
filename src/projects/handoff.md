@@ -13,16 +13,16 @@ interests: ["robotics", "design"]
 media: []
 ---
 
-## Problem and goal
+## Design requirements
 
 The robot needed to transfer game pieces from the intake to the scoring mechanism. I had to choose a material that balanced cost with durability.
 
-## What I did
+## Material selection and testing
 
 - I tested several materials at the **handoff** between the two mechanisms.
 - I compared their cost and durability under use.
 - I selected **polycord** for the competition robot.
 
-## Result
+## Results
 
 The polycord ran through competition **without breaking**.

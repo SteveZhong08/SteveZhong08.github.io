@@ -157,19 +157,6 @@ document.addEventListener("click", (event) => {
     (!header.contains(target) || target.closest("a"))
   )
     toggleMenu(false);
-  const step = target.closest<HTMLButtonElement>("[data-step]");
-  if (step) {
-    const gallery = step.closest(".gallery")!;
-    const figures = Array.from(gallery.querySelectorAll("figure"));
-    const next =
-      (figures.findIndex((f) => !f.hidden) +
-        Number(step.dataset.step) +
-        figures.length) %
-      figures.length;
-    figures.forEach((f, i) => (f.hidden = i !== next));
-    gallery.querySelector("span")!.textContent =
-      next + 1 + " / " + figures.length;
-  }
   const image = target.closest(".enlarge")?.querySelector("img");
   if (image) {
     const full = lightbox.querySelector("img")!;

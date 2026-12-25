@@ -13,10 +13,11 @@ export type Project = {
   featuredOrder?: number;
   video?: string;
   model?: string;
+  modelNote?: string;
   skills: string[];
   interests: string[];
   roles?: string[];
-  media: { file: string; caption: string }[];
+  media: { file: string; caption: string; group?: string }[];
   draft?: boolean;
 };
 const entries = import.meta.glob<{
