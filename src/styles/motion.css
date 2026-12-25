@@ -339,6 +339,7 @@
     animation: extend 0.94s calc(0.12s + var(--stagger))
       cubic-bezier(0.22, 0.75, 0.25, 1) backwards;
   }
+  .time-row.entered .period.member + .period,
   .time-row.entered .future {
     animation-delay: calc(0.8s + var(--stagger));
   }

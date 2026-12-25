@@ -1,5 +1,9 @@
 import { profile, roles } from "./profile";
 
+export function teamStart(role: { start: string; memberStart?: string }) {
+  return role.memberStart ?? role.start;
+}
+
 export const experiences = [
   {
     id: "education",
@@ -13,7 +17,7 @@ export const experiences = [
     details: [],
     skills: ["Engineering drawings", "Statics", "SOLIDWORKS", "CAD"],
   },
-  ...[...roles].sort((a, b) => b.start.localeCompare(a.start)),
+  ...[...roles].sort((a, b) => teamStart(b).localeCompare(teamStart(a))),
 ];
 
 export function label(date: string) {

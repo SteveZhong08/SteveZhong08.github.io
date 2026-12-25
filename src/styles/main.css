@@ -622,6 +622,13 @@ section {
   position: absolute;
   height: 12px;
 }
+.period.member {
+  background: color-mix(in srgb, var(--role-color) 35%, white);
+  border-radius: 12px 0 0 12px;
+}
+.period.member + .period {
+  border-radius: 0 12px 12px 0;
+}
 .period.future {
   background: color-mix(in srgb, var(--role-color) 6%, white);
   border: 1.5px dashed var(--role-color);
