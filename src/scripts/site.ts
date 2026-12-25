@@ -188,16 +188,15 @@ document.addEventListener("click", (event) => {
   } else if (link.dataset.project) {
     event.preventDefault();
     openHash("#project=" + link.dataset.project);
-  } else if (link.dataset.cert) {
-    event.preventDefault();
-    openHash("#cert=" + link.dataset.cert);
   } else if (link.dataset.role) {
     event.preventDefault();
     openHash("#role=" + link.dataset.role);
-  } else if (link.dataset.interest) {
+  } else if (link.dataset.interest || link.dataset.cert) {
     event.preventDefault();
-    const hash = "#interest=" + link.dataset.interest;
-    if (link.closest(".interest-nav")) {
+    const hash = link.dataset.cert
+      ? "#cert=" + link.dataset.cert
+      : "#interest=" + link.dataset.interest;
+    if (link.closest(".interest-nav, .credential-nav")) {
       if (location.hash === hash) return;
       // Switching tabs keeps Close pointed at the original page or project.
       history.replaceState(history.state, "", hash);

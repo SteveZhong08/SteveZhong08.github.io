@@ -2,9 +2,6 @@
   .container {
     max-width: 1320px;
   }
-  .shortcuts a {
-    width: 248px;
-  }
 }
 @media (max-width: 1199px) {
   :root {
@@ -109,6 +106,14 @@
   }
 }
 @media (min-width: 992px) and (max-width: 1199px) {
+  .shortcuts {
+    gap: 10px;
+  }
+  .shortcuts a {
+    padding-inline: 9px;
+    gap: 8px;
+    font-size: 15px;
+  }
   .featured .description small {
     font-size: 12.5px;
   }
@@ -149,8 +154,9 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
-  .shortcuts a {
-    width: 100%;
+  .shortcuts a:nth-child(3) {
+    grid-column: 1/-1;
+    justify-content: center;
   }
   .panels,
   .snapshot > div:nth-child(2) {

@@ -11,12 +11,12 @@ const { items, featuredOnly = false } = Astro.props;
 <div class:list={["projects", { featured: featuredOnly }]}>
   {items.map((p) => (
     <a class="project panel" href={projectURL(p.id)} data-project={p.id}>
-      {p.media.length > 0 ? (
+      {p.cover || p.media.length > 0 ? (
         <div class="project-cover">
           <img
             loading="lazy"
-            alt={p.media[0].caption}
-            src={base + p.media[0].file}
+            alt={(p.cover ?? p.media[0]).caption}
+            src={base + (p.cover ?? p.media[0]).file}
             width="800"
             height="500"
           />

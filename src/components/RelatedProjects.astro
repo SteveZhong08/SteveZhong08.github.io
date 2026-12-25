@@ -12,11 +12,11 @@ const { projects } = Astro.props;
     <div class="related">
       {projects.map((p) => (
         <a href={projectURL(p.id)} data-project={p.id}>
-          {p.media.length > 0 && (
+          {(p.cover || p.media.length > 0) && (
             <img
               width="800"
               height="500"
-              src={base + p.media[0].file}
+              src={base + (p.cover ?? p.media[0]).file}
               loading="lazy"
               alt=""
             />

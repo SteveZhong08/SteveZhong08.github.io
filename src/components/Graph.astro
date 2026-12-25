@@ -1,7 +1,8 @@
 ---
 import { roles } from "../data/profile";
 import { disciplines, skills, demo, rated } from "../data/skills";
-import { projects, projectURL, roleURL } from "../data/work";
+import RatingEditor from "./RatingEditor.astro";
+import { projects, projectURL, roleURL, skillUsage } from "../data/work";
 import Radial from "./Radial.astro";
 import Stats from "./Stats.astro";
 import Breakdown from "./Breakdown.astro";
@@ -29,8 +30,7 @@ const meanings = [
   ["Advanced", "I’ve used it across projects and can teach it."],
   ["Expert", "Others come to me for help."],
 ];
-const uses = (name: string) =>
-  work.filter((item) => item.skills.includes(name)).length;
+const uses = (name: string) => skillUsage.get(name)!.total;
 const featured = [...skills]
   .sort((a, b) => uses(b.name) - uses(a.name))
   .filter((s) => uses(s.name) > 0)
@@ -40,7 +40,12 @@ const featured = [...skills]
 <div class="explorer" data-records={JSON.stringify({ skills, work })}>
   <div class="graph-intro">
     <p>
-      Select a skill to see where I used it, or filter by project or role.
+      Select a skill to see where I used it.
+      <small>
+        Thicker lines show use across more projects and roles.
+        {rated &&
+          " Larger circles show higher self-ratings. Hollow circles are unrated."}
+      </small>
       {demo && <small>Preview includes sample skills and ratings.</small>}
     </p>
     <Stats />
@@ -140,6 +145,7 @@ const featured = [...skills]
       <div class="alternates" hidden></div>
     </div>
     <aside>
+      {import.meta.env.DEV && !demo && <RatingEditor />}
       <button class="clear" hidden>
         Clear filters
       </button>
@@ -147,11 +153,7 @@ const featured = [...skills]
       <div class="overview">
         <span>Overview</span>
         <h3>Select a skill or project</h3>
-        <p>
-          Drag to pan. Use the zoom controls or pinch to look closer.
-          {rated &&
-            " Larger dots indicate higher levels. Hollow dots are unrated."}
-        </p>
+        <p>Drag to pan. Use the zoom controls or pinch to look closer.</p>
         <Breakdown />
         <div class="frequent">
           <div class="caption">Most used across projects and roles</div>

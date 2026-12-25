@@ -1,6 +1,11 @@
 ---
 import Credential from "../components/Credential.astro";
-import { credentials, credentialURL, cswa } from "../data/credentials";
+import {
+  credentials,
+  credentialURL,
+  credentialCards,
+  featuredSolidworks,
+} from "../data/credentials";
 import Layout from "../components/Layout.astro";
 import Social from "../components/Social.astro";
 import Timeline from "../components/Timeline.astro";
@@ -15,10 +20,11 @@ import CadViewer from "../components/CadViewer.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
 import Graph from "../components/Graph.astro";
 import Interest from "../components/Interest.astro";
-import { profile, roles } from "../data/profile";
+import { profile } from "../data/profile";
 import { disciplines, skills, demo, rated } from "../data/skills";
 import {
   projects,
+  skillUsage,
   collectionURL,
   graphURL,
   topics,
@@ -29,14 +35,14 @@ const featured = projects.filter((p) => p.featured);
 const shortcuts = [
   ["tools", "Projects", "#projects"],
   ["briefcase", "Experience", "#experience"],
+  ["award", "Certifications", "#certifications"],
   ["diagram-3", "Skill graph", graphURL()],
   ["heart", "Interests", "#interests"],
 ];
-const work = [...projects, ...roles];
 const top = skills
   .map((skill) => ({
     ...skill,
-    uses: work.filter((item) => item.skills.includes(skill.name)).length,
+    uses: skillUsage.get(skill.name)!.total,
   }))
   .sort((a, b) => b.level - a.level || b.uses - a.uses)
   .slice(0, 12);
@@ -79,13 +85,18 @@ function counts(p: number, r: number) {
             <div class="highlights">
               <span class="gpa">GPA {profile.gpa} / 4.00</span>
               <a
-                href={credentialURL(cswa.id)}
-                data-cert={cswa.id}
+                href={credentialURL(featuredSolidworks.id)}
+                data-cert={featuredSolidworks.id}
                 aria-haspopup="dialog"
-                title={cswa.name}
+                title={featuredSolidworks.name}
               >
-                <img width="18" height="18" src={base + cswa.logo} alt="" />{" "}
-                CSWA
+                <img
+                  width="18"
+                  height="18"
+                  src={base + featuredSolidworks.logo}
+                  alt=""
+                />{" "}
+                {featuredSolidworks.shortName}
               </a>
             </div>
           </div>
@@ -114,7 +125,8 @@ function counts(p: number, r: number) {
         <div class="bio">
           <div class="hero-title">
             <h1>{profile.name}</h1>
-            <strong>Mechanical Engineering</strong>
+            <strong>Mechanical Engineering Student</strong>
+            <span>Robotics &amp; Rocket Propulsion</span>
           </div>
           {profile.intro.map((text) => (
             <p>{text}</p>
@@ -190,7 +202,7 @@ function counts(p: number, r: number) {
     <section id="certifications">
       <h2>Certifications</h2>
       <div class="credential-list">
-        {credentials.map((cert) => (
+        {credentialCards.map(({ primary: cert, title, action }) => (
           <a
             class="credential"
             href={credentialURL(cert.id)}
@@ -201,16 +213,10 @@ function counts(p: number, r: number) {
               <img src={base + cert.logo} alt="" width="48" height="48" />
             </span>
             <div>
-              <span class="issuer">
-                {cert.issuer}
-                {cert.demo && " · Sample"}
-              </span>
-              <h3>{cert.name}</h3>
+              <span class="issuer">{cert.issuer}</span>
+              <h3>{title}</h3>
               <span class="credential-action">
-                {cert.proofX !== undefined || cert.file
-                  ? "View certificate"
-                  : "View details"}{" "}
-                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                {action} <i class="bi bi-arrow-right" aria-hidden="true"></i>
               </span>
             </div>
           </a>

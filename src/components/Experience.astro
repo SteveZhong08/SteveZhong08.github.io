@@ -48,7 +48,7 @@ const related = projects.filter((project) => project.roles?.includes(role.id));
   )}
   <RelatedProjects projects={related} />
   <div class="caption">Skills</div>
-  <Chips names={role.skills} />
+  <Chips names={role.skills} levels />
   {role.id !== "education" && (
     <a class="action outline" data-graph href={graphURL("role", role.id)}>
       <i class="bi bi-diagram-3"></i> Explore these skills

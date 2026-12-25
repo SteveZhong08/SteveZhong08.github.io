@@ -256,7 +256,21 @@ function init(root: HTMLElement) {
                 " / 5"
             : "Unrated",
         );
-      work.filter((w) => w.skills.includes(selected.name)).forEach(related);
+      const uses = work.filter((w) => w.skills.includes(selected.name));
+      const projects = uses.filter((w) => w.key === "project").length;
+      const roles = uses.length - projects;
+      add(
+        selection,
+        "p",
+        projects +
+          " project" +
+          (projects === 1 ? "" : "s") +
+          " · " +
+          roles +
+          " role" +
+          (roles === 1 ? "" : "s"),
+      );
+      uses.forEach(related);
       const children = skills.filter(
         (s) => s.branch === selected.name && s.name !== selected.name,
       );
@@ -306,7 +320,18 @@ function init(root: HTMLElement) {
       const bounds = svg.getBoundingClientRect();
       const circle = node.querySelector("circle")!.getBoundingClientRect();
       const label = branch && name !== branch ? branch : group;
-      tip.textContent = name === group ? name! : label + " · " + name;
+      const skill = skills.find((s) => s.name === name);
+      const count = work.filter((w) => w.skills.includes(name!)).length;
+      tip.textContent =
+        name === group
+          ? name!
+          : label +
+            " · " +
+            name +
+            (skill?.level ? " · " + skill.level + "/5" : "") +
+            " · " +
+            count +
+            (count === 1 ? " use" : " uses");
       tip.hidden = false;
       const left =
         circle.left - bounds.left + (circle.width - tip.offsetWidth) / 2;

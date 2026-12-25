@@ -74,7 +74,7 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
       <div class="project-tags">
         <div class="tag-row">
           <strong>Skills</strong>
-          <Chips names={p.skills} />
+          <Chips names={p.skills} levels />
           {p.skills.length > 3 && (
             <button
               type="button"

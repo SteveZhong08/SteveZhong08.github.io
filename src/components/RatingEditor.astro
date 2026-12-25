@@ -1,0 +1,181 @@
+---
+import { skills } from "../data/skills";
+import { projects, skillUsage } from "../data/work";
+import { roles } from "../data/profile";
+const labels = [
+  "Unrated",
+  "Aware",
+  "Beginner",
+  "Proficient",
+  "Advanced",
+  "Expert",
+];
+const levels = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
+---
+
+<details class="rating-editor">
+  <summary>
+    Rate my skills <small>Local only</small>
+  </summary>
+  <p>
+    Set your current level from 1 to 5. Each rating applies across all projects
+    and roles. Save to update the graph.
+  </p>
+  <form>
+    <label>
+      Show skills from
+      <select class="scope">
+        <option value="">All projects and roles</option>
+        <optgroup label="Projects">
+          {projects.map((p) => (
+            <option value={p.id}>{p.title}</option>
+          ))}
+        </optgroup>
+        <optgroup label="Experience">
+          {roles.map((r) => (
+            <option value={r.id}>{r.name}</option>
+          ))}
+        </optgroup>
+      </select>
+    </label>
+    <div class="rating-rows">
+      {skills.map((s) => {
+        const usage = skillUsage.get(s.name)!;
+        return (
+          <label
+            data-work={[...projects, ...roles]
+              .filter((w) => w.skills.includes(s.name))
+              .map((w) => w.id)
+              .join(" ")}
+          >
+            <span>
+              {s.name}
+              <small>
+                {usage.projects} {usage.projects === 1 ? "project" : "projects"}{" "}
+                · {usage.roles} {usage.roles === 1 ? "role" : "roles"}
+              </small>
+            </span>
+            <select name={s.name} aria-label={s.name + " skill level"}>
+              {levels.map((n) => (
+                <option value={n} selected={n === s.level}>
+                  {n ? n + (labels[n] ? " · " + labels[n] : "") : labels[0]}
+                </option>
+              ))}
+            </select>
+          </label>
+        );
+      })}
+    </div>
+    <button type="submit">Save ratings</button>
+    <output aria-live="polite"></output>
+  </form>
+</details>
+<script>
+  document
+    .querySelectorAll<HTMLFormElement>(".rating-editor form")
+    .forEach((form) => {
+      const scope = form.querySelector<HTMLSelectElement>(".scope")!;
+      const status = form.querySelector("output")!;
+      const save = form.querySelector("button")!;
+      scope.onchange = () => {
+        form.querySelectorAll<HTMLElement>("[data-work]").forEach((row) => {
+          row.hidden =
+            !!scope.value &&
+            !row.dataset.work!.split(" ").includes(scope.value);
+        });
+        form.querySelector(".rating-rows")!.scrollTop = 0;
+      };
+      form.closest("details")!.ontoggle = () => {
+        const params = new URLSearchParams(
+          location.hash.split("?")[1] ?? location.search,
+        );
+        scope.value = params.get("project") ?? params.get("role") ?? "";
+        scope.dispatchEvent(new Event("change"));
+      };
+      form.onsubmit = async (event) => {
+        event.preventDefault();
+        const entries = [...new FormData(form)]
+          .filter(([, value]) => value !== "0")
+          .map(([name, value]) => [name, Number(value)]);
+        save.disabled = true;
+        status.value = "Saving…";
+        try {
+          const result = await fetch("/__ratings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.fromEntries(entries)),
+          });
+          if (!result.ok) throw new Error();
+          status.value = "Saved";
+          location.reload();
+        } catch {
+          status.value =
+            "Couldn’t save. Open the local preview on this computer and try again.";
+          save.disabled = false;
+        }
+      };
+    });
+</script>
+<style>
+  .rating-editor {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--soft);
+  }
+  summary {
+    font-weight: 650;
+    color: var(--accent);
+  }
+  summary small {
+    float: right;
+  }
+  small {
+    font-size: 12px;
+    color: var(--muted);
+    display: block;
+  }
+  label {
+    display: block;
+    font-weight: 550;
+  }
+  select {
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--body);
+    background: white;
+    border: 1px solid var(--border);
+    padding: 7px 4px;
+    border-radius: 7px;
+    text-overflow: ellipsis;
+  }
+  .rating-rows {
+    margin: 12px 0;
+    max-height: min(40svh, 360px);
+    overflow: auto;
+    padding: 0 5px;
+  }
+  .rating-rows label {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr minmax(98px, 45%);
+    gap: 6px;
+    padding: 5px 0;
+  }
+  .rating-rows span {
+    overflow-wrap: anywhere;
+  }
+  .rating-editor form button[type="submit"] {
+    background: var(--accent);
+    color: white;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  output {
+    margin-left: 6px;
+  }
+</style>

@@ -1,4 +1,4 @@
-import { skillByName } from "./skills";
+import { skillByName, skills } from "./skills";
 import { roles, interests } from "./profile";
 
 export type Project = {
@@ -17,6 +17,7 @@ export type Project = {
   skills: string[];
   interests: string[];
   roles?: string[];
+  cover?: { file: string; caption: string };
   media: { file: string; caption: string; group?: string; pencil?: boolean }[];
   draft?: boolean;
 };
@@ -46,6 +47,23 @@ for (const item of [...projects, ...roles]) {
   for (const id of item.interests)
     if (!interests.some((i) => i.id === id))
       throw new Error("Unknown interest: " + id);
+}
+// Count each project or role once, even when several skills from a discipline are used.
+const work = [...projects, ...roles];
+function usage(name: string) {
+  const matches = work.filter((item) => item.skills.includes(name));
+  const projectCount = matches.filter((item) => "date" in item).length;
+  return {
+    total: matches.length,
+    projects: projectCount,
+    roles: matches.length - projectCount,
+  };
+}
+export const skillUsage = new Map(skills.map((s) => [s.name, usage(s.name)]));
+export function disciplineUses(name: string) {
+  return work.filter((item) =>
+    item.skills.some((skill) => skillByName.get(skill)?.discipline === name),
+  ).length;
 }
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const collectionURL = base + "projects.html";

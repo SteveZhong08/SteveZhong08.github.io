@@ -1,5 +1,6 @@
 ---
 import { disciplines, skills, rated } from "../data/skills";
+import { skillUsage, disciplineUses } from "../data/work";
 import { profile } from "../data/profile";
 interface Props {
   mini?: boolean;
@@ -16,6 +17,7 @@ type Node = Point & {
   discipline: string;
   level: number;
   r: number;
+  uses: number;
   path: string;
   depth: number;
 };
@@ -59,6 +61,7 @@ for (const [index, d] of families.entries()) {
     color: d.color,
     kind: "discipline",
     level: 0,
+    uses: disciplineUses(d.name),
     branch: "",
     depth: 1,
     r: mini ? 22 : 11,
@@ -84,13 +87,18 @@ for (const [index, d] of families.entries()) {
                 : 313,
           }
         : parent;
-      const baseRadius = mini ? 12 : leaf ? (dense ? 4 : 7.5) : dense ? 7 : 9;
       const r = rated
-        ? baseRadius + skill.level * (mini ? 0.8 : 0.55)
-        : baseRadius;
+        ? (mini ? 9 : dense ? 3.5 : 6) +
+          skill.level * (mini ? 2.1 : dense ? 0.7 : 1.55)
+        : mini
+          ? 12
+          : dense
+            ? 5
+            : 8;
       nodes.push({
         ...point,
         ...skill,
+        uses: skillUsage.get(skill.name)!.total,
         r,
         kind: "skill",
         depth: leaf ? 3 : 2,
@@ -140,19 +148,7 @@ const opacity = (n: Node) =>
       stroke={n.color}
       fill="none"
       stroke-linecap="round"
-      stroke-width={
-        emphasized(n)
-          ? 11
-          : mini
-            ? 7
-            : n.depth === 1
-              ? 5
-              : n.depth === 2
-                ? 3
-                : dense
-                  ? 1.7
-                  : 2.6
-      }
+      stroke-width={(1.25 + Math.sqrt(n.uses) * 1.65) * (mini ? 2 : 1)}
       opacity={
         selected.size
           ? opacity(n)
@@ -193,10 +189,16 @@ const opacity = (n: Node) =>
         aria-label={mini ? undefined : n.name}
       >
         <circle
-          r={selected.has(n.name) ? 25 : n.r}
+          r={n.r}
           opacity={opacity(n)}
           fill={!rated || n.level || family ? n.color : "white"}
-          stroke={family || !rated || n.level ? "white" : n.color}
+          stroke={
+            selected.has(n.name)
+              ? "#142e51"
+              : family || !rated || n.level
+                ? "white"
+                : n.color
+          }
           stroke-width={mini ? 4 : family ? 3 : !rated || n.level ? 1.2 : 2.4}
         />
         {!mini &&

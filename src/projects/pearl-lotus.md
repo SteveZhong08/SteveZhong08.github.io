@@ -22,6 +22,9 @@ skills:
     "Prototyping",
   ]
 interests: ["design", "fabrication"]
+cover:
+  file: images/lotus/cad.png
+  caption: "SOLIDWORKS assembly of the Lotus Pearl Wall Lamp."
 media:
   - file: images/lotus/prototype.png
     caption: "The finished PLA lamp with red petals and a removable pearl."

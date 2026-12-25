@@ -1,3 +1,4 @@
+import savedRatings from "./ratings.json";
 import { examples, exampleLevels } from "./demo";
 
 const groups: Record<string, Record<string, string[]>> = {
@@ -52,7 +53,11 @@ const groups: Record<string, Record<string, string[]>> = {
 
 const colors = ["#c95418", "#b38b00", "#1c70ba", "#7b49b9", "#288c5a"];
 // Optional self-ratings from 1 to 5. Omit a skill to leave it unrated.
-const ratings: Record<string, number> = {};
+const ratings: Record<string, number> = savedRatings;
+for (const [name, level] of Object.entries(ratings)) {
+  if (level < 1 || level > 5 || !Number.isInteger(level * 2))
+    throw new Error("Invalid rating for " + name);
+}
 export const demo =
   import.meta.env.DEV && import.meta.env.PUBLIC_DEMO === "true";
 export const disciplines = Object.keys(groups).map((name, i) => ({
