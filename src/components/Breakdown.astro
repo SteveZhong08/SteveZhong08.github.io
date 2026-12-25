@@ -1,16 +1,23 @@
 ---
 import { skills, disciplines, rated } from "../data/skills";
+import { levelSegments } from "../data/skillDisplay";
 import { graphURL } from "../data/work";
 const rows = disciplines.map((d) => ({
   ...d,
   items: skills.filter((s) => s.discipline === d.name),
 }));
 const max = Math.max(...rows.map((row) => row.items.length));
-const levels = rated ? [4, 3, 2, 1, 0] : [0];
+const { preview = false } = Astro.props;
 ---
 
 <div class="breakdown">
-  <div class="caption">Skills by discipline{rated ? " and level" : ""}</div>
+  <div class="caption">
+    Skills by discipline
+    <span data-rated hidden={!rated}>
+      {" "}
+      and level
+    </span>
+  </div>
   {rows.map((row) => (
     <a
       href={graphURL("discipline", row.name)}
@@ -21,33 +28,23 @@ const levels = rated ? [4, 3, 2, 1, 0] : [0];
         <i class="dot"></i>
         {row.name}
       </span>
-      <span class="stack">
-        {levels.map((n) => {
-          const count = row.items.filter(
-            (s) => Math.min(Math.floor(s.level), 4) === n,
-          ).length;
-          return (
-            count > 0 && (
-              <i
-                style={{
-                  width: (count / max) * 100 + "%",
-                  opacity: rated ? 0.2 + n * 0.2 : 0.75,
-                }}
-                title={
-                  count +
-                  " " +
-                  (n ? "at level " + n + (n === 4 ? "–5" : "") : "unrated")
-                }
-              ></i>
-            )
-          );
-        })}
+      <span class="stack" data-discipline={row.name}>
+        {levelSegments(
+          row.items.map((s) => s.level),
+          rated,
+          max,
+        ).map(
+          ({ count, width, opacity, title }) =>
+            (preview || count > 0) && (
+              <i hidden={!count} style={{ width, opacity }} title={title}></i>
+            ),
+        )}
       </span>
       <strong>{row.items.length}</strong>
     </a>
   ))}
-  {rated && (
-    <div class="key">
+  {(rated || preview) && (
+    <div class="key" data-rated hidden={!rated}>
       {["Lv 4–5", "Lv 3", "Lv 2", "Lv 1", "Not rated"].map((t, i) => (
         <span>
           <i style={{ opacity: 1 - i * 0.2 }}></i>

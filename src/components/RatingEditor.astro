@@ -19,7 +19,7 @@ const levels = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
   </summary>
   <p>
     Set your current level from 1 to 5. Each rating applies across all projects
-    and roles. Save to update the graph.
+    and roles. Changes preview live. Save to keep them.
   </p>
   <form>
     <label>
@@ -67,6 +67,9 @@ const levels = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
       })}
     </div>
     <button type="submit">Save ratings</button>
+    <button type="button" class="discard" hidden>
+      Discard
+    </button>
     <output aria-live="polite"></output>
   </form>
 </details>
@@ -77,6 +80,30 @@ const levels = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
       const scope = form.querySelector<HTMLSelectElement>(".scope")!;
       const status = form.querySelector("output")!;
       const save = form.querySelector("button")!;
+      const discard = form.querySelector<HTMLButtonElement>(".discard")!;
+      const levels = [
+        ...form.querySelectorAll<HTMLSelectElement>("select[name]"),
+      ];
+      const original = levels.map((select) => select.value);
+      function preview() {
+        const changed = levels.some(
+          (select, i) => select.value !== original[i],
+        );
+        discard.hidden = !changed;
+        status.value = changed ? "Unsaved preview" : "";
+        form.dispatchEvent(
+          new CustomEvent("preview-ratings", {
+            bubbles: true,
+            detail: new FormData(form),
+          }),
+        );
+      }
+      levels.forEach((select) => (select.onchange = preview));
+      discard.onclick = () => {
+        levels.forEach((select, i) => (select.value = original[i]));
+        preview();
+        save.focus({ preventScroll: true });
+      };
       scope.onchange = () => {
         form.querySelectorAll<HTMLElement>("[data-work]").forEach((row) => {
           row.hidden =
@@ -97,7 +124,8 @@ const levels = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
         const entries = [...new FormData(form)]
           .filter(([, value]) => value !== "0")
           .map(([name, value]) => [name, Number(value)]);
-        save.disabled = true;
+        save.disabled = discard.disabled = true;
+        levels.forEach((select) => (select.disabled = true));
         status.value = "Saving…";
         try {
           const result = await fetch("/__ratings", {
@@ -111,7 +139,8 @@ const levels = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
         } catch {
           status.value =
             "Couldn’t save. Open the local preview on this computer and try again.";
-          save.disabled = false;
+          save.disabled = discard.disabled = false;
+          levels.forEach((select) => (select.disabled = false));
         }
       };
     });
@@ -175,7 +204,13 @@ const levels = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
     padding: 8px 14px;
     font-size: 14px;
   }
-  output {
-    margin-left: 6px;
+  .rating-editor form .discard {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  output:not(:empty) {
+    display: block;
+    margin-top: 6px;
+    font-weight: 550;
   }
 </style>

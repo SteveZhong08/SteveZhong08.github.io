@@ -5,6 +5,31 @@ const drawer = document.querySelector<HTMLDialogElement>("#drawer");
 const lightbox = document.querySelector<HTMLDialogElement>(".lightbox")!;
 const sections = Array.from(document.querySelectorAll("section"));
 const home = !!drawer;
+
+const moreCredentials =
+  document.querySelector<HTMLButtonElement>(".more-credentials");
+if (moreCredentials) {
+  const extra = document.querySelectorAll<HTMLElement>(
+    ".credential-list > [data-extra]",
+  );
+  const showCredentials = (expanded: boolean) => {
+    extra.forEach((item) => (item.hidden = !expanded));
+    moreCredentials.setAttribute("aria-expanded", String(expanded));
+    moreCredentials.querySelector("span")!.textContent = expanded
+      ? "Show fewer certifications"
+      : "See more certifications";
+  };
+  showCredentials(false);
+  moreCredentials.hidden = false;
+  moreCredentials.onclick = (event) => {
+    const expand = moreCredentials.getAttribute("aria-expanded") === "false";
+    showCredentials(expand);
+    if (expand && event.detail === 0) extra[0].focus();
+    if (!expand) moreCredentials.scrollIntoView({ block: "nearest" });
+    updateNav();
+  };
+}
+
 function toggleMenu(open: boolean) {
   document.body.classList.toggle("menu-open", open);
   menu.setAttribute("aria-expanded", String(open));

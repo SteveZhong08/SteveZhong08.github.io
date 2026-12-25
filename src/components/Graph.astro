@@ -7,6 +7,7 @@ import Radial from "./Radial.astro";
 import Stats from "./Stats.astro";
 import Breakdown from "./Breakdown.astro";
 import "../styles/graph.css";
+const preview = import.meta.env.DEV && !demo;
 const work = [
   ...projects.map((p) => ({
     key: "project",
@@ -43,8 +44,11 @@ const featured = [...skills]
       Select a skill to see where I used it.
       <small>
         Thicker lines show use across more projects and roles.
-        {rated &&
-          " Larger circles show higher self-ratings. Hollow circles are unrated."}
+        {(rated || preview) && (
+          <span data-rated hidden={!rated}>
+            Larger circles show higher self-ratings. Hollow circles are unrated.
+          </span>
+        )}
       </small>
       {demo && <small>Preview includes sample skills and ratings.</small>}
     </p>
@@ -96,8 +100,8 @@ const featured = [...skills]
           ))}
       </div>
     ))}
-    {rated && (
-      <div class="filters">
+    {(rated || preview) && (
+      <div class="filters" data-rated hidden={!rated}>
         <span>Level</span>
         {[1, 2, 3, 4, 5, 0].map((n) => (
           <button data-filter="level" value={String(n)}>
@@ -106,8 +110,8 @@ const featured = [...skills]
         ))}
       </div>
     )}
-    {rated && (
-      <details class="guide">
+    {(rated || preview) && (
+      <details class="guide" data-rated hidden={!rated}>
         <summary>
           What the levels mean · half steps sit between two levels
         </summary>
@@ -145,7 +149,7 @@ const featured = [...skills]
       <div class="alternates" hidden></div>
     </div>
     <aside>
-      {import.meta.env.DEV && !demo && <RatingEditor />}
+      {preview && <RatingEditor />}
       <button class="clear" hidden>
         Clear filters
       </button>
@@ -154,7 +158,7 @@ const featured = [...skills]
         <span>Overview</span>
         <h3>Select a skill or project</h3>
         <p>Drag to pan. Use the zoom controls or pinch to look closer.</p>
-        <Breakdown />
+        <Breakdown preview={preview} />
         <div class="frequent">
           <div class="caption">Most used across projects and roles</div>
           {featured.map((skill) => (

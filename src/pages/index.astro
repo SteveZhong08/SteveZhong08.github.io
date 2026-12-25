@@ -32,6 +32,7 @@ import {
   base,
 } from "../data/work";
 const featured = projects.filter((p) => p.featured);
+const credentialLimit = 3;
 const shortcuts = [
   ["tools", "Projects", "#projects"],
   ["briefcase", "Experience", "#experience"],
@@ -201,10 +202,11 @@ function counts(p: number, r: number) {
     <Timeline />
     <section id="certifications">
       <h2>Certifications</h2>
-      <div class="credential-list">
-        {credentialCards.map(({ primary: cert, title, action }) => (
+      <div class="credential-list" id="credential-list">
+        {credentialCards.map(({ primary: cert, title, action }, index) => (
           <a
             class="credential"
+            data-extra={index >= credentialLimit || undefined}
             href={credentialURL(cert.id)}
             data-cert={cert.id}
             aria-haspopup="dialog"
@@ -222,6 +224,17 @@ function counts(p: number, r: number) {
           </a>
         ))}
       </div>
+      {credentialCards.length > credentialLimit && (
+        <button
+          class="more-credentials"
+          aria-controls="credential-list"
+          aria-expanded="false"
+          hidden
+        >
+          <span>See more certifications</span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+      )}
     </section>
     <section id="skills">
       <h2>Skills</h2>

@@ -1,3 +1,4 @@
+import { levelSegments, skillRadius } from "../data/skillDisplay";
 import type { Skill } from "../data/skills";
 type Work = {
   key: string;
@@ -12,10 +13,11 @@ function init(root: HTMLElement) {
     root.dataset.records!,
   );
   const modal = root.closest("dialog");
-  const rated = skills.some((s) => s.level > 0);
-  const barValue = (s: Skill) =>
-    rated ? s.level : work.filter((w) => w.skills.includes(s.name)).length;
-  const maximum = rated ? 5 : Math.max(1, ...skills.map(barValue));
+  let rated = skills.some((s) => s.level > 0);
+  const usage = (s: Skill) =>
+    work.filter((w) => w.skills.includes(s.name)).length;
+  const barValue = (s: Skill) => (rated ? s.level : usage(s));
+  const maxUses = Math.max(1, ...skills.map(usage));
   const standalone = modal?.querySelector<HTMLAnchorElement>(".permalink");
   const svg = root.querySelector<SVGSVGElement>(".radial")!;
   const nodes = Array.from(svg.querySelectorAll<SVGGElement>("[data-node]"));
@@ -217,7 +219,9 @@ function init(root: HTMLElement) {
             const bar = add(row, "i", "");
             const value = barValue(s);
             bar.style.width =
-              value || !rated ? (value / maximum) * 100 + "%" : "100%";
+              value || !rated
+                ? (value / (rated ? 5 : maxUses)) * 100 + "%"
+                : "100%";
             if (value || !rated) bar.style.background = s.color;
             else bar.style.border = "1px dashed " + s.color;
             add(row, "small", value || !rated ? String(value) : "N/A");
@@ -364,6 +368,51 @@ function init(root: HTMLElement) {
       }
     };
   });
+  if (import.meta.env.DEV) {
+    root.addEventListener("preview-ratings", (event) => {
+      const levels = (event as CustomEvent<FormData>).detail;
+      for (const skill of skills) skill.level = Number(levels.get(skill.name));
+      rated = skills.some((s) => s.level > 0);
+      if (!rated) state.delete("level");
+      root.querySelectorAll<HTMLElement>("[data-rated]").forEach((el) => {
+        el.hidden = !rated;
+      });
+
+      // Keep the existing SVG so zoom, pan and keyboard focus survive edits.
+      for (const node of nodes) {
+        if (node.dataset.kind !== "skill") continue;
+        const skill = skills.find((s) => s.name === node.dataset.node)!;
+        const circle = node.querySelector("circle")!;
+        const label = node.querySelector("text")!;
+        const radius = skillRadius(skill.level, rated, skills.length > 100);
+        const hollow = rated && !skill.level;
+        circle.setAttribute("r", String(radius));
+        circle.setAttribute("fill", hollow ? "white" : skill.color);
+        circle.setAttribute("stroke", hollow ? skill.color : "white");
+        circle.setAttribute("stroke-width", hollow ? "2.4" : "1.2");
+        const sign = label.getAttribute("text-anchor") === "end" ? -1 : 1;
+        label.setAttribute("x", String(sign * (radius + 5)));
+      }
+      const stacks = [...overview.querySelectorAll<HTMLElement>(".stack")];
+      const groups = stacks.map((stack) =>
+        skills
+          .filter((s) => s.discipline === stack.dataset.discipline)
+          .map((s) => s.level),
+      );
+      const max = Math.max(...groups.map((group) => group.length));
+      stacks.forEach((stack, i) => {
+        const segments = levelSegments(groups[i], rated, max);
+        stack.querySelectorAll("i").forEach((el, j) => {
+          const segment = segments[j];
+          el.hidden = !segment.count;
+          el.style.width = segment.width;
+          el.style.opacity = String(segment.opacity);
+          el.title = segment.title;
+        });
+      });
+      render();
+    });
+  }
   function dissolveSearch() {
     if (
       !search.value &&

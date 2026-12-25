@@ -1,6 +1,7 @@
 ---
 import { disciplines, skills, rated } from "../data/skills";
 import { skillUsage, disciplineUses } from "../data/work";
+import { skillRadius } from "../data/skillDisplay";
 import { profile } from "../data/profile";
 interface Props {
   mini?: boolean;
@@ -87,14 +88,7 @@ for (const [index, d] of families.entries()) {
                 : 313,
           }
         : parent;
-      const r = rated
-        ? (mini ? 9 : dense ? 3.5 : 6) +
-          skill.level * (mini ? 2.1 : dense ? 0.7 : 1.55)
-        : mini
-          ? 12
-          : dense
-            ? 5
-            : 8;
+      const r = skillRadius(skill.level, rated, dense, mini);
       nodes.push({
         ...point,
         ...skill,

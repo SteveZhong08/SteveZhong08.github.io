@@ -1091,6 +1091,26 @@ section {
   gap: 12px;
   margin-top: 22px;
 }
+.more-credentials {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  font: 600 15px/1.4 var(--copy);
+  border-radius: 24px;
+}
+.more-credentials:hover {
+  background: var(--soft);
+}
+.more-credentials[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .more-credentials i {
+    transition: transform 220ms ease;
+  }
+}
 .credential {
   display: flex;
   align-items: center;

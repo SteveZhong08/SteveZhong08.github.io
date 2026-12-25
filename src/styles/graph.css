@@ -549,3 +549,28 @@ dialog .explorer aside {
     margin-bottom: 16px;
   }
 }
+
+/* Keep the preview visible above the editor when the columns stack. */
+@media (max-width: 899px) {
+  #drawer
+    .explorer:has(.rating-editor[open])
+    .diagram:has(.radial-box:not([hidden])) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+    display: grid;
+    justify-items: center;
+  }
+  #drawer .explorer:has(.rating-editor[open]) .radial-box {
+    width: min(100%, 33svh);
+    position: relative;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explorer:has(.rating-editor[open]) .radial [data-kind="skill"] circle {
+    transition:
+      r 180ms ease-out,
+      fill 180ms ease-out;
+  }
+}
