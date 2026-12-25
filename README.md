@@ -17,6 +17,7 @@ Open [the local site](http://127.0.0.1:4321/). Press Ctrl+C to stop. Local previ
 ## Edit content
 
 - Set `featured: true` in a project's Markdown file to show it on the homepage. Use `featuredOrder` to set its position, starting at 1. The full collection at `projects.html` includes every published project.
+- For a featured project with a physical build, use the CAD image as the `cover` and set `hoverCover: true` on one prototype photo in `media`. The homepage swaps to that photo on hover or keyboard focus.
 - Add earned certifications to `profile.certifications` in `src/data/profile.ts`. The skill name links the credential to projects that use that skill.
 
 - Update the downloadable public résumé at `public/Steve-Zhong-Resume.pdf`. Keep the full copy with private contact details outside the repository.

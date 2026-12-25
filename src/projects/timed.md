@@ -25,6 +25,7 @@ cover:
   caption: TiMED CAD assembly with two removable modules and a shared collection tray.
 media:
   - file: images/timed/prototype.webp
+    hoverCover: true
     view: Prototype
     caption: The two printed modules share a base and dispense into a single tray.
   - file: images/timed/assembly.png

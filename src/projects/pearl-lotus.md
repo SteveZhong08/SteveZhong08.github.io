@@ -27,6 +27,7 @@ cover:
   caption: "SOLIDWORKS assembly of the Lotus Pearl Wall Lamp."
 media:
   - file: images/lotus/prototype.png
+    hoverCover: true
     caption: "The finished PLA lamp with red petals and a removable pearl."
   - file: images/lotus/sketch.jpg
     caption: "Pencil study of the pearl and eight petals."
