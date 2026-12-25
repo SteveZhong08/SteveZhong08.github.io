@@ -480,12 +480,58 @@ section {
 }
 .legend {
   font-size: 14.5px;
+  min-width: 0;
+  container-type: inline-size;
 }
 .legend span {
   color: var(--body);
   gap: 8px;
   line-height: 22px;
   margin-bottom: 10px;
+  border-radius: 7px;
+  padding-inline: 7px;
+  margin-inline: -7px;
+  transition: background-color 0.18s;
+}
+.legend .related {
+  background: var(--active);
+  color: var(--navy);
+}
+.legend small {
+  display: flex;
+  flex-wrap: wrap;
+  height: 22px;
+  overflow: hidden;
+  color: var(--body);
+  font-size: 13px;
+}
+.legend small i {
+  font-style: normal;
+  white-space: nowrap;
+}
+.legend small i + i::before {
+  content: "·";
+  margin-inline: 4px;
+}
+.legend small:empty {
+  display: none;
+}
+@container (max-width: 265px) {
+  .legend small {
+    display: none;
+  }
+}
+.legend b[data-matches]::before {
+  content: attr(data-matches) " / ";
+}
+.legend span > :is(.dot, b) {
+  flex-shrink: 0;
+}
+.preview [data-preview-node] {
+  transition: opacity 0.2s ease;
+}
+.preview .unrelated {
+  opacity: 0.13;
 }
 .legend b {
   margin-left: auto;

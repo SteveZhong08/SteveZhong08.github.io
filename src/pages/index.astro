@@ -164,7 +164,12 @@ function counts(p: number, r: number) {
       <div class="soft focus">
         <div class="caption">My interests</div>
         {profile.focus.map(([icon, name, text, id]) => (
-          <a href={interestURL(id)} data-interest={id} aria-haspopup="dialog">
+          <a
+            href={interestURL(id)}
+            data-interest={id}
+            data-skills={JSON.stringify(topics.find((t) => t.id === id)?.skills)}
+            aria-haspopup="dialog"
+          >
             <i class={"round bi bi-" + icon}></i>
             <div>
               <h3>{name}</h3>
@@ -182,9 +187,10 @@ function counts(p: number, r: number) {
           <Radial mini />
           <div class="legend">
             {disciplines.map((d) => (
-              <span>
+              <span data-discipline={d.name}>
                 <i class="dot" style={{ background: d.color }}></i>
                 {d.name}
+                <small></small>
                 <b>{skills.filter((s) => s.discipline === d.name).length}</b>
               </span>
             ))}
@@ -327,3 +333,7 @@ function counts(p: number, r: number) {
   </dialog>
   <CadViewer />
 </Layout>
+
+<script>
+  import "../scripts/interestPreview";
+</script>

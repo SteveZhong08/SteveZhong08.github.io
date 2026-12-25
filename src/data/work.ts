@@ -82,11 +82,17 @@ export const collectionURL = base + "projects.html";
 export const projectURL = (id: string) => base + "projects/" + id + ".html";
 export const roleURL = (id: string) => base + "experience/" + id + ".html";
 export const interestURL = (id: string) => base + "interests/" + id + ".html";
-export const topics = interests.map((topic) => ({
-  ...topic,
-  work: projects.filter((p) => p.interests.includes(topic.id)),
-  jobs: roles.filter((r) => r.interests.includes(topic.id)),
-}));
+export const topics = interests.map((topic) => {
+  const work = projects.filter((p) => p.interests.includes(topic.id));
+  const jobs = roles.filter((r) => r.interests.includes(topic.id));
+  const names = new Set([...work, ...jobs].flatMap((item) => item.skills));
+  return {
+    ...topic,
+    work,
+    jobs,
+    skills: skills.filter((s) => names.has(s.name)).map((s) => s.name),
+  };
+});
 export const graphURL = (key = "", value = "") =>
   base +
   "skills.html" +

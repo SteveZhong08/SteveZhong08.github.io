@@ -2,6 +2,7 @@
 import OrganizationLogo from "./OrganizationLogo.astro";
 import { base, topics, interestURL, roleURL } from "../data/work";
 import RelatedProjects from "./RelatedProjects.astro";
+import Chips from "./Chips.astro";
 interface Props {
   topic: (typeof topics)[number];
   standalone?: boolean;
@@ -45,4 +46,10 @@ const { topic, standalone } = Astro.props;
     </a>
   ))}
   <RelatedProjects projects={topic.work} />
+  {topic.skills.length > 0 && (
+    <>
+      <h2>Related skills</h2>
+      <Chips names={topic.skills} />
+    </>
+  )}
 </article>

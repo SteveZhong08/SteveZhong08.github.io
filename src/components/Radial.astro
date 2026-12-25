@@ -104,6 +104,7 @@ for (const [index, d] of families.entries()) {
   cursor += familySpace / 2;
 }
 const selected = new Set(highlight);
+const overview = mini && !selected.size;
 const branches = new Set(
   skills
     .filter((s) => selected.has(s.name))
@@ -119,7 +120,7 @@ const opacity = (n: Node) =>
 
 <svg
   class={selected.size ? "project-radial" : mini ? "mini" : "radial"}
-  id={mini && !selected.size ? "skill-overview" : undefined}
+  id={overview ? "skill-overview" : undefined}
   viewBox={mini ? "-440 -440 880 880" : "-480 -480 960 960"}
   role={mini ? "img" : "group"}
   aria-label="Radial skill graph"
@@ -137,6 +138,7 @@ const opacity = (n: Node) =>
   {visible.map((n) => (
     <path
       d={n.path}
+      data-preview-node={overview ? n.name : undefined}
       pathLength="1"
       data-depth={n.depth}
       stroke={n.color}
@@ -175,6 +177,7 @@ const opacity = (n: Node) =>
         transform={`translate(${x} ${y}) rotate(${rotation})`}
         class={family ? "family" : branch ? "branch" : "leaf"}
         data-node={mini ? undefined : n.name}
+        data-preview-node={overview ? n.name : undefined}
         data-kind={n.kind}
         data-branch={n.branch}
         data-group={n.discipline}
