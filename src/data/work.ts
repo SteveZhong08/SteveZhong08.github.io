@@ -23,6 +23,7 @@ export type Project = {
   media: {
     file: string;
     caption: string;
+    hoverCover?: boolean;
     group?: string;
     pencil?: boolean;
     view?: string;

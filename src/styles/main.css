@@ -1021,6 +1021,20 @@ section {
 .featured .project-cover {
   aspect-ratio: 1.45;
 }
+.featured .project-cover .hover-cover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.32s ease;
+}
+.featured .project:focus-visible .hover-cover {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .featured .project:hover .hover-cover {
+    opacity: 1;
+  }
+}
 .featured .description {
   text-align: center;
   padding: 12px 14px 10px;
@@ -1078,6 +1092,9 @@ section {
 }
 .project[data-project="launcher"] img {
   object-position: center;
+}
+.project[data-project="launcher"] .hover-cover {
+  object-position: center 69%;
 }
 .related a[data-project="pearl-lotus"] img {
   aspect-ratio: 1764 / 1453;

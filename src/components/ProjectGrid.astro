@@ -20,6 +20,9 @@ const { items, featuredOnly = false } = Astro.props;
             width="800"
             height="500"
           />
+          {featuredOnly && p.media.map((m) => m.hoverCover && (
+            <img class="hover-cover" src={base + m.file} loading="lazy" alt="" />
+          ))}
           {p.featured && p.model && (
             <span class="model-badge">
               <i aria-hidden="true" class="bi bi-box"></i> 3D model

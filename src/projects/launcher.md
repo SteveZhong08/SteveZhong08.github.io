@@ -25,6 +25,7 @@ cover:
   caption: Team 5160 launcher assembly with wheels, side plates and belt drive.
 media:
   - file: images/launcher/wake-county.jpg
+    hoverCover: true
     view: On the field
     caption: Team 5160’s launcher at the Wake County competition in March 2026.
     credit: Evan Garcia
