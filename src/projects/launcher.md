@@ -20,8 +20,22 @@ skills:
     "Performance testing",
   ]
 interests: ["robotics", "design", "fabrication"]
+cover:
+  file: images/launcher/shooter.png
+  caption: Team 5160 launcher assembly with wheels, side plates and belt drive.
 media:
+  - file: images/launcher/wake-county.jpg
+    view: On the field
+    caption: Team 5160’s launcher at the Wake County competition in March 2026.
+    credit: Evan Garcia
+    source: https://www.instagram.com/p/DWK9KBPgEym/?img_index=3
+  - file: images/launcher/wake-county-collage.jpg
+    view: Match photos
+    caption: Team 5160 in action on the red and blue alliances at Wake County.
+    credit: Evan Garcia
+    source: https://www.instagram.com/p/DWK9KBPgEym/?img_index=5
   - file: images/launcher/shooter.png
+    view: CAD model
     caption: The launcher assembly with its wheels, side plates and belt drive.
 ---
 

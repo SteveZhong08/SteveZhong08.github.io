@@ -1,16 +1,26 @@
 ---
 id: handoff
 roles: [frc]
-title: Polycord Handoff
-date: "2026"
-period: "2024–26"
-contribution: Mechanical lead
+title: Polycord Handoff (Serializer)
+date: "2024"
+contribution: Mechanical team member
 context: FIRST Robotics · Team 5160
-summary: A transfer mechanism to carry game pieces from the intake to the scoring system.
+summary: I tested materials for the mechanism that carried game pieces from the intake to the scoring system.
 featured: false
+model: models/serializer-side-plate.glb
+modelTitle: Serializer side plate
+modelNote: The 3D model shows one side plate of the serializer.
 skills: ["Material selection", "Testing", "Mechanisms", "Prototyping"]
 interests: ["robotics", "design"]
-media: []
+media:
+  - file: images/handoff/pembroke.jpg
+    view: On the field
+    caption: Team 5160’s robot at the Pembroke competition in March 2024.
+    credit: Chargers 5160
+    source: https://www.instagram.com/p/C4qRHuIrUQd/?img_index=1
+  - file: images/handoff/side-plate.png
+    view: Side plate
+    caption: One side plate from the serializer, rendered from the Onshape model.
 ---
 
 ## Design requirements and constraints

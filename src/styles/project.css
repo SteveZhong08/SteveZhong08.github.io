@@ -175,6 +175,15 @@
   height: 100%;
   object-fit: contain;
 }
+.assembly-still .photo-credit {
+  display: inline-block;
+  margin-inline-start: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.assembly-still .photo-credit:hover {
+  text-decoration: underline;
+}
 .story[data-id="timed"] .assembly-still[data-view="1"] img {
   translate: 4% 0;
 }

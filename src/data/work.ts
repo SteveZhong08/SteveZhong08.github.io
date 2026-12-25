@@ -13,6 +13,7 @@ export type Project = {
   featuredOrder?: number;
   video?: string;
   model?: string;
+  modelTitle?: string;
   modelNote?: string;
   skills: string[];
   interests: string[];
@@ -25,6 +26,8 @@ export type Project = {
     group?: string;
     pencil?: boolean;
     view?: string;
+    credit?: string;
+    source?: string;
   }[];
   architecture?: {
     image: string;

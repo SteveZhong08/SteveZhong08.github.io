@@ -54,7 +54,7 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
           type="button"
           class="action open-cad"
           data-model={base + p.model}
-          data-title={p.title}
+          data-title={p.modelTitle ?? p.title}
           aria-haspopup="dialog"
         >
           <i class="bi bi-box" aria-hidden="true"></i> View in 3D
@@ -157,7 +157,14 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
           <button class="enlarge" aria-label={"Enlarge " + m.view}>
             <img loading="lazy" src={base + m.file} alt={m.caption} />
           </button>
-          <figcaption>{m.caption}</figcaption>
+          <figcaption>
+            {m.caption}
+            {m.credit && m.source && (
+              <a class="photo-credit" href={m.source} target="_blank" rel="noopener noreferrer">
+                Photo by {m.credit} <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            )}
+          </figcaption>
         </figure>
       ))}
     </ProjectViews>
