@@ -28,6 +28,18 @@ media:
   - file: images/lotus/sketch.jpg
     caption: "Pencil study of the pearl and eight petals."
     group: Concepts
+  - file: images/lotus/ideation.png
+    caption: Pagoda and lotus concepts
+    group: Concepts
+    pencil: true
+  - file: images/lotus/orthographic.png
+    caption: Orthographic study
+    group: Concepts
+    pencil: true
+  - file: images/lotus/section.png
+    caption: Base section A–A
+    group: Concepts
+    pencil: true
   - file: images/lotus/joints.png
     caption: "Early joint sketches for the removable shell."
     group: Concepts
@@ -35,7 +47,7 @@ media:
     caption: "Five part designs and a mock LED in SOLIDWORKS."
     group: Concepts
   - file: images/lotus/base.png
-    caption: "Eight slots locate the petals on the lily pad."
+    caption: "GD&T · Mounting face flatness and top face parallelism to datum A"
     group: Drawings
   - file: images/lotus/seed-pod.png
     caption: "A recessed seat holds the LED inside the seed pod."
@@ -54,7 +66,7 @@ media:
     group: Fabrication
 ---
 
-## Design brief
+## Design requirements and constraints
 
 I wanted a bedside light for my dorm wall that reflected my Chinese heritage. The design needed a flat mounting surface, petals that fit the printer and a way to reach the LED after assembly.
 
@@ -63,7 +75,7 @@ I wanted a bedside light for my dorm wall that reflected my Chinese heritage. Th
 - I first sketched a pagoda. Zhou Dunyi’s *On Loving the Lotus* led me to a lotus design with a broad, flat base. I placed the LED inside a **dragon pearl** to represent the pursuit of knowledge.
 - In **SOLIDWORKS**, I moved each petal’s attachment point so it would fit the print bed without losing its curve.
 - I split the pearl into **two thin shells** and added chamfers to guide the press fit. I could then open the pearl to reach the LED in the seed pod.
-- I used **GD&T** to specify base flatness and shell circularity, then printed each part separately in PLA to control color and support placement.
+- I used **GD&T** to specify base flatness, top face parallelism and shell circularity, then printed each part separately in PLA to control color and support placement.
 
 ## Prototype evaluation
 

@@ -21,7 +21,7 @@ interests: ["design", "fabrication", "robotics"]
 media: []
 ---
 
-## Design requirements
+## Design requirements and constraints
 
 At HackGT, our team had 36 hours to build a dispenser for pills of different shapes. I needed to keep the rotating parts from jamming.
 

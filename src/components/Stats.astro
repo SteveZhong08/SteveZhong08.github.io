@@ -5,9 +5,18 @@ import { projects } from "../data/work";
 ---
 
 <div class="stats">
-  {Object.entries({ skills, disciplines, roles, projects }).map(([k, v]) => (
+  {Object.entries({ skills, disciplines, roles, projects }).map(([k, v], i) => (
     <span>
-      <strong data-total={v.length} aria-hidden="true">{v.length}</strong>
+      <strong
+        style={{
+          "--count-delay": 250 + i * 140 + "ms",
+          minWidth: String(v.length).length + "ch",
+        }}
+        data-total={v.length}
+        aria-hidden="true"
+      >
+        {v.length}
+      </strong>
       <span class="stat-value">{v.length} </span>
       {k}
     </span>

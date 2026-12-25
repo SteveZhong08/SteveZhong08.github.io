@@ -12,9 +12,41 @@
       aria-label="3D model. Use arrow keys to rotate, plus and minus to zoom, and Home to reset."
     ></canvas>
     <button type="button" data-cover hidden></button>
+    <button
+      type="button"
+      data-cut
+      aria-expanded="false"
+      aria-controls="cut-tools"
+      disabled
+    >
+      <i class="bi bi-layers" aria-hidden="true"></i> Cutaway
+    </button>
     <p role="status"></p>
   </div>
   <div class="cad-footer">
+    <div id="cut-tools" hidden>
+      <div class="cut-angles" role="group" aria-label="Cut direction">
+        {["X", "Y", "Z", "Use view"].map((label) => (
+          <button
+            type="button"
+            data-axis={label}
+            title={
+              label === "Use view"
+                ? "Rotate the model, then cut from the current view"
+                : "Cut along " + label
+            }
+          >
+            {label}
+          </button>
+        ))}
+        <button type="button" data-flip>
+          <i class="bi bi-arrow-left-right"></i> Flip
+        </button>
+      </div>
+      <label>
+        Depth <input type="range" data-depth min="-100" max="100" value="0" />
+      </label>
+    </div>
     <span>Drag to rotate · Scroll or pinch to zoom</span>
     <fieldset aria-label="Model controls" disabled>
       <button
@@ -47,10 +79,14 @@
   const viewer = document.querySelector<HTMLDialogElement>("#cad-viewer")!;
   const status = viewer.querySelector("p")!;
   const controls = viewer.querySelector("fieldset")!;
+  const cut = viewer.querySelector<HTMLButtonElement>("[data-cut]")!;
   let session: AbortController | undefined;
   function stop() {
     session?.abort();
     controls.disabled = true;
+    cut.disabled = true;
+    cut.setAttribute("aria-expanded", "false");
+    viewer.querySelector<HTMLElement>("#cut-tools")!.hidden = true;
     viewer.querySelector<HTMLButtonElement>("[data-cover]")!.hidden = true;
   }
   viewer
@@ -75,7 +111,7 @@
         await showModel(viewer, button.dataset.model!, signal);
         if (signal.aborted) return;
         status.removeAttribute("data-loading");
-        controls.disabled = false;
+        controls.disabled = cut.disabled = false;
         status.textContent = "";
       } catch (error) {
         if (signal.aborted) return;
@@ -130,7 +166,8 @@
   canvas:active {
     cursor: grabbing;
   }
-  [data-cover] {
+  [data-cover],
+  [data-cut] {
     position: absolute;
     top: 12px;
     left: 12px;
@@ -141,7 +178,76 @@
     font-size: 14px;
     font-weight: 500;
   }
-  [data-cover]:hover {
+  [data-cut] {
+    left: auto;
+    right: 12px;
+  }
+  [data-cut][aria-expanded="true"]:hover,
+  .cut-angles [aria-pressed="true"]:hover {
+    background: var(--navy);
+  }
+  [data-cut]:disabled {
+    visibility: hidden;
+  }
+  [data-cut][aria-expanded="true"],
+  .cut-angles [aria-pressed="true"] {
+    color: white;
+    background: var(--accent);
+  }
+  #cut-tools,
+  .cut-angles,
+  #cut-tools label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  #cut-tools {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    color: var(--body);
+    font-weight: 600;
+  }
+  #cut-tools label {
+    flex: 1;
+    min-width: 160px;
+  }
+  #cut-tools input {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .cut-angles button {
+    font-weight: 600;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    min-width: 34px;
+    padding: 7px 10px;
+  }
+  @media (max-width: 700px) {
+    #cut-tools {
+      justify-content: center;
+      padding: 0 8px;
+    }
+    .cut-angles {
+      gap: 4px;
+    }
+    .cut-angles button {
+      padding: 7px;
+    }
+    [data-cover],
+    [data-cut] {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .cad-footer:has(#cut-tools:not([hidden])) > span {
+      display: none;
+    }
+  }
+  [data-cover]:hover,
+  [data-cut][aria-expanded="false"]:hover,
+  .cut-angles button:not([aria-pressed="true"]):hover {
     background: var(--soft);
   }
   canvas:focus-visible {
@@ -206,7 +312,7 @@
     background: white;
     gap: 6px;
   }
-  [data-spin] {
+  fieldset [data-spin] {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0;

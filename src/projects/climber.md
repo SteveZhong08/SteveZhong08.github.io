@@ -20,7 +20,7 @@ interests: ["robotics", "design"]
 media: []
 ---
 
-## Design objective
+## Design requirements and constraints
 
 Our robot had to catch a swinging cage to climb. I needed a claw that would lock as the robot engaged the cage.
 

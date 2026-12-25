@@ -13,7 +13,7 @@ interests: ["robotics", "design"]
 media: []
 ---
 
-## Design requirements
+## Design requirements and constraints
 
 The robot needed to transfer game pieces from the intake to the scoring mechanism. I had to choose a material that balanced cost with durability.
 

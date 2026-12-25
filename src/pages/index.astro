@@ -24,11 +24,7 @@ import {
   interestURL,
   base,
 } from "../data/work";
-const featured = projects
-  .filter((p) => p.featured)
-  .sort(
-    (a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity),
-  );
+const featured = projects.filter((p) => p.featured);
 const shortcuts = [
   ["tools", "Projects", "#projects"],
   ["briefcase", "Experience", "#experience"],
@@ -130,9 +126,9 @@ function counts(p: number, r: number) {
           href={collectionURL}
           data-collection
           aria-haspopup="dialog"
-          aria-label={`See More projects, view all ${projects.length}`}
+          aria-label={`See More Projects, view all ${projects.length}`}
         >
-          See More <i class="bi bi-arrow-right"></i>
+          See More Projects <i class="bi bi-arrow-right"></i>
         </a>
       )}
       <ProjectGrid

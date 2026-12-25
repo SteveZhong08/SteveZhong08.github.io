@@ -67,6 +67,7 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
       }
     >
       <Radial mini highlight={p.skills} reuseOverview={!standalone} />
+      <span>View skill details</span>
     </a>
     <div class="project-facts">
       <div class="project-tags">
@@ -77,9 +78,9 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
             <button
               type="button"
               aria-expanded="false"
-              data-more={"+" + (p.skills.length - 3) + " more"}
+              data-more={p.skills.length - 3 + " more"}
             >
-              +{p.skills.length - 3} more
+              {p.skills.length - 3} more
             </button>
           )}
         </div>
@@ -97,9 +98,9 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
             <button
               type="button"
               aria-expanded="false"
-              data-more={"+" + (topics.length - 2) + " more"}
+              data-more={topics.length - 2 + " more"}
             >
-              +{topics.length - 2} more
+              {topics.length - 2} more
             </button>
           )}
         </div>
@@ -166,7 +167,12 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
               .map((m) => (
                 <figure>
                   <button class="enlarge" aria-label={"Enlarge " + m.caption}>
-                    <img loading="lazy" src={base + m.file} alt={m.caption} />
+                    <img
+                      class:list={{ pencil: m.pencil }}
+                      loading="lazy"
+                      src={base + m.file}
+                      alt={m.caption}
+                    />
                     <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
                   </button>
                   <figcaption>{m.caption}</figcaption>
@@ -205,10 +211,35 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     ".tag-row button[data-more]",
   )) {
+    const row = button.parentElement!;
+    const links = row.querySelectorAll("a");
+    links.forEach((link, i) =>
+      link.style.setProperty(
+        "--chip-delay",
+        Math.max(0, i - (row.previousElementSibling ? 2 : 3)) * 65 + "ms",
+      ),
+    );
+    let resize: Animation | undefined;
     button.onclick = () => {
+      const height = row.offsetHeight;
+      resize?.cancel();
       const expanded = button.getAttribute("aria-expanded") === "true";
       button.setAttribute("aria-expanded", String(!expanded));
       button.textContent = expanded ? button.dataset.more! : "Show less";
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        resize = row.animate(
+          [{ height: height + "px" }, { height: row.offsetHeight + "px" }],
+          { duration: 320, easing: "cubic-bezier(.22,.72,.24,1)" },
+        );
+        button.animate(
+          [
+            { transform: "scale(.85)" },
+            { transform: "scale(1.12)" },
+            { transform: "scale(1)" },
+          ],
+          { duration: 360 },
+        );
+      }
     };
   }
 </script>

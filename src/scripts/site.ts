@@ -162,6 +162,7 @@ document.addEventListener("click", (event) => {
     const full = lightbox.querySelector("img")!;
     full.src = image.src;
     full.alt = image.alt;
+    full.classList.toggle("pencil", image.classList.contains("pencil"));
     lightbox.showModal();
   }
   const link = target.closest("a");

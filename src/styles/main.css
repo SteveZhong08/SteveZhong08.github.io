@@ -452,17 +452,6 @@ section {
 .time-row[data-role="education"] {
   --role-color: var(--education-color);
 }
-.time-row[data-role="champion"],
-.time-row[data-role="cary"] {
-  --role-color: #11776f;
-}
-.time-row[data-role="akulian"],
-.time-row[data-role="carter"] {
-  --role-color: #7545b4;
-}
-.time-row[data-role="frc"] {
-  --role-color: #ba511b;
-}
 .time-row {
   --role-color: var(--accent);
   display: grid;
@@ -753,6 +742,7 @@ section {
   grid-column: 1 / -1;
 }
 .more-projects {
+  white-space: nowrap;
   font-size: 15px;
 }
 .collection {
@@ -773,6 +763,24 @@ section {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+@media (min-width: 992px) {
+  .collection .projects {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .collection .project {
+    grid-column: span 4;
+  }
+  .collection .project:has(.featured-badge) {
+    grid-column: span 3;
+  }
+  .collection .description {
+    padding-inline: 14px;
+  }
+  .collection .project-cover {
+    aspect-ratio: 1.35;
+  }
 }
 .projects.featured {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -891,13 +899,43 @@ section {
 .related a[data-project="pearl-lotus"] img {
   aspect-ratio: 1764 / 1453;
 }
-.description small b {
-  display: inline-block;
-  color: var(--accent);
-  padding: 1px 7px;
-  margin-left: 7px;
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--soft);
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 3px 10px;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+}
+.featured-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tap-hint {
+  display: none;
+}
+@media (hover: none) {
+  .tap-hint {
+    display: block;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .featured .description::after {
+    display: none;
+  }
 }
 .description h3,
 .description small {
@@ -955,6 +993,16 @@ section {
 }
 .award {
   flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 4px 12px var(--soft);
   width: 62px;
 }
 .credential h3 {
@@ -1228,6 +1276,7 @@ figcaption {
 }
 .lightbox button {
   position: absolute;
+  z-index: 1;
   right: 6px;
   top: 6px;
 }

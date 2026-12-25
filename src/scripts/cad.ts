@@ -12,6 +12,7 @@ import {
   MeshStandardMaterial,
   type Object3D,
   PerspectiveCamera,
+  Plane,
   PMREMGenerator,
   Scene,
   Vector3,
@@ -87,6 +88,7 @@ function styleAssembly(model: Object3D, lamp: boolean) {
       m.roughness = Math.max(0.22, m.roughness);
     }
   }
+  return materials;
 }
 
 export async function showModel(
@@ -126,7 +128,7 @@ export async function showModel(
 
   const scene = new Scene();
   const lamp = url.endsWith("/lotus.glb");
-  styleAssembly(model, lamp);
+  const materials = styleAssembly(model, lamp);
   const pmrem = new PMREMGenerator(renderer);
   const room = new RoomEnvironment();
   const environment = pmrem.fromScene(room, 0.04);
@@ -206,8 +208,73 @@ export async function showModel(
     spin.setAttribute("aria-pressed", String(on));
     renderer.setAnimationLoop(on ? () => orbit.update() : null);
   };
+  // Keep the cutting plane in model space so the exposed parts stay put as
+  // the viewer orbits. Global clipping includes the CAD edge overlays.
+  const cut = viewer.querySelector<HTMLButtonElement>("[data-cut]")!;
+  const tools = viewer.querySelector<HTMLElement>("#cut-tools")!;
+  const depth = tools.querySelector<HTMLInputElement>("input")!;
+  const axes = tools.querySelectorAll<HTMLButtonElement>("[data-axis]");
+  const plane = new Plane();
+  const halfSize = box.getSize(new Vector3()).multiplyScalar(0.5);
+  function slice() {
+    const n = plane.normal;
+    const extent =
+      Math.abs(n.x) * halfSize.x +
+      Math.abs(n.y) * halfSize.y +
+      Math.abs(n.z) * halfSize.z;
+    plane.constant = -center.dot(n) - (extent * depth.valueAsNumber) / 100;
+    render();
+  }
+  function align(axis: string) {
+    setSpin(false);
+    if (axis === "X") plane.normal.set(1, 0, 0);
+    else if (axis === "Y") plane.normal.set(0, 1, 0);
+    else if (axis === "Z") plane.normal.set(0, 0, 1);
+    else camera.getWorldDirection(plane.normal);
+    axes.forEach((button) =>
+      button.setAttribute("aria-pressed", String(button.dataset.axis === axis)),
+    );
+    depth.value = "0";
+    slice();
+  }
+  const sides = Array.from(materials, (material) => ({
+    material,
+    side: material.side,
+  }));
+  function setCut(enabled: boolean) {
+    // The section exposes inside faces which the normal exterior view culls.
+    for (const { material, side } of sides) {
+      const next = enabled ? DoubleSide : side;
+      if (material.side !== next) {
+        material.side = next;
+        material.needsUpdate = true;
+      }
+    }
+    cut.setAttribute("aria-expanded", String(enabled));
+    tools.hidden = !enabled;
+    renderer.clippingPlanes = enabled ? [plane] : [];
+    if (enabled) align("Use view");
+    else render();
+  }
+  cut.addEventListener("click", () => setCut(tools.hidden), { signal });
+  axes.forEach((button) =>
+    button.addEventListener("click", () => align(button.dataset.axis!), {
+      signal,
+    }),
+  );
+  depth.addEventListener("input", slice, { signal });
+  tools.querySelector("[data-flip]")!.addEventListener(
+    "click",
+    () => {
+      plane.negate();
+      depth.valueAsNumber = -depth.valueAsNumber;
+      slice();
+    },
+    { signal },
+  );
   function reset() {
     setSpin(false);
+    if (!tools.hidden) setCut(false);
     orbit.maxDistance = distance * 3;
     camera.position.copy(center).addScaledVector(direction, distance);
     orbit.update();
@@ -219,8 +286,19 @@ export async function showModel(
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    const initial = distance === radius;
+    const previous = distance;
     distance = fitDistance();
-    reset();
+    if (initial) reset();
+    else {
+      orbit.maxDistance = distance * 3;
+      camera.position
+        .sub(center)
+        .multiplyScalar(distance / previous)
+        .add(center);
+      orbit.update();
+      render();
+    }
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);

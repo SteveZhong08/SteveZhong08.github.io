@@ -25,7 +25,7 @@ media:
     caption: The launcher assembly with its wheels, side plates and belt drive.
 ---
 
-## Design objective
+## Design requirements and constraints
 
 Our robot needed to score game pieces quickly. I wanted to see how controlling the launch angle compared with firing several balls at once.
 

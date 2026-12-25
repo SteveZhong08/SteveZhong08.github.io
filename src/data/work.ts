@@ -17,7 +17,7 @@ export type Project = {
   skills: string[];
   interests: string[];
   roles?: string[];
-  media: { file: string; caption: string; group?: string }[];
+  media: { file: string; caption: string; group?: string; pencil?: boolean }[];
   draft?: boolean;
 };
 const entries = import.meta.glob<{
@@ -27,7 +27,12 @@ const entries = import.meta.glob<{
 export const projects = Object.values(entries)
   .filter(({ frontmatter }) => !frontmatter.draft)
   .map(({ frontmatter, Content }) => ({ ...frontmatter, Content }))
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort(
+    (a, b) =>
+      Number(!!b.featured) - Number(!!a.featured) ||
+      (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity) ||
+      b.date.localeCompare(a.date),
+  );
 
 for (const project of projects) {
   for (const id of project.roles ?? []) {

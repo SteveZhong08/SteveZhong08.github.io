@@ -30,9 +30,11 @@ const { items, featuredOnly = false } = Astro.props;
         )
       )}
       <div class="description">
+        {!featuredOnly && p.featured && (
+          <span class="featured-badge">Featured</span>
+        )}
         <small>
           {p.period ?? p.date.slice(0, 4)} · {p.context}
-          {!featuredOnly && p.featured && <b>Featured</b>}
         </small>
         <h3>{p.title}</h3>
         {featuredOnly ? (
@@ -40,7 +42,9 @@ const { items, featuredOnly = false } = Astro.props;
             <div>
               <p>{p.summary}</p>
               <strong>
-                {p.model ? "Project and 3D model" : "View project"}
+                {p.model
+                  ? "Click for details and 3D view"
+                  : "Click for project details"}
               </strong>
             </div>
           </div>
@@ -66,6 +70,7 @@ const { items, featuredOnly = false } = Astro.props;
             </div>
           </>
         )}
+        {featuredOnly && <span class="tap-hint">Tap for details</span>}
       </div>
     </a>
   ))}

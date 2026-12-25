@@ -179,15 +179,124 @@
   .shortcuts .entered {
     animation: rise 0.62s calc(0.25s + var(--stagger)) ease-out backwards;
   }
-  .stats.entered strong {
-    transform-origin: bottom left;
-    animation: rise 0.52s ease-out backwards;
+  @keyframes counter-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(14px) scale(0.45);
+    }
+    28% {
+      opacity: 1;
+      transform: translateY(-4px) scale(1.28);
+      color: var(--accent);
+    }
+    50% {
+      transform: scale(1);
+      color: var(--accent);
+    }
+    80% {
+      transform: scale(1);
+    }
+    90% {
+      transform: scale(1.16);
+      color: var(--accent);
+    }
   }
-  .stats.entered > span:nth-child(even) strong {
-    animation-delay: 0.08s;
+  .stats.counting strong {
+    transform-origin: bottom left;
+    animation: counter-pop 1.28s var(--count-delay) ease-out backwards;
+  }
+  @keyframes chip-in {
+    from {
+      opacity: 0;
+      transform: translate(-10px, 6px) scale(0.8);
+    }
+    70% {
+      transform: scale(1.05);
+      background: var(--tint);
+    }
   }
   .tag-row:first-child:has([aria-expanded="true"]) a:nth-child(n + 4),
-  .tag-row:last-child:has([aria-expanded="true"]) a:nth-child(n + 3),
+  .tag-row:last-child:has([aria-expanded="true"]) a:nth-child(n + 3) {
+    animation: chip-in 0.42s var(--chip-delay, 0ms)
+      cubic-bezier(0.22, 0.7, 0.2, 1) backwards;
+  }
+  .tag-row button::before {
+    transition: transform 0.35s cubic-bezier(0.25, 0.85, 0.35, 1.35);
+  }
+  .tag-row button:hover::before {
+    transform: scale(1.35) rotate(90deg);
+  }
+  .tag-row button[aria-expanded="true"]::before {
+    transform: rotate(180deg);
+  }
+  @keyframes sweep {
+    from {
+      transform: translateX(-155%) skewX(-21deg);
+    }
+    to {
+      transform: translateX(390%) skewX(-21deg);
+    }
+  }
+  .more-projects {
+    position: relative;
+    overflow: hidden;
+  }
+  .more-projects::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 32%;
+    transform: translateX(-155%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+  }
+  .more-projects:is(:hover, :focus-visible)::before {
+    animation: sweep 0.8s ease-out;
+  }
+  .project-mini:is(:hover, :focus-visible) .project-radial path {
+    animation: draw 0.68s ease-out;
+    stroke-dasharray: 1;
+  }
+  .project-mini span {
+    display: inline-block;
+    transition: translate 0.3s ease;
+  }
+  .project-mini:hover span {
+    translate: 0 -3px;
+  }
+  .featured .project:is(:focus-visible, :hover) .quick-look strong {
+    display: inline-block;
+    animation: rise 0.48s 0.12s ease-out backwards;
+  }
+  .featured .project:is(:focus-visible, :hover) {
+    box-shadow: 0 16px 38px color-mix(in srgb, var(--navy) 18%, transparent);
+  }
+  .featured .project:is(:focus-visible, :hover) .quick-look p {
+    animation: arrive 0.45s ease-out;
+  }
+  .credential .award img {
+    transition: transform 0.38s cubic-bezier(0.25, 0.85, 0.35, 1.4);
+  }
+  .credential:hover .award img {
+    transform: rotate(-8deg) scale(1.09);
+  }
+  .shortcuts a:is(:hover, :focus-visible) .round {
+    transform: rotate(-12deg) scale(1.16);
+    background: var(--accent);
+    color: white;
+  }
+  .shortcuts a:is(:hover, :focus-visible) {
+    transform: translateY(-6px);
+  }
+  .shortcuts a {
+    transition:
+      transform 0.32s cubic-bezier(0.2, 0.7, 0.25, 1.3),
+      box-shadow 0.32s;
+  }
   #work-filters:not([hidden]) {
     animation: appear 0.3s ease-out;
   }
@@ -334,7 +443,6 @@
   }
   .description {
     background: white;
-    position: relative;
   }
   .gallery figure.entered,
   .drawer-body > [data-page].entered,

@@ -33,6 +33,10 @@ media:
   - file: images/rescue-robot/robot-exploded.jpg
     caption: The team’s exploded assembly shows how the tracks and legs connect to the body.
     group: Integration
+  - file: images/rescue-robot/concept.png
+    caption: Track layout and motor mounts
+    group: Track assembly
+    pencil: true
   - file: images/rescue-robot/tread.png
     caption: The exposed tread with the camera and lights above the front roller.
     group: Track assembly
@@ -65,9 +69,9 @@ media:
     group: Drawings
 ---
 
-## Design objective
+## Design requirements and constraints
 
-Our three-person team designed a robot that combines legs and tracks to cross debris in collapsed buildings. I designed the complete track system, including the drive, the interfaces to the legs and the camera and lighting assembly.
+Our three-person team designed a robot to cross rubble and give the operator a view in low light. I designed the entire track system. Each track had to drive the robot, connect to two legs and support a camera and lights above the moving links.
 
 ## Mechanical design and integration
 

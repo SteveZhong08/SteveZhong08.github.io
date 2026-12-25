@@ -20,17 +20,29 @@
 .project-facts {
   grid-area: facts;
 }
+/* Display contrast only. Keep the original pencil scans intact. */
+.pencil {
+  filter: brightness(0.64) contrast(3.8);
+}
+.drawing-grid figure:has(.pencil) figcaption {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 12px;
+}
 .project-mini {
   grid-area: graph;
   display: block;
   justify-self: center;
-  width: 166px;
-  border-radius: 50%;
-  margin-top: 6px;
+  width: 148px;
+  border-radius: 14px;
+  margin-top: 16px;
+  text-align: center;
+  font: 600 13px/1.3 var(--copy);
+  padding-bottom: 5px;
 }
 .project-mini:hover,
 .project-mini:focus-visible {
-  transform: scale(1.06);
+  transform: scale(1.045);
   background: var(--soft);
 }
 .project-radial {
@@ -76,13 +88,32 @@
 .story .tag-row .chips {
   display: contents;
 }
-.tag-row button {
-  color: var(--accent);
-  font: 600 13px var(--copy);
-  padding: 4px 6px;
+.tag-row {
+  align-content: flex-start;
 }
-.tag-row button:hover {
-  text-decoration: underline;
+.tag-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font: 600 13px/1.4 var(--copy);
+  padding: 3px 10px;
+}
+.tag-row button::before {
+  content: "+";
+  font-size: 16px;
+  line-height: 1;
+}
+.tag-row button[aria-expanded="true"]::before {
+  content: "−";
+}
+.tag-row button:is(:hover, :focus-visible),
+.tag-row button[aria-expanded="true"] {
+  background: var(--accent);
+  color: white;
 }
 .tag-row:first-child:has([aria-expanded="false"]) a:nth-child(n + 4),
 .tag-row:last-child:has([aria-expanded="false"]) a:nth-child(n + 3) {
@@ -266,6 +297,15 @@
     grid-template-columns: minmax(0, 1fr) 135px;
     gap: 10px 14px;
   }
+  /* Display contrast only. Keep the original pencil scans intact. */
+  .pencil {
+    filter: brightness(0.64) contrast(3.8);
+  }
+  .drawing-grid figure:has(.pencil) figcaption {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 12px;
+  }
   .project-mini {
     width: 100%;
     margin: 0;
@@ -283,8 +323,18 @@
     grid-template-columns: minmax(0, 1fr) 29%;
     column-gap: 6px;
   }
+  /* Display contrast only. Keep the original pencil scans intact. */
+  .pencil {
+    filter: brightness(0.64) contrast(3.8);
+  }
+  .drawing-grid figure:has(.pencil) figcaption {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 12px;
+  }
   .project-mini {
     align-self: start;
+    text-wrap: balance;
     margin-top: 20px;
   }
   .project-facts {

@@ -22,26 +22,54 @@ positionMarker();
 
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 
-function countUp(stats: Element) {
-  const numbers = Array.from(stats.querySelectorAll("strong"), (node) => ({
-    node,
-    total: Number(node.dataset.total),
-  }));
-  const start = performance.now();
-  function tick(now: number) {
-    const progress =
-      motion.matches && stats.classList.contains("entered")
-        ? Math.min(1, Math.max(0, (now - start) / 1050))
-        : 1;
-    for (const { node, total } of numbers) {
-      node.textContent = String(Math.round(total * (1 - (1 - progress) ** 3)));
-    }
-    if (progress < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+// Counters are tied to their own visibility, independent of one-time page
+// entrances. Re-arm only after the entire row has left the viewport.
+function watchCounters() {
+  const running = new Map<Element, number>();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, intersectionRatio, isIntersecting } of entries) {
+        const numbers =
+          target.querySelectorAll<HTMLElement>("strong[data-total]");
+        if (!isIntersecting) {
+          cancelAnimationFrame(running.get(target) ?? 0);
+          running.delete(target);
+          target.classList.remove("counting");
+          numbers.forEach((node) => (node.textContent = node.dataset.total!));
+        } else if (
+          intersectionRatio >= 0.95 &&
+          motion.matches &&
+          !running.has(target)
+        ) {
+          const start = performance.now() + 250;
+          target.classList.add("counting");
+          function tick(now: number) {
+            numbers.forEach((node, i) => {
+              const t = motion.matches
+                ? Math.min(1, Math.max(0, (now - start - i * 140) / 1050))
+                : 1;
+              const next = String(
+                Math.round(Number(node.dataset.total) * (1 - (1 - t) ** 2)),
+              );
+              if (node.textContent !== next) node.textContent = next;
+            });
+            if (
+              motion.matches &&
+              now < start + 1050 + (numbers.length - 1) * 140
+            )
+              running.set(target, requestAnimationFrame(tick));
+          }
+          tick(start);
+        }
+      }
+    },
+    { threshold: [0, 0.95] },
+  );
+  document.querySelectorAll(".stats").forEach((el) => observer.observe(el));
 }
 
 if (motion.matches && "IntersectionObserver" in window) {
+  watchCounters();
   // Remember only entrances that actually played, even across a tab refresh.
   const storageKey = "portfolio:entrances:" + location.pathname;
   const seen = new Set<string>();
@@ -94,7 +122,6 @@ if (motion.matches && "IntersectionObserver" in window) {
             Math.min(index * 95, 475) + "ms",
           );
           element.classList.add("entered");
-          if (element.matches(".stats")) countUp(element);
         }
       },
       { threshold: [0, threshold] },
@@ -109,7 +136,7 @@ if (motion.matches && "IntersectionObserver" in window) {
   }
   observe(
     "section",
-    "section > h2, .shortcuts a, .degree-card, .credential, .time-row, .stats, .breakdown a, .topics a, .focus a",
+    "section > h2, .shortcuts a, .degree-card, .credential, .time-row, .breakdown a, .topics a, .focus a",
     0.35,
   );
   observe("card", ".project, .snapshot .chips", 0.22);
