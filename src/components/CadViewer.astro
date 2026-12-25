@@ -1,0 +1,198 @@
+<dialog id="cad-viewer" aria-labelledby="cad-title">
+  <div class="cad-header">
+    <i class="bi bi-box" aria-hidden="true"></i>
+    <h3 id="cad-title"></h3>
+    <button type="button" class="close" aria-label="Close 3D viewer" autofocus>
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  <div class="cad-stage">
+    <canvas
+      tabindex="0"
+      aria-label="3D model. Use arrow keys to rotate, plus and minus to zoom, and Home to reset."
+    ></canvas>
+    <button type="button" data-cover hidden></button>
+    <p role="status"></p>
+  </div>
+  <div class="cad-footer">
+    <span>Drag to rotate · Scroll or pinch to zoom</span>
+    <fieldset aria-label="Model controls" disabled>
+      <button type="button" data-spin aria-pressed="false">
+        <i class="bi bi-arrow-repeat"></i> Spin
+      </button>
+      <button type="button" data-out aria-label="Zoom out">
+        <i class="bi bi-dash-lg"></i>
+      </button>
+      <button type="button" data-in aria-label="Zoom in">
+        <i class="bi bi-plus-lg"></i>
+      </button>
+      <button type="button" data-reset>
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+    </fieldset>
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>("#cad-viewer")!;
+  const status = viewer.querySelector("p")!;
+  const controls = viewer.querySelector("fieldset")!;
+  let session: AbortController | undefined;
+  function stop() {
+    session?.abort();
+    controls.disabled = true;
+    viewer.querySelector<HTMLButtonElement>("[data-cover]")!.hidden = true;
+  }
+  viewer
+    .querySelector(".close")!
+    .addEventListener("click", () => viewer.close());
+  viewer.addEventListener("close", stop);
+  window.addEventListener("popstate", () => viewer.close());
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    "button[data-model]",
+  )) {
+    button.addEventListener("click", async () => {
+      stop();
+      const { signal } = (session = new AbortController());
+      button.closest("article")?.querySelector("video")?.pause();
+      viewer.querySelector("h3")!.textContent = button.dataset.title!;
+      status.textContent = "Loading 3D model…";
+      viewer.showModal();
+      try {
+        const { showModel } = await import("../scripts/cad");
+        if (signal.aborted) return;
+        await showModel(viewer, button.dataset.model!, signal);
+        if (signal.aborted) return;
+        controls.disabled = false;
+        status.textContent = "";
+      } catch (error) {
+        if (signal.aborted) return;
+        stop();
+        console.error(error);
+        status.textContent =
+          "The model couldn’t load. Try a browser with WebGL 2 enabled or close this viewer to see the project images.";
+      }
+    });
+  }
+</script>
+
+<style>
+  #cad-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    max-width: 1440px;
+    background: white;
+  }
+  .cad-header,
+  .cad-footer,
+  fieldset,
+  fieldset button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cad-header,
+  .cad-footer {
+    padding: 12px 18px;
+    color: var(--accent);
+  }
+  .cad-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .cad-header h3 {
+    flex: 1;
+  }
+  .cad-stage {
+    position: relative;
+    min-height: 0;
+    background: radial-gradient(ellipse at center, #fff 40%, var(--soft));
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  [data-cover] {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 8px 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  [data-cover]:hover {
+    background: var(--soft);
+  }
+  canvas:focus-visible {
+    outline-offset: -4px;
+  }
+  p:not(:empty) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+    background: var(--soft);
+  }
+  .cad-footer {
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  fieldset {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    gap: 6px;
+  }
+  fieldset button {
+    padding: 0 12px;
+    height: 40px;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: white;
+    gap: 6px;
+  }
+  fieldset button:hover {
+    background: var(--soft);
+  }
+  fieldset button[aria-pressed="true"] {
+    color: white;
+    background: var(--accent);
+  }
+  fieldset:disabled button {
+    opacity: 0.5;
+    cursor: default;
+  }
+  @media (max-width: 700px) {
+    #cad-viewer[open] {
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+    }
+    .cad-header h3 {
+      font-size: 16px;
+    }
+    .cad-footer {
+      justify-content: center;
+      padding: 10px 5px;
+      font-size: 13px;
+    }
+    fieldset button {
+      padding: 0 9px;
+    }
+  }
+</style>

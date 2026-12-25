@@ -15,7 +15,7 @@ Open [the local site](http://127.0.0.1:4321/). Press Ctrl+C to stop. Development
 
 ## Edit content
 
-- Set `featured: true` in a project's Markdown file to show it on the homepage. The full collection at `projects.html` includes every published project.
+- Set `featured: true` in a project's Markdown file to show it on the homepage. Use `featuredOrder` to set its position, starting at 1. The full collection at `projects.html` includes every published project.
 - Add earned certifications to `profile.certifications` in `src/data/profile.ts`. The skill name links the credential to projects that use that skill.
 
 - Update the downloadable public résumé at `public/Steve-Zhong-Resume.pdf`. Keep the full copy with private contact details outside the repository.
@@ -24,7 +24,9 @@ Open [the local site](http://127.0.0.1:4321/). Press Ctrl+C to stop. Development
 
 - Put a headshot in `public/images/` and set `portrait` in `src/data/profile.ts` to a path such as `images/steve.jpg`. Leave it empty to display initials. That file also holds the intro, contact links, experience and interests.
 - Use `media: []` for a text-only project. The lamp viewer uses the first two media entries for the prototype photo and perspective sketch. The remaining entries appear in the design notebook. The numbered callouts in `src/components/Lamp.astro` use the coordinates of the original SOLIDWORKS export in `public/images/lotus/assembly.png`.
-- Edit or duplicate a Markdown file in `src/projects/`. Keep each ID unique and stable. Use a quoted date for sorting, an optional display period, existing skill names and interest IDs. The first media entry is the cover. Use a landscape image with an 8∶5 crop and update its caption. Add more entries for a gallery. Set `draft: true` to omit a project. Everything in `public/` is copied to the build, so keep private files outside it.
+- Edit or duplicate a Markdown file in `src/projects/`. Keep each ID unique and stable. Use a quoted date for sorting, an optional display period, existing skill names and interest IDs. Set `draft: true` to omit a project. Everything in `public/` is copied to the build, so keep private files outside it.
+- The first `media` entry supplies the card cover and replaces the temporary TiMED image automatically. Keep the subject within a centered 1.21∶1 crop and add a caption. For an assembly animation, set `video` to an MP4 path relative to `public/` and include at least one image. The first image is the video poster and the other images form the drawing gallery.
+- For a 3D assembly, put a self-contained GLB in `public/models/`, add `model: models/launcher.glb` with the appropriate filename, and include a cover image. Three.js and the selected file load on demand. The current web copies use Meshopt compression. Keep the tread's “Motor Assembly” and “Inner Plate-1” node names when re-exporting so visitors can switch between the exposed track and full assembly. The lamp's opening view and material settings live in `src/scripts/cad.ts`.
 - Update terms and classes in `src/data/courses.ts`. Add `true` after a course title to include it in Relevant coursework. All courses includes every entry.
 - Edit disciplines, branches and optional self-ratings in `src/data/skills.ts`. When some skills have ratings, hollow nodes indicate unrated skills. Without ratings, nodes of the same depth have equal size and the Bars view counts linked projects and roles. The example ratings never ship.
 - Change colors and fonts in `src/styles/theme.css`. Graph category colors live in `src/data/skills.ts`.

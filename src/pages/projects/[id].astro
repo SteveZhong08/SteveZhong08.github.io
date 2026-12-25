@@ -2,6 +2,7 @@
 import { projects } from "../../data/work";
 import Layout from "../../components/Layout.astro";
 import Project from "../../components/Project.astro";
+import CadViewer from "../../components/CadViewer.astro";
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { id: p.id } }));
 }
@@ -10,4 +11,5 @@ const project = projects.find((p) => p.id === Astro.params.id)!;
 
 <Layout title={project.title}>
   <Project project={project} standalone />
+  <CadViewer />
 </Layout>

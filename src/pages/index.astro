@@ -9,6 +9,7 @@ import Breakdown from "../components/Breakdown.astro";
 import Chips from "../components/Chips.astro";
 import Radial from "../components/Radial.astro";
 import Project from "../components/Project.astro";
+import CadViewer from "../components/CadViewer.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
 import Graph from "../components/Graph.astro";
 import Interest from "../components/Interest.astro";
@@ -23,7 +24,9 @@ import {
   interestURL,
   base,
 } from "../data/work";
-const featured = projects.filter((p) => p.featured);
+const featured = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity));
 const shortcuts = [
   ["tools", "Projects", "#projects"],
   ["briefcase", "Experience", "#experience"],
@@ -282,4 +285,5 @@ function counts(p: number, r: number) {
       ))}
     </div>
   </dialog>
+  <CadViewer />
 </Layout>

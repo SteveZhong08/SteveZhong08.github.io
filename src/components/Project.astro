@@ -20,7 +20,8 @@ const { Content } = p;
 const i = projects.indexOf(p);
 const linked = roles.filter((role) => p.roles?.includes(role.id));
 const lamp = p.id === "pearl-lotus";
-const gallery = lamp ? p.media.slice(1) : p.media;
+const notebook = lamp || !!p.video;
+const gallery = notebook || p.model ? p.media.slice(1) : p.media;
 const tools = lamp
   ? ["SOLIDWORKS", "GD&T", "FDM printing"]
   : p.skills.slice(0, 3);
@@ -39,23 +40,58 @@ const tools = lamp
   <div class="project-byline">
     {p.contribution && <strong>{p.contribution}</strong>}
     <span>{tools.join(" · ")}</span>
+    {p.model && (
+      <button
+        type="button"
+        class="action open-cad"
+        data-model={base + p.model}
+        data-title={p.title}
+        aria-haspopup="dialog"
+      >
+        <i class="bi bi-box" aria-hidden="true"></i> View in 3D
+      </button>
+    )}
   </div>
+  {p.model && !lamp && !p.video && (
+    <button class="enlarge model-photo" aria-label={"Enlarge " + p.title}>
+      <img
+        loading="lazy"
+        src={base + p.media[0].file}
+        alt={p.media[0].caption}
+      />
+    </button>
+  )}
   {lamp && <Lamp media={p.media} />}
+  {p.video && (
+    <figure class="assembly-video">
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster={base + p.media[0].file}
+        src={base + p.video}
+        aria-label={p.title + " assembly animation"}
+      ></video>
+      <figcaption>
+        {p.media[0].caption} <a href={base + p.video}>Open animation ↗</a>
+      </figcaption>
+    </figure>
+  )}
   <div class="case-study">
     <Content />
   </div>
   {gallery.length > 0 && (
-    <div class:list={["gallery", { notebook: lamp }]}>
-      {lamp && <h2>Design process and drawings</h2>}
+    <div class:list={["gallery", { notebook }]}>
+      {notebook && <h2>Design process and drawings</h2>}
       {gallery.map((m, index) => (
-        <figure hidden={!lamp && index !== 0}>
+        <figure hidden={!notebook && index !== 0}>
           <button aria-label={"Enlarge " + m.caption} class="enlarge">
             <img loading="lazy" src={base + m.file} alt={m.caption} />
           </button>
           <figcaption>{m.caption}</figcaption>
         </figure>
       ))}
-      {!lamp && gallery.length > 1 && (
+      {!notebook && gallery.length > 1 && (
         <div class="gallery-controls">
           <button aria-label="Previous image" data-step="-1">
             ←

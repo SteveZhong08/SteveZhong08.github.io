@@ -108,6 +108,7 @@
 }
 @media (max-width: 991px) {
   .projects.featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .featured .description {
@@ -160,13 +161,6 @@
   }
 }
 @media (max-width: 767px) {
-  .projects .has-cover:first-child {
-    grid-column: 1 / -1;
-  }
-  .projects.featured {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
   .credential {
     align-items: start;
     gap: 12px;
@@ -331,7 +325,8 @@
     gap: 5px;
     padding: 9px 12px;
   }
-  .projects {
+  .projects,
+  .projects.featured {
     grid-template-columns: 1fr;
   }
   .topics {

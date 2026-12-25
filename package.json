@@ -16,9 +16,11 @@
     "@fontsource-variable/roboto": "^5.3.1",
     "astro": "^7.5.3",
     "bootstrap-icons": "^1.13.2",
+    "three": "^0.188.0",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@types/three": "^0.188.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2"
   }

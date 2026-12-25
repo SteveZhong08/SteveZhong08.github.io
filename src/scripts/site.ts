@@ -57,6 +57,7 @@ function remember() {
 }
 function render(restore = false) {
   if (!drawer || !body) return;
+  body.querySelectorAll("video").forEach((video) => video.pause());
   const hash = location.hash;
   const graph = hash.startsWith("#skill-graph");
   const stories = Array.from(

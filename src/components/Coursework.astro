@@ -4,7 +4,9 @@ import { profile } from "../data/profile";
 import "../styles/education.css";
 import { base, projectURL, projects } from "../data/work";
 const count = terms.reduce((sum, term) => sum + term.courses.length, 0);
-const lamp = projects.find((p) => p.id === "pearl-lotus");
+const courseProjects = projects.filter(
+  (p) => p.context === "Georgia Tech · ME 1670",
+);
 ---
 
 <div class="coursework">
@@ -44,11 +46,12 @@ const lamp = projects.find((p) => p.id === "pearl-lotus");
             <dt>{code}</dt>
             <dd>
               {name}
-              {code === "ME 1670" && lamp && (
-                <a data-project={lamp.id} href={projectURL(lamp.id)}>
-                  {lamp.title} →
-                </a>
-              )}
+              {code === "ME 1670" &&
+                courseProjects.map((p) => (
+                  <a data-project={p.id} href={projectURL(p.id)}>
+                    {p.title} →
+                  </a>
+                ))}
             </dd>
           </div>
         ))}

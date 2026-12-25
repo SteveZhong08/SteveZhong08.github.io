@@ -7,6 +7,7 @@ contribution: Mechanical lead · Team of four
 context: HackGT 13
 summary: I designed seven parts in 36 hours and tested the dispenser with four capsule sizes and two tablet shapes.
 featured: true
+featuredOrder: 2
 skills:
   [
     "SOLIDWORKS",

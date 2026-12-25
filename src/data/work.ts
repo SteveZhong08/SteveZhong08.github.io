@@ -10,6 +10,9 @@ export type Project = {
   context: string;
   summary: string;
   featured?: boolean;
+  featuredOrder?: number;
+  video?: string;
+  model?: string;
   skills: string[];
   interests: string[];
   roles?: string[];

@@ -10,19 +10,24 @@ const { items, featuredOnly = false } = Astro.props;
 
 <div class:list={["projects", { featured: featuredOnly }]}>
   {items.map((p) => (
-    <a
-      class:list={["project panel", { "has-cover": p.media.length > 0 }]}
-      href={projectURL(p.id)}
-      data-project={p.id}
-    >
-      {p.media.length > 0 && (
-        <img
-          loading="lazy"
-          alt={p.media[0].caption}
-          src={base + p.media[0].file}
-          width="800"
-          height="500"
-        />
+    <a class="project panel" href={projectURL(p.id)} data-project={p.id}>
+      {p.media.length > 0 ? (
+        <div class="project-cover">
+          <img
+            loading="lazy"
+            alt={p.media[0].caption}
+            src={base + p.media[0].file}
+            width="800"
+            height="500"
+          />
+        </div>
+      ) : (
+        p.id === "timed" && (
+          <div class="project-cover photo-placeholder">
+            <i class="bi bi-capsule" aria-hidden="true"></i>
+            Photo coming soon
+          </div>
+        )
       )}
       <div class="description">
         <small>
@@ -33,9 +38,9 @@ const { items, featuredOnly = false } = Astro.props;
           {p.title} <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
         </h3>
         <p>{p.summary}</p>
-        {p.id === "pearl-lotus" && (
+        {p.model && (
           <strong class="assembly-link">
-            <i class="bi bi-layers"></i> Explore the assembly →
+            <i class="bi bi-box" aria-hidden="true"></i> Explore in 3D →
           </strong>
         )}
         <div>
