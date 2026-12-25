@@ -150,7 +150,7 @@ export const roles = [
     end: "2026-05",
     logo: "images/experience/frc5160.png",
     summary:
-      "I joined Team 5160 as a sophomore and became mechanical lead my junior year. I designed and fabricated competition robot mechanisms, from the ball handoff to the climbing claw.",
+      "I joined Team 5160 as a member during my sophomore year. I first led a mechanical subteam and later took responsibility for the entire mechanical team. I also designed and built mechanisms for our competition robot, including the ball handoff and climbing claw.",
     details: [
       "Compared the exit velocity and throughput of two launcher prototypes.",
       "Evaluated transfer materials for cost and durability. The polycord handoff ran through competition without breaking.",

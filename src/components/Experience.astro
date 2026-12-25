@@ -24,7 +24,7 @@ const related = projects.filter((project) => project.roles?.includes(role.id));
     </a>
   )}
   <div class="caption">
-    {role.id === "education" ? "Education" : "Experience"} · {range(role)}
+    {role.id === "education" ? "Education" : "memberStart" in role ? "Leadership" : "Experience"} · {range(role)}
   </div>
   <h1>{role.title}</h1>
   <div class="employer">

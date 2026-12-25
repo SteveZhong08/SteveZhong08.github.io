@@ -9,7 +9,7 @@ const rows = experiences.map((role) => {
   const joined = Date.parse(teamStart(role));
   const start = Date.parse(role.start);
   const dates = joined < start
-    ? `Member, ${label(teamStart(role))} – ${label(new Date(start - 1).toISOString())}. ${role.title}, ${range(role)}`
+    ? `Member, ${label(teamStart(role))} – ${label(new Date(start - 1).toISOString())}. Subteam lead, then ${role.title}, ${range(role)}`
     : `${role.title}, ${range(role)}`;
   return { role, joined, start, end: endTime(role.end, now), dates };
 });
@@ -76,7 +76,7 @@ const interval = (a: number, b: number) => ({
             <strong>
               {role.id === "education" ? "Georgia Tech" : role.name}
             </strong>
-            <small>{joined < start && "Member → "}{role.title}</small>
+            <small>{role.title}</small>
           </span>
         </span>
         <span class="track">
