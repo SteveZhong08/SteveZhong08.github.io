@@ -162,7 +162,7 @@ function counts(p: number, r: number) {
     </section>
     <div class="panels">
       <div class="soft focus">
-        <div class="caption">My interests</div>
+        <div class="caption">My interests <small data-interest-count></small></div>
         {profile.focus.map(([icon, name, text, id]) => (
           <a
             href={interestURL(id)}
@@ -179,7 +179,7 @@ function counts(p: number, r: number) {
           </a>
         ))}
       </div>
-      <a class="soft preview" href={graphURL()} data-graph>
+      <div class="soft preview">
         <div class="caption">
           Skill graph {demo && <small>Demo skills & ratings</small>}
         </div>
@@ -187,19 +187,24 @@ function counts(p: number, r: number) {
           <Radial mini />
           <div class="legend">
             {disciplines.map((d) => (
-              <span data-discipline={d.name}>
+              <a
+                data-discipline={d.name}
+                href={graphURL("discipline", d.name)}
+                data-graph
+                aria-haspopup="dialog"
+              >
                 <i class="dot" style={{ background: d.color }}></i>
                 {d.name}
-                <small></small>
+                <small aria-hidden="true"></small>
                 <b>{skills.filter((s) => s.discipline === d.name).length}</b>
-              </span>
+              </a>
             ))}
-            <strong>
+            <a class="graph-link" href={graphURL()} data-graph aria-haspopup="dialog">
               Explore the skill graph  <i class="bi bi-arrow-right"></i>
-            </strong>
+            </a>
           </div>
         </div>
-      </a>
+      </div>
     </div>
     <Timeline />
     <section id="certifications">

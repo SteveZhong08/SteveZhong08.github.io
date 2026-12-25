@@ -147,7 +147,7 @@ header nav,
 .topics a,
 .shortcuts a,
 .focus a,
-.legend span,
+.legend [data-discipline],
 .chips,
 .identity,
 .stats,
@@ -397,7 +397,6 @@ section {
 }
 .shortcuts a:hover,
 .topics a:hover,
-.preview:hover,
 .project:hover {
   box-shadow: 0 7px 24px rgb(6 92 194 / 13%);
   transform: translateY(-3px);
@@ -447,12 +446,15 @@ section {
   margin-left: auto;
   color: var(--accent);
 }
-.focus a:is(:hover, :focus-visible) {
+.focus a.is-match {
+  background: var(--tint);
+}
+.focus a:is(:hover, :focus-visible, .is-match) {
   box-shadow:
     0 0 0 1px var(--border),
     var(--shadow);
 }
-.focus a:is(:hover, :focus-visible) .round {
+.focus a:is(:hover, :focus-visible, .is-match) .round {
   background: var(--accent);
   color: white;
 }
@@ -471,6 +473,13 @@ section {
   background: var(--tint);
   color: var(--accent);
 }
+.preview {
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+.preview:is(:hover, :focus-within) {
+  box-shadow: var(--shadow);
+}
 .mini-layout {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -483,17 +492,19 @@ section {
   min-width: 0;
   container-type: inline-size;
 }
-.legend span {
+.legend [data-discipline] {
+  position: relative;
+  z-index: 1;
   color: var(--body);
   gap: 8px;
   line-height: 22px;
-  margin-bottom: 10px;
+  padding-block: 5px;
   border-radius: 7px;
   padding-inline: 7px;
   margin-inline: -7px;
   transition: background-color 0.18s;
 }
-.legend .related {
+.legend .is-match {
   background: var(--active);
   color: var(--navy);
 }
@@ -524,7 +535,7 @@ section {
 .legend b[data-matches]::before {
   content: attr(data-matches) " / ";
 }
-.legend span > :is(.dot, b) {
+.legend [data-discipline] > :is(.dot, b) {
   flex-shrink: 0;
 }
 .preview [data-preview-node] {
@@ -537,9 +548,16 @@ section {
   margin-left: auto;
   color: var(--muted);
 }
-.legend strong {
+.legend .graph-link {
   display: block;
+  font-weight: 700;
   padding-top: 8px;
+}
+.graph-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
 }
 .dot {
   display: inline-block;

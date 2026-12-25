@@ -263,8 +263,8 @@
   .legend {
     font-size: 13px;
   }
-  .legend span {
-    margin-bottom: 4px;
+  .legend [data-discipline] {
+    padding-block: 3px;
   }
   section > h2 {
     font-size: 30px;
