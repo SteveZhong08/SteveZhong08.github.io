@@ -91,6 +91,9 @@
     background: none;
     color: white;
   }
+  .credential-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .intro {
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 36px;
@@ -179,9 +182,8 @@
   .credential h3 {
     font-size: 17px;
   }
-  .credential-links {
-    align-items: start;
-    flex-direction: column;
+  .credential-list {
+    grid-template-columns: 1fr;
     gap: 10px;
   }
   .more-projects {
@@ -202,8 +204,27 @@
   .portrait {
     width: 132px;
   }
-  .bio h1 {
-    margin-bottom: 12px;
+  .bio {
+    display: contents;
+  }
+  .hero-title {
+    order: -1;
+    margin: 0;
+  }
+  .hero-title h1 {
+    font-size: 34px;
+  }
+  .bio p {
+    margin: 0;
+    text-align: left;
+  }
+  .focus a {
+    gap: 9px;
+    padding: 10px;
+  }
+  .focus .round {
+    width: 36px;
+    height: 36px;
   }
   .shortcuts {
     display: grid;

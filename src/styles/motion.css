@@ -351,13 +351,30 @@
     opacity: 0;
     animation: pulse 1.35s calc(1.08s + var(--stagger)) ease-out 3;
   }
-  .preview.entered .mini,
-  .radial.entered {
+  .preview.entered .mini {
     --phase: 0.35s;
+  }
+  .radial.entered {
+    --phase: 0.1s;
+    --draw-time: 0.32s;
+  }
+  @keyframes branch-in {
+    from {
+      opacity: 0.55;
+    }
+  }
+  .radial.entered g {
+    animation: branch-in 0.26s ease-out backwards;
+  }
+  .radial.entered .branch {
+    animation-delay: 0.1s;
+  }
+  .radial.entered .leaf {
+    animation-delay: 0.2s;
   }
   :is(.preview.entered .mini, .radial.entered) path[data-depth] {
     stroke-dasharray: 1;
-    animation: draw 0.64s ease-out var(--delay, 0s) backwards;
+    animation: draw var(--draw-time, 0.64s) ease-out var(--delay, 0s) backwards;
   }
   :is(.preview.entered .mini, .radial.entered) path[data-depth="2"] {
     --delay: var(--phase);
@@ -365,7 +382,7 @@
   :is(.preview.entered .mini, .radial.entered) path[data-depth="3"] {
     --delay: calc(2 * var(--phase));
   }
-  :is(.preview.entered .mini, .radial.entered) g {
+  .preview.entered .mini g {
     animation: appear 0.46s ease-out var(--delay, 0.24s) backwards;
   }
   .branch {
@@ -421,12 +438,14 @@
   .credential.entered .award {
     animation: rise 0.65s 0.2s ease-out backwards;
   }
-  .credential-links i {
+  .credential-action i,
+  .focus .bi-chevron-right {
     display: inline-block;
     transition: transform 0.25s ease;
   }
-  .credential-links a:is(:hover, :focus-visible) i {
-    transform: translate(2px, -2px);
+  .credential:is(:hover, :focus-visible) .credential-action i,
+  .focus a:is(:hover, :focus-visible) .bi-chevron-right {
+    transform: translateX(3px);
   }
   a:hover .round {
     transform: rotate(-7deg) scale(1.08);
@@ -444,22 +463,31 @@
   .description {
     background: white;
   }
-  .gallery figure.entered,
+  .gallery figure.entered {
+    animation: arrive 0.4s ease-out;
+  }
+  @keyframes drawer-in {
+    from {
+      opacity: 0.76;
+      translate: 0 8px;
+    }
+  }
+
   .drawer-body > [data-page].entered,
   .explorer .selection.entered {
-    animation: arrive 0.4s ease-out;
+    animation: drawer-in 0.22s ease-out;
   }
   dialog,
   dialog::backdrop {
     opacity: 0;
     transition:
-      opacity 0.28s ease,
-      translate 0.36s ease,
-      display 0.36s allow-discrete,
-      overlay 0.36s allow-discrete;
+      opacity 0.17s ease,
+      translate 0.23s ease,
+      display 0.23s allow-discrete,
+      overlay 0.23s allow-discrete;
   }
   dialog {
-    translate: 0 32px;
+    translate: 0 14px;
   }
   dialog[open],
   dialog[open]::backdrop {
@@ -472,7 +500,8 @@
       opacity: 0;
     }
     dialog[open] {
-      translate: 0 32px;
+      opacity: 0.75;
+      translate: 0 14px;
     }
   }
   @media (max-width: 1199px) {

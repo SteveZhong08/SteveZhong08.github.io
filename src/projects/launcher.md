@@ -8,7 +8,7 @@ contribution: Mechanical lead
 context: FIRST Robotics · Team 5160
 summary: I compared exit velocity and throughput on two launchers, one with an adjustable hood and one that fired multiple balls at once.
 featured: true
-featuredOrder: 3
+featuredOrder: 2
 model: models/launcher.glb
 skills:
   [

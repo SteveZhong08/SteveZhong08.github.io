@@ -65,6 +65,7 @@ function render(restore = false) {
   );
   const story = stories.find(({ dataset }) => {
     if (dataset.collection) return hash === "#all-projects";
+    if (dataset.certId) return hash === "#cert=" + dataset.certId;
     if (dataset.roleId)
       return (
         hash === "#role=" + dataset.roleId || hash === "#" + dataset.roleId
@@ -124,9 +125,11 @@ function closeDrawer() {
         ? "#projects"
         : location.hash.startsWith("#skill-graph")
           ? "#skills"
-          : location.hash.startsWith("#interest=")
-            ? "#interests"
-            : "#experience",
+          : location.hash.startsWith("#cert=")
+            ? "#certifications"
+            : location.hash.startsWith("#interest=")
+              ? "#interests"
+              : "#experience",
     );
     render();
     document.querySelector(location.hash)?.scrollIntoView();
@@ -185,6 +188,9 @@ document.addEventListener("click", (event) => {
   } else if (link.dataset.project) {
     event.preventDefault();
     openHash("#project=" + link.dataset.project);
+  } else if (link.dataset.cert) {
+    event.preventDefault();
+    openHash("#cert=" + link.dataset.cert);
   } else if (link.dataset.role) {
     event.preventDefault();
     openHash("#role=" + link.dataset.role);

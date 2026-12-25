@@ -28,8 +28,8 @@ const links = [
   "Experience",
   "Certifications",
   "Skills",
-  "Skill Graph",
   "Interests",
+  "Skill Graph",
 ];
 ---
 
@@ -76,6 +76,9 @@ const links = [
     <header id="header">
       <a class="brand" href={base + "#about"}>
         {profile.portrait && <img src={base + profile.portrait} alt="" />}
+        <span class="brand-mark" aria-hidden="true">
+          SZ
+        </span>
         {profile.name}
       </a>
       <Social />
@@ -85,6 +88,7 @@ const links = [
           <a
             data-graph={label === "Skill Graph" && home ? "" : undefined}
             class:list={{
+              "graph-nav": label === "Skill Graph",
               active: !home && active === label,
             }}
             href={
@@ -93,6 +97,9 @@ const links = [
                 : base + "#" + label.toLowerCase()
             }
           >
+            {label === "Skill Graph" && (
+              <i class="bi bi-diagram-3" aria-hidden="true"></i>
+            )}{" "}
             {label}
           </a>
         ))}

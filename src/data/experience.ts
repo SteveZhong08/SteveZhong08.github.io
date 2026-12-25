@@ -13,7 +13,7 @@ export const experiences = [
     details: [],
     skills: ["Engineering drawings", "Statics", "SOLIDWORKS", "CAD"],
   },
-  ...roles,
+  ...[...roles].sort((a, b) => b.start.localeCompare(a.start)),
 ];
 
 export function label(date: string) {

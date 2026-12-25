@@ -20,6 +20,11 @@ const { items, featuredOnly = false } = Astro.props;
             width="800"
             height="500"
           />
+          {p.featured && p.model && (
+            <span class="model-badge">
+              <i aria-hidden="true" class="bi bi-box"></i> 3D model
+            </span>
+          )}
         </div>
       ) : (
         p.id === "timed" && (

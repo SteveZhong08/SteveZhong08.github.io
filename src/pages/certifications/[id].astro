@@ -1,0 +1,20 @@
+---
+import { credentials } from "../../data/credentials";
+import Layout from "../../components/Layout.astro";
+import Credential from "../../components/Credential.astro";
+export function getStaticPaths() {
+  return credentials.map((cert) => ({
+    params: { id: cert.id },
+    props: { cert },
+  }));
+}
+const { cert } = Astro.props;
+---
+
+<Layout
+  title={cert.name}
+  description={cert.description}
+  active="Certifications"
+>
+  <Credential cert={cert} standalone />
+</Layout>

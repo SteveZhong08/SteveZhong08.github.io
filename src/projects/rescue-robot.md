@@ -7,7 +7,7 @@ context: Georgia Tech · ME 1670
 contribution: Track system designer · Team of three
 summary: I modeled the entire track system from scratch, including the drive, camera mount and lighting.
 featured: true
-featuredOrder: 4
+featuredOrder: 1
 model: models/tread.glb
 modelNote: Track model under revision for part interference.
 skills:

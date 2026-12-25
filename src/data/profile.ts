@@ -1,10 +1,9 @@
 export const profile = {
   name: "Steve Zhong",
-  greeting: "Hi, I’m Steve",
   portrait: "",
   intro: [
-    "I’m a mechanical engineering student at Georgia Tech. I like figuring out how a mechanism should work, then building it to see what I missed. I’m especially interested in propulsion and the hardware that makes space exploration possible.",
-    "I also enjoy robotics. What draws me in is seeing how a small change in a part can affect the way an entire assembly moves. On my FIRST team, I built launchers and a climbing claw. Away from the workbench, I play clarinet and table tennis, and I crochet.",
+    "I design and build mechanisms for robots and study rocket propulsion at Georgia Tech. For our search and rescue robot, I modeled the entire track assembly from scratch, including the camera and light mount.",
+    "On my FIRST Robotics team, I built launchers and a climbing claw. Now I’m learning how propellant pumps work with the Yellow Jacket Space Program. Away from the workbench, I play clarinet and table tennis, and I crochet.",
   ],
   email: "szhong78@gatech.edu",
   linkedin: "https://www.linkedin.com/in/steve-zhong-gt/",
@@ -12,25 +11,17 @@ export const profile = {
   school: "Georgia Institute of Technology",
   degree: "B.S. in Mechanical Engineering",
   gpa: "4.00",
-  certifications: [
-    {
-      name: "Certified SOLIDWORKS Associate",
-      abbreviation: "CSWA",
-      logo: "images/solidworks.png",
-      skill: "SOLIDWORKS",
-    },
-  ],
   start: "2026-08",
   graduation: "2029-05",
   focus: [
-    ["tools", "Mechanical Design", "Mechanisms, CAD and fabrication", "design"],
+    ["tools", "Mechanical Design", "From CAD to printed assemblies", "design"],
     [
       "rocket-takeoff-fill",
       "Aerospace",
-      "Propulsion and space hardware",
+      "Rocket propulsion and turbomachinery",
       "space",
     ],
-    ["robot", "Robotics", "Building and testing moving assemblies", "robotics"],
+    ["robot", "Robotics", "Tracked robots and FRC launchers", "robotics"],
   ],
 };
 

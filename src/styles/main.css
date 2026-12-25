@@ -95,7 +95,43 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 44px 0 64px;
+  padding: 0 calc((100% - 1116px) / 2);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--navy) 5%, transparent);
+}
+@media (min-width: 1400px) {
+  header {
+    padding-inline: calc((100% - 1296px) / 2);
+  }
+}
+.brand-mark {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font: 700 17px/1 var(--title);
+    letter-spacing: -0.05em;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(140deg, var(--accent), var(--navy));
+  }
+  header nav .graph-nav {
+    margin-left: 12px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    font-weight: 650;
+  }
+  .graph-nav i {
+    margin-right: 4px;
+  }
 }
 .brand {
   font-size: 21px;
@@ -188,8 +224,30 @@ section {
   color: var(--navy);
   font: 700 16px/1.4 var(--title);
 }
+.highlights {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.highlights > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-weight: 600;
+  background: var(--soft);
+  color: var(--navy);
+}
+.highlights a {
+  background: white;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.highlights a:hover {
+  background: var(--tint);
+}
 .gpa {
-  margin-top: 2px;
   color: var(--accent);
   font-weight: 600;
 }
@@ -238,8 +296,19 @@ section {
   font: 400 16.8px/1.7 var(--copy);
   color: color-mix(in srgb, var(--body) 90%, white);
 }
-.bio h1 {
+.hero-title {
   margin-bottom: 16px;
+  line-height: 1.35;
+}
+.hero-title h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  letter-spacing: -0.035em;
+}
+.hero-title strong {
+  display: block;
+  font: 600 clamp(20px, 2vw, 25px)/1.4 var(--title);
+  color: var(--accent);
+  margin-top: 4px;
 }
 .bio p {
   margin-bottom: 12px;
@@ -338,10 +407,14 @@ section {
 .focus {
   display: grid;
   grid-template-rows: auto repeat(3, 1fr);
-  row-gap: 14px;
+  row-gap: 9px;
 }
 .focus a {
-  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: white;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--navy) 5%, transparent);
+  gap: 12px;
   font-size: 14px;
   color: var(--muted);
   line-height: 1.35;
@@ -349,7 +422,20 @@ section {
 .project:is(:hover, :focus-visible) h3 {
   color: var(--accent);
 }
-.focus a:hover h3,
+.focus .bi-chevron-right {
+  margin-left: auto;
+  color: var(--accent);
+}
+.focus a:is(:hover, :focus-visible) {
+  box-shadow:
+    0 0 0 1px var(--border),
+    var(--shadow);
+}
+.focus a:is(:hover, :focus-visible) .round {
+  background: var(--accent);
+  color: white;
+}
+
 .role > a:hover {
   color: var(--accent);
   text-decoration: underline;
@@ -361,8 +447,8 @@ section {
 .focus .round {
   width: 44px;
   height: 44px;
-  background: var(--accent);
-  color: white;
+  background: var(--tint);
+  color: var(--accent);
 }
 .mini-layout {
   display: grid;
@@ -796,7 +882,23 @@ section {
   position: relative;
   overflow: hidden;
 }
+.model-badge {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  color: white;
+  background: color-mix(in srgb, var(--navy) 92%, transparent);
+  border-radius: 24px;
+  font: 600 13px/1.4 var(--copy);
+  pointer-events: none;
+  box-shadow: 0 2px 8px #112f5120;
+}
 .project-cover {
+  position: relative;
   aspect-ratio: 1764 / 1453;
   overflow: hidden;
   background: white;
@@ -976,55 +1078,84 @@ section {
   margin-right: 5px;
   vertical-align: 1px;
 }
+.credential-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
 .credential {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 22px;
-  padding: 22px 24px;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 19px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: linear-gradient(
-    100deg,
-    var(--soft),
-    color-mix(in srgb, var(--soft) 75%, white) 22%,
-    white 78%
-  );
+  background: linear-gradient(125deg, var(--soft), white 68%);
+}
+.credential > div {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+@media (min-width: 768px) {
+  .credential[data-cert="cswa"] {
+    grid-column: 1/-1;
+    align-items: center;
+    background: linear-gradient(110deg, var(--tint), var(--soft) 45%, white);
+  }
+  .credential[data-cert="cswa"] > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 16px;
+    flex: 1;
+  }
+  .credential[data-cert="cswa"] h3 {
+    margin-bottom: 0;
+    font-size: 20px;
+  }
+  .credential[data-cert="cswa"] .credential-action {
+    grid-area: 1/2/3/3;
+    margin: 0 4px;
+  }
+}
+.credential:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+.credential .issuer {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.credential h3 {
+  font-size: 18px;
+  margin: 4px 0 14px;
+  line-height: 1.3;
+}
+.credential-action {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: auto;
+}
+.credential-action i {
+  margin-left: 3px;
 }
 .award {
   flex: none;
-  aspect-ratio: 1;
-  border-radius: 50%;
   display: grid;
   place-items: center;
+  font-size: 22px;
+  border-radius: 50%;
+  width: 46px;
+  aspect-ratio: 1;
   padding: 5px;
   overflow: hidden;
   background: white;
   box-shadow:
     0 0 0 1px var(--line),
     0 4px 12px var(--soft);
-  width: 62px;
-}
-.credential h3 {
-  font-size: 20px;
-}
-.credential-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: 9px;
-  font-size: 14px;
-}
-.credential-links a {
-  font-weight: 600;
-}
-.credential-links a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.credential-links i {
-  font-size: 12px;
 }
 #interests {
   padding-bottom: 36px;

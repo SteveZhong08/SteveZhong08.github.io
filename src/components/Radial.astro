@@ -177,7 +177,9 @@ const opacity = (n: Node) =>
         : 14.5
       : dense
         ? 12.4
-        : 15;
+        : n.name.length >= 17
+          ? 15
+          : 17;
     return (
       <g
         transform={`translate(${x} ${y}) rotate(${rotation})`}

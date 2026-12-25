@@ -450,3 +450,102 @@ dialog .explorer aside {
     grid-template-columns: 88px 1fr 20px;
   }
 }
+
+/* Keep the diagram in view while the filters and detail panel scroll. */
+@media (min-width: 900px) {
+  #drawer:has(.explorer:not([hidden])) {
+    height: calc(100svh - 32px);
+    width: calc(100% - 32px);
+  }
+  .drawer-body:has(.explorer:not([hidden]) .radial-box:not([hidden])) {
+    container-type: size;
+  }
+  #drawer .explorer:has(.radial-box:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(370px, 36vw, 525px);
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: 20px;
+    padding: 16px 20px;
+    min-height: 100%;
+    align-items: start;
+    & .canvas-layout {
+      display: contents;
+    }
+    & .diagram {
+      grid-area: 1/1/7/2;
+      position: sticky;
+      top: 16px;
+      height: calc(100cqh - 32px);
+      container-type: size;
+      display: grid;
+      place-items: center;
+    }
+    & .radial-box {
+      position: relative;
+      width: min(100cqh, 100cqw);
+    }
+    & .graph-intro {
+      flex-direction: column-reverse;
+      align-items: start;
+      gap: 10px;
+    }
+    & .graph-intro p {
+      font-size: 15px;
+    }
+    & .filters {
+      gap: 6px;
+      margin-top: 12px;
+    }
+    & .filters button {
+      padding: 6px 10px;
+    }
+    & .filters > span {
+      width: 100%;
+    }
+    & .tools input {
+      width: 100%;
+      margin-top: 4px;
+    }
+    & aside {
+      position: static;
+      max-height: none;
+      margin-top: 16px;
+    }
+  }
+}
+
+@media (max-width: 899px) {
+  #drawer .explorer:has(.radial-box:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    & .canvas-layout {
+      display: contents;
+    }
+    & .graph-intro {
+      order: -2;
+    }
+    & .diagram {
+      order: -1;
+      margin: 12px auto 0;
+      width: min(100%, max(260px, 100svh - 260px));
+    }
+    & aside {
+      margin-top: 14px;
+    }
+  }
+}
+
+/* Use the open space below the shorter lower branches on small diagrams. */
+@media (max-width: 1024px), (max-height: 680px) {
+  #drawer .zoom {
+    place-self: end end;
+    position: static;
+    flex-direction: row;
+    margin: 6px;
+  }
+}
+@media (max-width: 360px) {
+  #drawer .radial {
+    margin-bottom: 16px;
+  }
+}

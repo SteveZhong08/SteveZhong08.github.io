@@ -7,7 +7,7 @@ contribution: Individual designer and fabricator
 context: Georgia Tech · ME 1670
 summary: I designed and 3D-printed a bedside lamp with eight lotus petals and a removable pearl that houses an LED.
 featured: true
-featuredOrder: 1
+featuredOrder: 3
 model: models/lotus.glb
 skills:
   [
