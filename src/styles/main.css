@@ -136,7 +136,7 @@ header {
 .brand {
   font-size: 21px;
 }
-.brand img,
+.brand .portrait,
 header .social,
 .menu {
   display: none;
@@ -203,10 +203,21 @@ section {
 .portrait {
   width: 160px;
   aspect-ratio: 1;
-  object-fit: cover;
+  overflow: hidden;
   border: 6px solid white;
   border-radius: 50%;
   box-shadow: 0 8px 26px rgb(49 72 98 / 16%);
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Frame the full-length photo around the face and shoulders. */
+.portrait img[src$="/steve-zhong.png"] {
+  object-position: center top;
+  transform-origin: 49% 24%;
+  scale: 2.5;
 }
 .initials {
   display: grid;

@@ -75,7 +75,11 @@ const links = [
     </button>
     <header id="header">
       <a class="brand" href={base + "#about"}>
-        {profile.portrait && <img src={base + profile.portrait} alt="" />}
+        {profile.portrait && (
+          <span class="portrait">
+            <img src={base + profile.portrait} alt="" />
+          </span>
+        )}
         <span class="brand-mark" aria-hidden="true">
           SZ
         </span>

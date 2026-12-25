@@ -26,7 +26,7 @@
     border: 0;
   }
   .menu-open header,
-  .brand img {
+  .brand .portrait {
     display: block;
   }
   .menu {
@@ -53,13 +53,10 @@
     text-align: center;
     display: block;
   }
-  .brand img {
-    width: 160px;
-    height: 184px;
-    margin: 0 auto 24px;
-    border: 8px solid #ffffff30;
-    border-radius: 50%;
-    object-fit: cover;
+  .brand .portrait {
+    width: 112px;
+    margin: 0 auto 12px;
+    border: 4px solid #ffffff30;
   }
   header .social {
     display: flex;

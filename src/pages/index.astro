@@ -63,13 +63,9 @@ function counts(p: number, r: number) {
       <div class="intro">
         <div class="portrait-block">
           {profile.portrait ? (
-            <img
-              class="portrait"
-              src={base + profile.portrait}
-              alt={profile.name}
-              width="250"
-              height="250"
-            />
+            <span class="portrait">
+              <img src={base + profile.portrait} alt={profile.name} />
+            </span>
           ) : (
             <span class="portrait initials" aria-hidden="true">
               {profile.name

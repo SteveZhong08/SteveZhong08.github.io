@@ -1,6 +1,6 @@
 export const profile = {
   name: "Steve Zhong",
-  portrait: "",
+  portrait: "images/steve-zhong.png",
   intro: [
     "I design and build mechanisms for robots and study rocket propulsion at Georgia Tech. For our search and rescue robot, I modeled the entire track assembly from scratch, including the camera and light mount.",
     "On my FIRST Robotics team, I built launchers and a climbing claw. Now I’m learning how propellant pumps work with the Yellow Jacket Space Program. Away from the workbench, I play clarinet and table tennis, and I crochet.",
