@@ -88,9 +88,6 @@
     background: none;
     color: white;
   }
-  .credential-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .intro {
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 36px;
@@ -182,6 +179,13 @@
     gap: 12px;
     padding: 16px;
   }
+  .credential > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .credential-action {
+    grid-area: auto;
+    margin-top: 8px;
+  }
   .award {
     width: 46px;
   }
@@ -189,7 +193,6 @@
     font-size: 17px;
   }
   .credential-list {
-    grid-template-columns: 1fr;
     gap: 10px;
   }
   .more-projects {
