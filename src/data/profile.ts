@@ -84,7 +84,7 @@ export const roles = [
     location: "Georgia Tech · Atlanta, GA",
     start: "2026-09",
     end: "",
-    icon: "rocket-takeoff-fill",
+    logo: "images/experience/yjsp.webp",
     summary:
       "I’m learning how pumps work in liquid rocket propulsion systems on Georgia Tech’s turbomachinery team.",
     details: [
@@ -108,7 +108,7 @@ export const roles = [
     location: "",
     start: "2026-01",
     end: "2026-05",
-    icon: "code-slash",
+    logo: "images/experience/champion.png",
     summary: "I taught Python to students writing their first programs.",
     details: [
       "Broke new concepts into short coding exercises and guided students as they built their own projects.",
@@ -121,10 +121,10 @@ export const roles = [
     id: "akulian",
     name: "Akulian Lab",
     title: "Research Intern",
-    location: "UNC Chapel Hill · Chapel Hill, NC",
+    location: "UNC Health · Chapel Hill, NC",
     start: "2025-05",
     end: "2026-02",
-    icon: "graph-up",
+    logo: "images/experience/unc-health.png",
     summary:
       "I led a machine learning study on predicting pleural fluid culture results using data from 1,599 patients.",
     details: [
@@ -147,7 +147,7 @@ export const roles = [
     location: "",
     start: "2024-08",
     end: "2026-05",
-    icon: "robot",
+    logo: "images/experience/frc5160.png",
     summary:
       "I designed and fabricated competition robot mechanisms, from the ball handoff to the climbing claw.",
     details: [
@@ -175,7 +175,7 @@ export const roles = [
     location: "UNC Chapel Hill · Chapel Hill, NC",
     start: "2024-12-20",
     end: "2026-01-15",
-    icon: "diagram-3",
+    logo: "images/experience/unc.png",
     summary:
       "I used Python and PyMOL to study patterns in biological sequences and structures.",
     details: [
@@ -192,7 +192,7 @@ export const roles = [
     location: "",
     start: "2023-08",
     end: "2025-05",
-    icon: "calculator",
+    logo: "images/experience/cary.png",
     summary:
       "I taught foundational math through games and hands-on classroom activities.",
     details: [

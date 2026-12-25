@@ -332,7 +332,6 @@ section {
 }
 .social a,
 .round,
-.logo,
 .close,
 .back-top {
   display: inline-grid;
@@ -494,14 +493,6 @@ section {
   gap: 12px;
   font: 500 14px/1.4 var(--title);
 }
-.logo {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--accent);
-  font-size: 21px;
-}
 .panel {
   box-shadow: var(--shadow);
   border-radius: 12px;
@@ -509,7 +500,7 @@ section {
 }
 .timeline {
   --education-color: #94732a;
-  --left: 278px;
+  --left: 304px;
   position: relative;
   padding: 34px 24px 14px 22px;
   font-size: 12px;
@@ -543,7 +534,7 @@ section {
   display: grid;
   grid-template-columns: var(--left) 1fr 28px;
   align-items: center;
-  height: 45px;
+  min-height: 50px;
   border-radius: 6px;
   color: var(--navy);
 }
@@ -554,7 +545,7 @@ section {
 .time-row .identity {
   font: 400 14px/1.15 var(--copy);
   gap: 8px;
-  padding-right: 15px;
+  padding: 5px 15px 5px 0;
   min-width: 0;
 }
 .time-row .identity span,
@@ -574,19 +565,10 @@ section {
   font-weight: 500;
   color: var(--muted);
 }
-.timeline .logo {
-  color: var(--role-color);
-  background: color-mix(in srgb, var(--role-color) 6%, white);
-  border: 0;
-  width: 28px;
-  height: 28px;
-  font-size: 15px;
-  border-radius: 5px;
-}
 .track {
   position: relative;
   display: flex;
-  height: 45px;
+  align-self: stretch;
   align-items: center;
 }
 .time-row > i {
@@ -650,6 +632,10 @@ section {
   z-index: 1;
 }
 .experience .employer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  --org-size: 46px;
   color: var(--accent);
   margin-top: 10px;
   font-weight: 500;
@@ -667,6 +653,7 @@ section {
   margin-top: 20px;
 }
 .role-link {
+  --org-size: 26px;
   max-width: 100%;
   margin: 0 0 6px;
 }

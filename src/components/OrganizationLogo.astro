@@ -1,0 +1,48 @@
+---
+import { base } from "../data/work";
+interface Props {
+  role: { id: string; logo: string };
+}
+const { role } = Astro.props;
+---
+
+<span class="org-logo" data-org={role.id} aria-hidden="true">
+  <img src={base + role.logo} alt="" width="40" height="40" />
+</span>
+
+<style>
+  .org-logo {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--org-size, 36px);
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+  }
+  [data-org="carter"] img {
+    width: 100%;
+    height: 100%;
+  }
+  /* The school banners put the standalone mark to the left of the name. */
+  [data-org="champion"] img,
+  [data-org="cary"] img {
+    object-fit: cover;
+    object-position: left center;
+  }
+  [data-org="champion"] img {
+    width: 75%;
+    height: 100%;
+  }
+  [data-org="cary"] img {
+    width: 90%;
+    height: 43%;
+  }
+</style>

@@ -8,7 +8,7 @@ export const experiences = [
     location: "Atlanta, GA",
     start: profile.start,
     end: profile.graduation,
-    icon: "mortarboard-fill",
+    logo: "images/georgia-tech.png",
     summary: "",
     details: [],
     skills: ["Engineering drawings", "Statics", "SOLIDWORKS", "CAD"],

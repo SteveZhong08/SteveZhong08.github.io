@@ -1,4 +1,5 @@
 ---
+import OrganizationLogo from "./OrganizationLogo.astro";
 import { experiences, range } from "../data/experience";
 import { base, projects, graphURL, roleURL } from "../data/work";
 import RelatedProjects from "./RelatedProjects.astro";
@@ -27,18 +28,11 @@ const related = projects.filter((project) => project.roles?.includes(role.id));
   </div>
   <h1>{role.title}</h1>
   <div class="employer">
-    {role.id === "education" ? (
-      <img
-        src={base + "images/georgia-tech.png"}
-        alt=""
-        width="36"
-        height="23"
-      />
-    ) : (
-      <i class={"bi bi-" + role.icon}></i>
-    )}{" "}
-    {role.name}
-    {role.location && " · " + role.location}
+    <OrganizationLogo role={role} />
+    <span>
+      {role.name}
+      {role.location && " · " + role.location}
+    </span>
   </div>
   {role.id === "education" ? (
     <Coursework />

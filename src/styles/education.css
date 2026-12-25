@@ -16,11 +16,6 @@
   flex: none;
   width: 62px;
 }
-.employer img {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 6px;
-}
 .degree-info {
   display: grid;
   gap: 3px;

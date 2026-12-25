@@ -1,4 +1,5 @@
 ---
+import OrganizationLogo from "./OrganizationLogo.astro";
 import { experiences, range, endTime, label } from "../data/experience";
 import { base, roleURL } from "../data/work";
 import { profile } from "../data/profile";
@@ -67,18 +68,7 @@ const interval = (a: number, b: number) => ({
         title={range(role)}
       >
         <span class="identity">
-          <span class="logo">
-            {role.id === "education" ? (
-              <img
-                src={base + "images/georgia-tech.png"}
-                alt=""
-                width="23"
-                height="14"
-              />
-            ) : (
-              <i class={"bi bi-" + role.icon}></i>
-            )}
-          </span>
+          <OrganizationLogo role={role} />
           <span>
             <strong>
               {role.id === "education" ? "Georgia Tech" : role.name}
