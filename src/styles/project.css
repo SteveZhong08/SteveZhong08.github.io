@@ -164,6 +164,31 @@
 .view-buttons button:focus-visible {
   outline-offset: -4px;
 }
+.assembly-still .enlarge {
+  display: block;
+  height: clamp(240px, 47svh, 430px);
+  overflow: hidden;
+  border-radius: 0;
+}
+.assembly-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.story[data-id="timed"] .assembly-still[data-view="1"] img {
+  translate: 4% 0;
+}
+.story[data-id="timed"] .assembly-still[data-view="2"] img {
+  /* Keep the SOLIDWORKS toolbar outside the visible section. */
+  object-fit: cover;
+  object-position: center bottom;
+  width: auto;
+  aspect-ratio: 1.25;
+  margin: auto;
+  height: 106%;
+  transform: translateY(-5.66%);
+}
+.assembly-still,
 .robot-hero,
 .assembly-video {
   text-align: center;
@@ -183,13 +208,14 @@
 .assembly-video video {
   max-width: 660px;
 }
+.assembly-still figcaption,
 .robot-hero figcaption,
 .assembly-video figcaption {
   background: var(--soft);
   color: var(--body);
   padding: 12px 18px;
 }
-.story[data-id] :is(.notebook, .case-study) h2 {
+.story[data-id] :is(.notebook, .case-study, .architecture) h2 {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -198,7 +224,7 @@
   color: var(--navy);
   margin: 30px 0 12px;
 }
-.story[data-id] :is(.notebook, .case-study) h2::after {
+.story[data-id] :is(.notebook, .case-study, .architecture) h2::after {
   content: "";
   height: 1px;
   flex: 1;
@@ -215,6 +241,116 @@
 .story .case-study li {
   padding-inline-start: 6px;
   margin-block: 10px;
+}
+.study-paper {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--soft);
+  border-radius: 14px;
+}
+.study-paper .enlarge {
+  flex: 0 0 53%;
+  overflow: hidden;
+}
+.study-paper img {
+  width: 100%;
+}
+.study-paper h3 {
+  margin: 8px 0 18px;
+  line-height: 1.4;
+}
+@media (max-width: 720px) {
+  .study-paper {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+    gap: 14px;
+  }
+}
+.system-flow {
+  display: grid;
+  grid-template-columns: clamp(155px, 23%, 190px) 1fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 58px);
+  padding: 20px clamp(18px, 4vw, 46px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.system-flow .enlarge {
+  aspect-ratio: 1 / 1.9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 22px;
+}
+.system-flow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+.system-flow ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+.system-flow li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 46px;
+}
+.system-flow li:not(:last-child) {
+  padding-bottom: 18px;
+}
+.system-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 32px auto 0 15px;
+  border-left: 2px solid var(--border);
+}
+.system-flow li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  width: 32px;
+  line-height: 32px;
+  text-align: center;
+  color: var(--accent);
+  background: var(--tint);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 50%;
+}
+.system-flow li p {
+  font-size: 15px;
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .system-flow {
+    grid-template-columns: 1fr;
+  }
+  .system-flow .enlarge {
+    width: 156px;
+    justify-self: center;
+  }
+}
+.notebook .view-bar:has(.view-buttons button:only-child) {
+  display: none;
+}
+.story[data-id="timed"] .drawing-grid .enlarge {
+  aspect-ratio: 1.15;
+}
+.story[data-id="timed"] .drawing-grid figure:first-child img {
+  object-position: center 32%;
+}
+.story[data-id="timed"] .drawing-grid .enlarge img {
+  object-fit: cover;
+  object-position: center 71%;
 }
 .story .notebook {
   padding: 0;
@@ -369,7 +505,7 @@
     font-size: 13px;
     padding: 3px 8px;
   }
-  .story[data-id] :is(.case-study, .notebook) h2::after {
+  .story[data-id] :is(.case-study, .notebook, .architecture) h2::after {
     display: none;
   }
 }

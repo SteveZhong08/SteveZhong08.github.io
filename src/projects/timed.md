@@ -5,12 +5,14 @@ date: "2026-09"
 period: "September 2026"
 contribution: Mechanical lead · Team of four
 context: HackGT 13
-summary: I designed seven parts in 36 hours and tested the dispenser with four capsule sizes and two tablet shapes.
+summary: In 36 hours, I designed and tested two interchangeable dispensing modules for four capsule sizes and two tablet shapes.
 featured: true
 featuredOrder: 4
+model: models/timed.glb
 skills:
   [
     "SOLIDWORKS",
+    "Assembly modeling",
     "FDM printing",
     "Mechanisms",
     "Testing",
@@ -18,19 +20,49 @@ skills:
     "Prototyping",
   ]
 interests: ["design", "fabrication", "robotics"]
-media: []
+cover:
+  file: images/timed/assembly.png
+  caption: TiMED CAD assembly with two removable modules and a shared collection tray.
+media:
+  - file: images/timed/prototype.webp
+    view: Prototype
+    caption: The two printed modules share a base and dispense into a single tray.
+  - file: images/timed/assembly.png
+    view: CAD assembly
+    caption: Each module attaches to the base with magnets.
+  - file: images/timed/section.png
+    view: Section view
+    caption: A sloped hopper feeds the rotating disk beneath each reservoir.
+  - file: images/timed/bench.webp
+    caption: Servo and sensor wiring on the test bench.
+  - file: images/timed/module.webp
+    caption: The servo sits inside the lower housing.
+  - file: images/timed/controller.webp
+    caption: The ESP32 connects to a breadboard inside the base.
+architecture:
+  image: images/timed/app.webp
+  caption: TiMED voice interface shown in a light theme.
+  steps:
+    - title: Voice app
+      description: The app manages schedules. Users tap the orb and say what to dispense.
+    - title: ESP32 controller
+      description: The ESP32 receives the command and drives the servo in the selected module.
+    - title: Dispensing disk
+      description: The servo rotates a pocket in the disk from the hopper to the chute, releasing one pill at a time.
+    - title: Beam-break sensor
+      description: The sensor counts each interruption of a light beam as pills pass through the chute.
 ---
 
 ## Design requirements and constraints
 
-At HackGT, our team had 36 hours to build a dispenser for pills of different shapes. I needed to keep the rotating parts from jamming.
+Our four-person team had 36 hours at HackGT to build a voice-controlled pill dispenser. My challenge was to isolate one pill at a time without letting different shapes jam the rotating disk.
 
 ## Prototyping and testing
 
-- I modeled **seven custom parts** in SOLIDWORKS for two modules that attach with magnets.
-- I adjusted **rotational clearances** over three design iterations.
-- I tested four of the ten capsule sizes I designed for, plus round and parallelogram-shaped tablets.
+- I modeled **seven custom parts** in SOLIDWORKS and 3D-printed two dispensing modules that attach to the base with magnets.
+- Across **three iterations**, I adjusted the clearance between the rotating disk and its housing to reduce jams.
+- I tested **four of the ten capsule sizes** I designed for, plus round and parallelogram-shaped tablets.
 
 ## Test results
 
-**Both modules dispensed successfully in every demo.** The tests covered four capsule sizes and two tablet shapes.
+**Both modules dispensed successfully in every demo.** The remaining six capsule sizes still need testing.

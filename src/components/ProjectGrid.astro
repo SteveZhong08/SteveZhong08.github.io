@@ -11,7 +11,7 @@ const { items, featuredOnly = false } = Astro.props;
 <div class:list={["projects", { featured: featuredOnly }]}>
   {items.map((p) => (
     <a class="project panel" href={projectURL(p.id)} data-project={p.id}>
-      {p.cover || p.media.length > 0 ? (
+      {(p.cover || p.media.length > 0) && (
         <div class="project-cover">
           <img
             loading="lazy"
@@ -26,13 +26,6 @@ const { items, featuredOnly = false } = Astro.props;
             </span>
           )}
         </div>
-      ) : (
-        p.id === "timed" && (
-          <div class="project-cover photo-placeholder">
-            <i class="bi bi-capsule" aria-hidden="true"></i>
-            Photo coming soon
-          </div>
-        )
       )}
       <div class="description">
         {!featuredOnly && p.featured && (

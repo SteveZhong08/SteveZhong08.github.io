@@ -18,7 +18,19 @@ export type Project = {
   interests: string[];
   roles?: string[];
   cover?: { file: string; caption: string };
-  media: { file: string; caption: string; group?: string; pencil?: boolean }[];
+  paper?: { file: string; title: string };
+  media: {
+    file: string;
+    caption: string;
+    group?: string;
+    pencil?: boolean;
+    view?: string;
+  }[];
+  architecture?: {
+    image: string;
+    caption: string;
+    steps: { title: string; description: string }[];
+  };
   draft?: boolean;
 };
 const entries = import.meta.glob<{

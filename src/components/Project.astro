@@ -24,7 +24,12 @@ const { Content } = p;
 const i = projects.indexOf(p);
 const linked = roles.filter((role) => p.roles?.includes(role.id));
 const lamp = p.id === "pearl-lotus";
-const gallery = lamp || p.model || p.video ? p.media.slice(1) : p.media;
+const views = p.media.filter((m) => m.view);
+const gallery = views.length
+  ? p.media.filter((m) => !m.view)
+  : lamp || p.model || p.video
+    ? p.media.slice(1)
+    : p.media;
 const topics = interests.filter((t) => p.interests.includes(t.id));
 const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
 ---
@@ -145,7 +150,19 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
       </figure>
     </ProjectViews>
   )}
-  {p.model && !lamp && !p.video && (
+  {views.length > 0 && (
+    <ProjectViews title="Assembly views" labels={views.map((m) => m.view!)}>
+      {views.map((m, index) => (
+        <figure class="assembly-still" data-view={index} hidden={index !== 0}>
+          <button class="enlarge" aria-label={"Enlarge " + m.view}>
+            <img loading="lazy" src={base + m.file} alt={m.caption} />
+          </button>
+          <figcaption>{m.caption}</figcaption>
+        </figure>
+      ))}
+    </ProjectViews>
+  )}
+  {p.model && !lamp && !p.video && !views.length && (
     <button class="enlarge model-photo" aria-label={"Enlarge " + p.title}>
       <img
         loading="lazy"
@@ -154,9 +171,48 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
       />
     </button>
   )}
+  {p.paper && (
+    <div class="study-paper">
+      {p.cover && (
+        <button class="enlarge" aria-label="Enlarge results chart">
+          <img loading="lazy" src={base + p.cover.file} alt={p.cover.caption} />
+        </button>
+      )}
+      <div>
+        <div class="caption">Research abstract</div>
+        <h3>{p.paper.title}</h3>
+        <a class="action outline" href={base + p.paper.file} target="_blank" rel="noopener">
+          <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+          Read abstract (PDF)
+        </a>
+      </div>
+    </div>
+  )}
   <div class="case-study">
     <Content />
   </div>
+  {p.architecture && (
+    <div class="architecture">
+      <h2>System architecture</h2>
+      <div class="system-flow">
+        <button class="enlarge" aria-label="Enlarge app interface">
+          <img
+            src={base + p.architecture.image}
+            loading="lazy"
+            alt={p.architecture.caption}
+          />
+        </button>
+        <ol>
+          {p.architecture.steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  )}
   {gallery.length > 0 && (
     <div class="gallery notebook">
       <h2>Design documentation</h2>

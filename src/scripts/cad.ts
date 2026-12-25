@@ -24,7 +24,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 // CAD exports share geometry and materials across repeated links and petals.
-function styleAssembly(model: Object3D, lamp: boolean) {
+function styleAssembly(model: Object3D, lamp: boolean, timed: boolean) {
   const edges = new Map<number, EdgesGeometry>();
   const ink = new LineBasicMaterial({
     color: 0x131420,
@@ -69,6 +69,11 @@ function styleAssembly(model: Object3D, lamp: boolean) {
           );
         };
       }
+    } else if (timed) {
+      // The dispenser export uses different colors under the same steel name.
+      m.color.convertSRGBToLinear();
+      m.metalness = 0.45;
+      m.roughness = 0.32;
     } else if (lamp) {
       if (m.name === "satin finish aluminum") m.color.set(0xf3f1ea);
       if (m.name === "polished steel") m.color.set(0xffdc18);
@@ -128,7 +133,7 @@ export async function showModel(
 
   const scene = new Scene();
   const lamp = url.endsWith("/lotus.glb");
-  const materials = styleAssembly(model, lamp);
+  const materials = styleAssembly(model, lamp, url.endsWith("/timed.glb"));
   const pmrem = new PMREMGenerator(renderer);
   const room = new RoomEnvironment();
   const environment = pmrem.fromScene(room, 0.04);
@@ -222,14 +227,15 @@ export async function showModel(
       Math.abs(n.x) * halfSize.x +
       Math.abs(n.y) * halfSize.y +
       Math.abs(n.z) * halfSize.z;
-    plane.constant = -center.dot(n) - (extent * depth.valueAsNumber) / 100;
+    // Increasing depth keeps more of the model. Flip preserves the cut location.
+    plane.constant = -center.dot(n) + (extent * depth.valueAsNumber) / 100;
     render();
   }
   function align(axis: string) {
     setSpin(false);
-    if (axis === "X") plane.normal.set(1, 0, 0);
-    else if (axis === "Y") plane.normal.set(0, 1, 0);
-    else if (axis === "Z") plane.normal.set(0, 0, 1);
+    if (axis === "X") plane.normal.set(-1, 0, 0);
+    else if (axis === "Y") plane.normal.set(0, -1, 0);
+    else if (axis === "Z") plane.normal.set(0, 0, -1);
     else camera.getWorldDirection(plane.normal);
     axes.forEach((button) =>
       button.setAttribute("aria-pressed", String(button.dataset.axis === axis)),
@@ -253,7 +259,7 @@ export async function showModel(
     cut.setAttribute("aria-expanded", String(enabled));
     tools.hidden = !enabled;
     renderer.clippingPlanes = enabled ? [plane] : [];
-    if (enabled) align("Use view");
+    if (enabled) align("X");
     else render();
   }
   cut.addEventListener("click", () => setCut(tools.hidden), { signal });
