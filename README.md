@@ -11,7 +11,8 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Open [the local site](http://127.0.0.1:4321/). Press Ctrl+C to stop. Development includes labeled sample skills and levels from `src/data/demo.ts`. To preview just the real records, set `$env:PUBLIC_DEMO = 'false'` before starting the server. Use `Remove-Item Env:PUBLIC_DEMO` to restore the default.
+Open [the local site](http://127.0.0.1:4321/). Press Ctrl+C to stop. Local previews use the same skills as the published site. For a development-only stress test with sample skills and ratings, set `$env:PUBLIC_DEMO = "true"` before starting the server.
+
 
 ## Edit content
 

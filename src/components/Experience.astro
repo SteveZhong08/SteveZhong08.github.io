@@ -27,7 +27,17 @@ const related = projects.filter((project) => project.roles?.includes(role.id));
   </div>
   <h1>{role.title}</h1>
   <div class="employer">
-    <i class={"bi bi-" + role.icon}></i> {role.name}
+    {role.id === "education" ? (
+      <img
+        src={base + "images/georgia-tech.png"}
+        alt=""
+        width="36"
+        height="23"
+      />
+    ) : (
+      <i class={"bi bi-" + role.icon}></i>
+    )}{" "}
+    {role.name}
     {role.location && " · " + role.location}
   </div>
   {role.id === "education" ? (

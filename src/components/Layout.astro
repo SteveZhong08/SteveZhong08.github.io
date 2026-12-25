@@ -12,9 +12,16 @@ import { base, graphURL } from "../data/work";
 import Social from "./Social.astro";
 const {
   title = "",
+  description = profile.intro[0],
+  notFound = false,
   home = false,
   active = title === "Skill Graph" ? title : "Projects",
 } = Astro.props;
+const pageTitle = title
+  ? title + " | " + profile.name
+  : profile.name + " | Mechanical Engineering Portfolio";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const preview = new URL(base + "images/portfolio-preview.png", Astro.site);
 const links = [
   "About",
   "Projects",
@@ -31,8 +38,29 @@ const links = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={profile.intro[0]} />
-    <title>{title ? title+' | ' : ''}{profile.name}</title>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta name="theme-color" content="#13447f" />
+    {notFound ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={preview.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Steve Zhong’s mechanical engineering portfolio featuring the search and rescue robot."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={preview.href} />
     <link rel="icon" href={base + "images/favicon.svg"} />
   </head>
   <body data-home={home}>

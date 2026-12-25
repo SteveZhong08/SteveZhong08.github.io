@@ -13,20 +13,13 @@
   box-shadow: var(--shadow);
 }
 .school-mark {
-  display: grid;
-  place-items: center;
   flex: none;
   width: 62px;
-  height: 62px;
-  border-radius: 12px;
-  background: var(--soft);
-  font:
-    900 29px/1 Georgia,
-    serif;
-  letter-spacing: -4px;
-  padding-right: 4px;
-  color: #b3a369;
-  -webkit-text-stroke: 1px #003057;
+}
+.employer img {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
 }
 .degree-info {
   display: grid;
@@ -54,6 +47,7 @@
 }
 .course-link {
   margin-left: auto;
+  white-space: nowrap;
   font-size: 15px;
   color: var(--accent);
   font-weight: 600;
@@ -157,9 +151,6 @@
   }
   .school-mark {
     width: 40px;
-    height: 40px;
-    font-size: 20px;
-    letter-spacing: -2px;
   }
   .course-link {
     grid-column: 2;

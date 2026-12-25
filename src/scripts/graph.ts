@@ -244,17 +244,18 @@ function init(root: HTMLElement) {
         "label",
       );
       add(selection, "h3", selected.name);
-      add(
-        selection,
-        "p",
-        selected.level
-          ? (import.meta.env.DEV && import.meta.env.PUBLIC_DEMO !== "false"
-              ? "Demo level "
-              : "Level ") +
-              selected.level +
-              " / 5"
-          : "Unrated",
-      );
+      if (rated)
+        add(
+          selection,
+          "p",
+          selected.level
+            ? (import.meta.env.DEV && import.meta.env.PUBLIC_DEMO === "true"
+                ? "Demo level "
+                : "Level ") +
+                selected.level +
+                " / 5"
+            : "Unrated",
+        );
       work.filter((w) => w.skills.includes(selected.name)).forEach(related);
       const children = skills.filter(
         (s) => s.branch === selected.name && s.name !== selected.name,
@@ -338,17 +339,30 @@ function init(root: HTMLElement) {
       }
     };
   });
+  function dissolveSearch() {
+    if (
+      !search.value &&
+      state.has("q") &&
+      matchMedia("(prefers-reduced-motion: no-preference)").matches
+    )
+      search.animate([{ opacity: 0.55 }, { opacity: 1 }], {
+        duration: 220,
+        easing: "ease-out",
+      });
+  }
   search.oninput = () => {
+    dissolveSearch();
     state.delete("skill");
     if (search.value) state.set("q", search.value);
     else state.delete("q");
     render();
   };
   clear.onclick = () => {
+    search.value = "";
+    dissolveSearch();
     const view = state.get("view");
     state = new URLSearchParams();
     if (view) state.set("view", view);
-    search.value = "";
     render();
   };
   function open() {

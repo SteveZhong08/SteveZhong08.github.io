@@ -13,6 +13,7 @@ modelNote: Track model under revision for part interference.
 skills:
   [
     "SOLIDWORKS",
+    "GD&T",
     "Mechanisms",
     "Assembly modeling",
     "Engineering drawings",

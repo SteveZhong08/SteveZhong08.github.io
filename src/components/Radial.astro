@@ -1,7 +1,12 @@
 ---
 import { disciplines, skills, rated } from "../data/skills";
 import { profile } from "../data/profile";
-const { mini = false } = Astro.props;
+interface Props {
+  mini?: boolean;
+  highlight?: string[];
+  reuseOverview?: boolean;
+}
+const { mini = false, highlight = [], reuseOverview = false } = Astro.props;
 type Point = { angle: number; radius: number };
 type Node = Point & {
   name: string;
@@ -96,15 +101,38 @@ for (const [index, d] of families.entries()) {
   }
   cursor += familySpace / 2;
 }
+const selected = new Set(highlight);
+const branches = new Set(
+  skills
+    .filter((s) => selected.has(s.name))
+    .flatMap((s) => [s.branch, s.discipline]),
+);
+const emphasized = (n: Node) => selected.has(n.name) || branches.has(n.name);
+const visible = reuseOverview ? nodes.filter(emphasized) : nodes;
+// The home drawer reuses the overview for context. Standalone pages draw it here.
+const mutedOpacity = 0.45;
+const opacity = (n: Node) =>
+  !selected.size || emphasized(n) ? 1 : mutedOpacity;
 ---
 
 <svg
-  class={mini ? "mini" : "radial"}
+  class={selected.size ? "project-radial" : mini ? "mini" : "radial"}
+  id={mini && !selected.size ? "skill-overview" : undefined}
   viewBox={mini ? "-440 -440 880 880" : "-480 -480 960 960"}
   role={mini ? "img" : "group"}
   aria-label="Radial skill graph"
 >
-  {nodes.map((n) => (
+  {reuseOverview && (
+    <use
+      href="#skill-overview"
+      x="-440"
+      y="-440"
+      width="880"
+      height="880"
+      opacity={mutedOpacity}
+    />
+  )}
+  {visible.map((n) => (
     <path
       d={n.path}
       pathLength="1"
@@ -113,12 +141,30 @@ for (const [index, d] of families.entries()) {
       fill="none"
       stroke-linecap="round"
       stroke-width={
-        mini ? 5 : n.depth === 1 ? 5 : n.depth === 2 ? 3 : dense ? 1.7 : 2.6
+        emphasized(n)
+          ? 11
+          : mini
+            ? 7
+            : n.depth === 1
+              ? 5
+              : n.depth === 2
+                ? 3
+                : dense
+                  ? 1.7
+                  : 2.6
       }
-      opacity={n.depth === 1 ? 0.85 : n.depth === 2 ? 0.68 : 0.5}
+      opacity={
+        selected.size
+          ? opacity(n)
+          : n.depth === 1
+            ? 0.85
+            : n.depth === 2
+              ? 0.68
+              : 0.5
+      }
     />
   ))}
-  {nodes.map((n) => {
+  {visible.map((n) => {
     const [x, y] = polar(n);
     const flip = n.angle > Math.PI / 2;
     const family = n.depth === 1;
@@ -145,7 +191,8 @@ for (const [index, d] of families.entries()) {
         aria-label={mini ? undefined : n.name}
       >
         <circle
-          r={n.r}
+          r={selected.has(n.name) ? 25 : n.r}
+          opacity={opacity(n)}
           fill={!rated || n.level || family ? n.color : "white"}
           stroke={family || !rated || n.level ? "white" : n.color}
           stroke-width={mini ? 4 : family ? 3 : !rated || n.level ? 1.2 : 2.4}

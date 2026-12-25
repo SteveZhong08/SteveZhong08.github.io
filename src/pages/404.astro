@@ -1,0 +1,63 @@
+---
+import Layout from "../components/Layout.astro";
+import { base } from "../data/work";
+---
+
+<Layout
+  title="Page not found"
+  description="This page could not be found. Return to Steve Zhong’s portfolio."
+  active=""
+  notFound
+>
+  <div class="missing">
+    <div>
+      <div class="code">404</div>
+      <h1>Page not found</h1>
+      <p>Even the search and rescue robot couldn’t find this page.</p>
+      <a class="action" href={base}>
+        <i class="bi bi-house" aria-hidden="true"></i>Back to home
+      </a>
+    </div>
+    <img
+      src={base + "images/rescue-robot/robot.png"}
+      alt="CAD model of our search and rescue robot"
+    />
+  </div>
+</Layout>
+<style>
+  .missing {
+    min-height: calc(100svh - var(--offset));
+    max-width: 1050px;
+    padding: 64px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 36px;
+    align-items: center;
+    align-content: center;
+    margin: auto;
+  }
+  .code {
+    font: 700 clamp(72px, 9vw, 112px)/1 var(--title);
+    color: var(--accent);
+  }
+  h1 {
+    margin-top: 12px;
+    font-size: clamp(30px, 4vw, 44px);
+  }
+  p {
+    font-size: 18px;
+    max-width: 34ch;
+    margin: 14px 0 26px;
+  }
+  @media (max-width: 680px) {
+    .missing {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+    img {
+      width: min(70vw, 290px);
+    }
+  }
+</style>

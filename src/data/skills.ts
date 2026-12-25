@@ -54,7 +54,7 @@ const colors = ["#c95418", "#b38b00", "#1c70ba", "#7b49b9", "#288c5a"];
 // Optional self-ratings from 1 to 5. Omit a skill to leave it unrated.
 const ratings: Record<string, number> = {};
 export const demo =
-  import.meta.env.DEV && import.meta.env.PUBLIC_DEMO !== "false";
+  import.meta.env.DEV && import.meta.env.PUBLIC_DEMO === "true";
 export const disciplines = Object.keys(groups).map((name, i) => ({
   name,
   color: colors[i],

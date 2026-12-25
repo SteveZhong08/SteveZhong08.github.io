@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const project = projects.find((p) => p.id === Astro.params.id)!;
 ---
 
-<Layout title={project.title}>
+<Layout title={project.title} description={project.summary}>
   <Project project={project} standalone />
   <CadViewer />
 </Layout>

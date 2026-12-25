@@ -35,9 +35,19 @@ const { labels, title } = Astro.props;
         buttons.forEach((b) =>
           b.setAttribute("aria-pressed", String(b.dataset.select === key)),
         );
-        group
-          .querySelectorAll<HTMLElement>("[data-view]")
-          .forEach((el) => (el.hidden = el.dataset.view !== key));
+        group.querySelectorAll<HTMLElement>("[data-view]").forEach((el) => {
+          const reveal = el.hidden && el.dataset.view === key;
+          el.hidden = el.dataset.view !== key;
+          if (
+            reveal &&
+            matchMedia("(prefers-reduced-motion: no-preference)").matches
+          ) {
+            el.animate([{ opacity: 0 }, { opacity: 1 }], {
+              duration: 280,
+              easing: "ease-out",
+            });
+          }
+        });
         if (control.hidden || !control.closest(".view-buttons"))
           buttons[Number(key)].focus({ preventScroll: true });
       });

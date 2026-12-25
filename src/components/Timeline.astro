@@ -1,6 +1,6 @@
 ---
 import { experiences, range, endTime, label } from "../data/experience";
-import { roleURL } from "../data/work";
+import { base, roleURL } from "../data/work";
 import { profile } from "../data/profile";
 
 const now = Date.now();
@@ -28,9 +28,13 @@ const interval = (a: number, b: number) => ({
 <section id="experience">
   <h2>Experience</h2>
   <a class="degree-card" href={roleURL("education")} data-role="education">
-    <span class="school-mark" aria-hidden="true">
-      GT
-    </span>
+    <img
+      class="school-mark"
+      src={base + "images/georgia-tech.png"}
+      width="62"
+      height="39"
+      alt=""
+    />
     <span class="degree-info">
       <strong>{profile.degree}</strong>
       <span>{profile.school} · Atlanta, GA</span>
@@ -64,7 +68,16 @@ const interval = (a: number, b: number) => ({
       >
         <span class="identity">
           <span class="logo">
-            <i class={"bi bi-" + role.icon}></i>
+            {role.id === "education" ? (
+              <img
+                src={base + "images/georgia-tech.png"}
+                alt=""
+                width="23"
+                height="14"
+              />
+            ) : (
+              <i class={"bi bi-" + role.icon}></i>
+            )}
           </span>
           <span>
             <strong>

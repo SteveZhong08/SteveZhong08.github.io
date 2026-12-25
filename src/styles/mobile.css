@@ -19,7 +19,7 @@
   header {
     display: none;
     position: fixed;
-    height: 100dvh;
+    height: 100svh;
     right: 0;
     top: 0;
     width: min(300px, 80vw);
@@ -106,13 +106,21 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .featured .description small {
+    font-size: 12.5px;
+  }
+  .featured .description {
+    padding-inline: 10px;
+  }
+}
 @media (max-width: 991px) {
   .projects.featured {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .featured .description {
-    padding: 14px;
+    padding: 12px;
   }
   .featured .description h3 {
     font-size: 18px;
@@ -154,7 +162,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .timeline {
-    --left: 210px;
+    --left: 240px;
   }
   .snapshot {
     margin: 32px auto;
@@ -168,8 +176,6 @@
   }
   .award {
     width: 40px;
-    height: 40px;
-    font-size: 22px;
   }
   .credential h3 {
     font-size: 17px;
@@ -178,9 +184,6 @@
     align-items: start;
     flex-direction: column;
     gap: 10px;
-  }
-  #projects h2::after {
-    display: none;
   }
   .more-projects {
     font-size: 14px;
@@ -240,37 +243,48 @@
   section > h2 {
     font-size: 30px;
   }
-  section > h2:after {
-    width: 78px;
-  }
   .subtitle {
     font-size: 17px;
     margin: 4px 0 28px;
   }
   .timeline {
-    --left: 43%;
+    --left: 0px;
     padding: 32px 13px 12px;
   }
-  .timeline .logo,
   .axis b {
     display: none;
   }
   .time-row .identity {
-    font-size: 12px;
-    padding-right: 6px;
+    font-size: 14px;
+    padding: 0;
   }
   .time-row small,
   .axis {
-    font-size: 10px;
+    font-weight: 550;
+    font-size: 12px;
   }
   .axis {
     margin-right: 18px;
   }
   .time-row {
-    grid-template-columns: var(--left) 1fr 18px;
+    grid-template-columns: minmax(0, 1fr) 18px;
+    height: auto;
+    padding-top: 9px;
+  }
+  .time-row .track {
+    grid-area: 2/1;
+    height: 26px;
   }
   .time-row > i {
-    font-size: 10px;
+    grid-area: 1/2;
+    font-size: 13px;
+  }
+  .time-row small {
+    margin-top: 3px;
+    font-size: 13px;
+  }
+  .expected {
+    margin-top: 6px;
   }
   .expected {
     margin-right: 18px;
@@ -289,7 +303,7 @@
   }
   dialog {
     width: calc(100% - 16px);
-    height: calc(100% - 20px);
+    height: calc(100svh - 20px);
   }
   .toolbar {
     padding: 8px 10px 8px 14px;
@@ -333,10 +347,14 @@
     gap: 10px;
   }
   .topics small {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 @media (max-width: 365px) {
+  .snapshot .action {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
   .shortcuts a {
     font-size: 13px;
     padding: 9px 6px;

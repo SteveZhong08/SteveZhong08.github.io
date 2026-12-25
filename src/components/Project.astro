@@ -10,6 +10,7 @@ import {
 } from "../data/work";
 import { interests, roles } from "../data/profile";
 import Chips from "./Chips.astro";
+import Radial from "./Radial.astro";
 import Lamp from "./Lamp.astro";
 import ProjectViews from "./ProjectViews.astro";
 import "../styles/project.css";
@@ -57,47 +58,59 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
         <i class="bi bi-diagram-3" aria-hidden="true"></i> Skill graph
       </a>
     </div>
-  </div>
-  <div class="project-tags">
-    <div class="tag-row">
-      <strong>Skills</strong>
-      <Chips names={p.skills} />
-      {p.skills.length > 3 && (
-        <button
-          type="button"
-          aria-expanded="false"
-          data-more={"+" + (p.skills.length - 3) + " more"}
-        >
-          +{p.skills.length - 3} more
-        </button>
-      )}
-    </div>
-    <div class="tag-row">
-      <strong>Interests</strong>
-      <div class="chips">
-        {topics.map((t) => (
-          <a href={interestURL(t.id)} data-interest={t.id}>
-            <i class={"bi bi-" + t.icon}></i>
-            {t.name}
-          </a>
-        ))}
+    <a
+      class="project-mini"
+      data-graph
+      href={graphURL("project", p.id)}
+      aria-label={
+        "Explore the " + p.skills.length + " skills used in " + p.title
+      }
+    >
+      <Radial mini highlight={p.skills} reuseOverview={!standalone} />
+    </a>
+    <div class="project-facts">
+      <div class="project-tags">
+        <div class="tag-row">
+          <strong>Skills</strong>
+          <Chips names={p.skills} />
+          {p.skills.length > 3 && (
+            <button
+              type="button"
+              aria-expanded="false"
+              data-more={"+" + (p.skills.length - 3) + " more"}
+            >
+              +{p.skills.length - 3} more
+            </button>
+          )}
+        </div>
+        <div class="tag-row">
+          <strong>Interests</strong>
+          <div class="chips">
+            {topics.map((t) => (
+              <a href={interestURL(t.id)} data-interest={t.id}>
+                <i class={"bi bi-" + t.icon}></i>
+                {t.name}
+              </a>
+            ))}
+          </div>
+          {topics.length > 2 && (
+            <button
+              type="button"
+              aria-expanded="false"
+              data-more={"+" + (topics.length - 2) + " more"}
+            >
+              +{topics.length - 2} more
+            </button>
+          )}
+        </div>
       </div>
-      {topics.length > 2 && (
-        <button
-          type="button"
-          aria-expanded="false"
-          data-more={"+" + (topics.length - 2) + " more"}
-        >
-          +{topics.length - 2} more
-        </button>
+      {p.modelNote && (
+        <div class="model-note">
+          <i class="bi bi-info-circle"></i> {p.modelNote}
+        </div>
       )}
     </div>
   </div>
-  {p.modelNote && (
-    <div class="model-note">
-      <i class="bi bi-info-circle"></i> {p.modelNote}
-    </div>
-  )}
   {lamp && <Lamp media={p.media} />}
   {p.video && (
     <ProjectViews

@@ -13,7 +13,7 @@ import CadViewer from "../components/CadViewer.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
 import Graph from "../components/Graph.astro";
 import Interest from "../components/Interest.astro";
-import { profile } from "../data/profile";
+import { profile, roles } from "../data/profile";
 import { disciplines, skills, demo, rated } from "../data/skills";
 import {
   projects,
@@ -26,14 +26,23 @@ import {
 } from "../data/work";
 const featured = projects
   .filter((p) => p.featured)
-  .sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity));
+  .sort(
+    (a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity),
+  );
 const shortcuts = [
   ["tools", "Projects", "#projects"],
   ["briefcase", "Experience", "#experience"],
   ["diagram-3", "Skill graph", graphURL()],
   ["heart", "Interests", "#interests"],
 ];
-const top = [...skills].sort((a, b) => b.level - a.level).slice(0, 12);
+const work = [...projects, ...roles];
+const top = skills
+  .map((skill) => ({
+    ...skill,
+    uses: work.filter((item) => item.skills.includes(skill.name)).length,
+  }))
+  .sort((a, b) => b.level - a.level || b.uses - a.uses)
+  .slice(0, 12);
 function counts(p: number, r: number) {
   return [
     p && p + " project" + (p > 1 ? "s" : ""),
@@ -102,8 +111,7 @@ function counts(p: number, r: number) {
         </div>
       </div>
       <p class="invite">
-        Check out the cards below to learn more about me {" "}
-        <i class="bi bi-arrow-down"></i>
+        Explore my work  <i class="bi bi-arrow-down"></i>
       </p>
       <nav class="shortcuts" aria-label="Explore">
         {shortcuts.map(([icon, text, href]) => (
@@ -174,7 +182,13 @@ function counts(p: number, r: number) {
         return (
           <article class="credential">
             <span class="award" aria-hidden="true">
-              <i class="bi bi-award"></i>
+              <img
+                src={base + cert.logo}
+                alt=""
+                loading="lazy"
+                width="62"
+                height="62"
+              />
             </span>
             <div>
               <h3>
@@ -211,13 +225,13 @@ function counts(p: number, r: number) {
                 ? "Strongest skills · demo"
                 : rated
                   ? "Strongest skills"
-                  : "Mechanical design and fabrication"}
+                  : "Most used across projects and roles"}
             </div>
             <Chips names={top.map((s) => s.name)} levels={rated} />
           </div>
         </div>
         <a class="action" data-graph href={graphURL()}>
-          Explore the full skill graph <i class="bi bi-arrow-right"></i>
+          Explore the skill graph <i class="bi bi-arrow-right"></i>
         </a>
       </div>
     </section>

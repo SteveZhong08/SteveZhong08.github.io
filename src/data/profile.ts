@@ -16,6 +16,7 @@ export const profile = {
     {
       name: "Certified SOLIDWORKS Associate",
       abbreviation: "CSWA",
+      logo: "images/solidworks.png",
       skill: "SOLIDWORKS",
     },
   ],

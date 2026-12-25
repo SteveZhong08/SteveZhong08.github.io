@@ -17,8 +17,18 @@
   <div class="cad-footer">
     <span>Drag to rotate · Scroll or pinch to zoom</span>
     <fieldset aria-label="Model controls" disabled>
-      <button type="button" data-spin aria-pressed="false">
-        <i class="bi bi-arrow-repeat"></i> Spin
+      <button
+        type="button"
+        data-spin
+        aria-label="Spin model"
+        aria-pressed="false"
+      >
+        <span>
+          <i class="bi bi-arrow-repeat"></i> Spin
+        </span>
+        <span>
+          <i class="bi bi-pause-fill"></i> Pause
+        </span>
       </button>
       <button type="button" data-out aria-label="Zoom out">
         <i class="bi bi-dash-lg"></i>
@@ -56,6 +66,7 @@
       const { signal } = (session = new AbortController());
       button.closest("article")?.querySelector("video")?.pause();
       viewer.querySelector("h3")!.textContent = button.dataset.title!;
+      status.toggleAttribute("data-loading", true);
       status.textContent = "Loading 3D model…";
       viewer.showModal();
       try {
@@ -63,11 +74,13 @@
         if (signal.aborted) return;
         await showModel(viewer, button.dataset.model!, signal);
         if (signal.aborted) return;
+        status.removeAttribute("data-loading");
         controls.disabled = false;
         status.textContent = "";
       } catch (error) {
         if (signal.aborted) return;
         stop();
+        status.removeAttribute("data-loading");
         console.error(error);
         status.textContent =
           "The model couldn’t load. Try a browser with WebGL 2 enabled or close this viewer to see the project images.";
@@ -143,6 +156,33 @@
     text-align: center;
     background: var(--soft);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes loading {
+      from {
+        transform: translateX(-110%);
+      }
+      to {
+        transform: translateX(110%);
+      }
+    }
+    .cad-stage p[data-loading] {
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .cad-stage p[data-loading]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        100deg,
+        transparent 25%,
+        white 50%,
+        transparent 75%
+      );
+      animation: loading 1.4s ease-in-out infinite;
+    }
+  }
   .cad-footer {
     border-top: 1px solid var(--line);
     justify-content: space-between;
@@ -166,6 +206,23 @@
     background: white;
     gap: 6px;
   }
+  [data-spin] {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  [data-spin] span {
+    grid-area: 1/1;
+    white-space: nowrap;
+    transition:
+      opacity 0.22s,
+      transform 0.22s;
+  }
+  [data-spin][aria-pressed="true"] span:first-child,
+  [data-spin][aria-pressed="false"] span:last-child {
+    opacity: 0;
+    transform: translateY(4px);
+  }
   fieldset button:hover {
     background: var(--soft);
   }
@@ -180,7 +237,7 @@
   @media (max-width: 700px) {
     #cad-viewer[open] {
       width: 100%;
-      height: 100%;
+      height: 100svh;
       border-radius: 0;
     }
     .cad-header h3 {

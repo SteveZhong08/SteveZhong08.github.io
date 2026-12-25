@@ -117,11 +117,11 @@
   }
   @keyframes pulse {
     from {
-      box-shadow: 0 0 0 0 var(--accent);
+      box-shadow: 0 0 0 0 var(--role-color);
       opacity: 0.65;
     }
     to {
-      box-shadow: 0 0 0 10px var(--accent);
+      box-shadow: 0 0 0 10px var(--role-color);
       opacity: 0;
     }
   }
@@ -179,6 +179,36 @@
   .shortcuts .entered {
     animation: rise 0.62s calc(0.25s + var(--stagger)) ease-out backwards;
   }
+  .stats.entered strong {
+    transform-origin: bottom left;
+    animation: rise 0.52s ease-out backwards;
+  }
+  .stats.entered > span:nth-child(even) strong {
+    animation-delay: 0.08s;
+  }
+  .tag-row:first-child:has([aria-expanded="true"]) a:nth-child(n + 4),
+  .tag-row:last-child:has([aria-expanded="true"]) a:nth-child(n + 3),
+  #work-filters:not([hidden]) {
+    animation: appear 0.3s ease-out;
+  }
+  .project-actions .action:hover .bi-box {
+    transform: rotate(-12deg) scale(1.12);
+  }
+  .project-mini:hover svg {
+    transform: rotate(7deg);
+  }
+  .project-mini svg {
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .time-row .period {
+    transition:
+      box-shadow 0.2s,
+      scale 0.2s;
+  }
+  .time-row:is(:focus-visible, :hover) .period:not(.future) {
+    scale: 1 1.14;
+    box-shadow: 0 3px 9px color-mix(in srgb, var(--role-color) 22%, transparent);
+  }
   .chips.entered a {
     animation: rise 0.56s ease-out backwards;
   }
@@ -194,7 +224,6 @@
   .time-row.entered .identity {
     animation: slide-in 0.55s var(--stagger) ease-out backwards;
   }
-  h2.entered::after,
   .time-row.entered .period,
   .breakdown .entered .stack {
     transform-origin: left;

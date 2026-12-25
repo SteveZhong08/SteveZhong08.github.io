@@ -1,4 +1,3 @@
-.project-heading,
 .project-actions,
 .tag-row,
 .view-bar,
@@ -9,8 +8,38 @@
   gap: 10px;
 }
 .project-heading {
-  justify-content: space-between;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title actions" "title graph" "facts graph";
+  column-gap: 24px;
+  align-items: center;
+}
+.project-heading > :first-child {
+  grid-area: title;
+}
+.project-facts {
+  grid-area: facts;
+}
+.project-mini {
+  grid-area: graph;
+  display: block;
+  justify-self: center;
+  width: 166px;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+.project-mini:hover,
+.project-mini:focus-visible {
+  transform: scale(1.06);
+  background: var(--soft);
+}
+.project-radial {
+  width: 100%;
+}
+.project-actions {
+  grid-area: actions;
+  justify-self: center;
+  white-space: nowrap;
 }
 .project-heading h1 {
   font-size: clamp(27px, 3.1vw, 38px);
@@ -21,9 +50,6 @@
   margin-top: 6px;
   color: var(--body);
   font-size: 15px;
-}
-.project-actions {
-  flex-shrink: 0;
 }
 .project-actions .action {
   padding: 9px 15px;
@@ -36,8 +62,6 @@
   margin: 18px 0;
   display: grid;
   gap: 9px;
-  border-top: 1px solid var(--line);
-  padding-top: 15px;
 }
 .tag-row {
   flex-wrap: wrap;
@@ -45,7 +69,7 @@
 }
 .tag-row strong {
   width: 74px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--body);
 }
@@ -119,7 +143,7 @@
   margin: auto;
   width: 100%;
   object-fit: contain;
-  height: clamp(215px, 43vh, 385px);
+  height: clamp(215px, 43svh, 385px);
 }
 .robot-hero img {
   max-width: 500px;
@@ -238,15 +262,35 @@
 }
 @media (max-width: 850px) {
   .project-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
+    grid-template-areas: "title title" "actions graph" "facts graph";
+    grid-template-columns: minmax(0, 1fr) 135px;
+    gap: 10px 14px;
+  }
+  .project-mini {
+    width: 100%;
+    margin: 0;
+  }
+  .project-actions {
+    justify-self: start;
   }
   .project-tags {
-    margin-block: 12px;
+    margin-block: 0 12px;
   }
 }
 @media (max-width: 600px) {
+  .project-heading {
+    grid-template-areas: "title title" "actions actions" "facts graph";
+    grid-template-columns: minmax(0, 1fr) 29%;
+    column-gap: 6px;
+  }
+  .project-mini {
+    align-self: start;
+    margin-top: 20px;
+  }
+  .project-facts {
+    margin-bottom: 8px;
+  }
+
   .tag-row strong {
     width: 100%;
   }
@@ -272,7 +316,7 @@
     font-size: 27px;
   }
   .tag-row a {
-    font-size: 12px;
+    font-size: 13px;
     padding: 3px 8px;
   }
   .story[data-id] :is(.case-study, .notebook) h2::after {
