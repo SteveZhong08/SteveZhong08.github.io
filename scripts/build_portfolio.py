@@ -1,7 +1,9 @@
-"""Build the portfolio and its web previews with ReportLab, Pillow, Segoe UI and Poppler."""
+"""Build the portfolio and previews with ReportLab, Pillow, Sharp, Segoe UI and Poppler."""
 import json
 import subprocess
+from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from reportlab import rl_config
 from reportlab.graphics import renderPDF
@@ -74,7 +76,17 @@ def action(x, y, title, target, size=11):
 
 def photo(name, x, y, w, h, area=None, fill=False):
     """Place an original asset, clipping the page viewport for detail views."""
-    img = ImageReader(str(PUBLIC / "images" / name))
+    source = str(PUBLIC / "images" / name)
+    if name.endswith(".svg"):
+        # Render the same diagrams as the website at print resolution.
+        png = subprocess.check_output([
+            "node", "-e",
+            "require('sharp')(process.argv[1], {density: 216}).png().pipe(process.stdout)",
+            source,
+        ], cwd=ROOT)
+        img = ImageReader(BytesIO(png))
+    else:
+        img = ImageReader(source)
     iw, ih = img.getSize()
     left, top, width, height = area or (0, 0, iw, ih)
     ratio = (max if fill else min)(w/width, h/height)
@@ -109,7 +121,7 @@ def start(title, context="", role="", section=""):
     if n == 1:
         return
     label(36, 30, "Steve Zhong     /     " + section)
-    text(756, 30, f"Contents     /     {n:02d}   of   08", 10.5, BLUE, "bold", True)
+    text(756, 30, f"Contents     /     {n:02d}   of   {len(pages):02d}", 10.5, BLUE, "bold", True)
     link(635, 13, 122, 25, 1)
     box(36, 41, 720, 2, BLUE)
     text(35, 78, title, 29, NAVY, "bold")
@@ -158,20 +170,15 @@ def cover():
     text(36, 144, "Georgia Tech", 19, BLUE, "bold")
     text(36, 167, "B.S. in Mechanical Engineering  ·  Expected May 2029", 13)
     text(36, 190, "4.00 GPA    /    Certified SOLIDWORKS Associate", 12, MUTED)
-    paragraph(36, 240, "I design and build mechanisms for robots. At Georgia Tech, I’m also learning how engineers model propellant flow through rocket pumps.", 305, 4, 14, 20)
+    paragraph(36, 228, "I design and build mechanisms. For FIRST Robotics, I built a launcher that fired several balls at once. At HackGT, I had to release just one capsule at a time without jamming the dispenser.", 305, 5, 14, 20)
     photo("rescue-robot/exploded.png", 365, 29, 395, 288)
     caption(422, 317, "Rescue robot track  /  Drive, side plates and camera mount")
     box(36, 343, 720, 2, BLUE)
     label(36, 373, "Contents")
-    entries = [
-        ("Search and rescue robot", 2), ("Robot launcher prototypes", 3),
-        ("Lotus Pearl wall lamp", 4), ("TiMED pill dispenser", 5),
-        ("Climbing claw and polycord handoff", 6),
-        ("Experience and pump flow meshing", 7),
-        ("Culture prediction and CT classification", 8),
-    ]
-    for i, (title, page) in enumerate(entries):
-        x, y = 36 + (i//4)*369, 405 + (i%4)*33
+    rows = len(pages) // 2
+    for i, title in enumerate(pages[1:]):
+        page = i + 2
+        x, y = 36 + (i//rows)*369, 400 + (i%rows)*29
         text(x, y, f"{page:02d}", 12, BLUE, "bold")
         text(x+34, y, title, 13, NAVY, "bold")
         link(x, y-16, 340, 25, page)
@@ -181,7 +188,6 @@ def cover():
     action(506, 578, "Interactive portfolio and CAD", "", 12)
     qr("")
     c.showPage()
-    return ["Cover and contents", *(title for title, _ in entries)]
 
 
 def rescue():
@@ -189,8 +195,8 @@ def rescue():
           "Track system designer  ·  Team of three", "Robotics")
     facts("rescue-robot")
     block(214, "Design constraints", "The robot had to cross rubble in low light. Each track needed to support two legs and keep the camera and lights clear of the moving links.")
-    block(302, "Drive and load path", "I modeled the entire track in SOLIDWORKS. A keyed shaft drives two sprockets, and the side plates support the motor and both leg mounts.")
-    block(391, "Camera clearance", "I mounted the camera and two lights on a pivot above the front roller. After spotting interference in CAD, I revised both leg adapters.")
+    block(302, "Track and drive", "I modeled 62 inner and 62 outer links in SOLIDWORKS. A keyed shaft connects the motor to two sprockets that drive the track.")
+    block(391, "Mechanical integration", "I designed side plates to carry the motor and both leg mounts. A pivot above the front roller holds the camera and two lights.")
     photo("rescue-robot/track.jpg", 364, 191, 390, 150, (15, 36, 790, 400))
     # Place the labels outside the CAD silhouette, pointing at the housing and tread.
     for title, x, y, end_x, end_y in [
@@ -207,23 +213,23 @@ def rescue():
     photo("rescue-robot/exploded.png", 559, 358, 195, 88)
     caption(405, 459, "Team assembly")
     caption(603, 459, "Exploded drive")
-    result("Design review", "I integrated the track into the team’s CAD assembly. Clearance through a full track cycle still needs verification.")
-    footer(project("rescue-robot"), "Explore the 3D track, animation and drawings", "SOLIDWORKS   /   Mechanisms   /   Assembly modeling   /   Engineering drawings")
+    result("Design review", "I revised both leg adapters after finding interference in CAD. I still need to check clearance through a full track cycle.")
+    footer(project("rescue-robot"), "Explore the 3D track, animation and drawings", "SOLIDWORKS   /   Sprocket drives   /   Assembly modeling   /   Clearance checks   /   GD&T")
 
 
 def launcher():
     start("Robot Launcher Prototypes", "FIRST Robotics  /  Team 5160  /  2026",
           "Mechanical lead", "Robotics")
     facts("launcher")
-    block(214, "Design question", "Our robot had to score quickly. What could we gain by changing the launch angle or by firing several game pieces in one cycle?")
-    block(302, "Prototype 01   /   Adjustable hood", "I modeled a hood in Onshape that let us change the angle at which the ball left the launcher.")
-    block(391, "Prototype 02   /   Wider launcher", "I built a wider mechanism that could launch several balls together. I compared exit velocity and throughput across both designs.")
+    block(214, "Scoring strategy", "Our robot needed to score quickly. I built two launchers to explore how shot angle and the number of balls per cycle affected scoring.")
+    block(302, "Prototype 01   /   Adjustable hood", "I designed the hood in Onshape so we could change the angle at which each ball left the launcher and adjust its trajectory.")
+    block(391, "Prototype 02   /   Wider launcher", "I widened the mechanism to fire several balls together. I tested both designs and compared exit velocity and throughput.")
     photo("launcher/shooter.png", 352, 201, 184, 231, (270, 15, 570, 656))
     photo("launcher/wake-county.jpg", 549, 201, 207, 231, fill=True)
     caption(383, 450, "Launcher assembly")
     caption(549, 450, "Wake County  ·  Photo by Evan Garcia")
     link(549, 436, 207, 22, "https://www.instagram.com/p/DWK9KBPgEym/?img_index=3")
-    result("What the tests showed", "We could tune the shot angle with the hood and fire multiple balls in one cycle with the wider launcher.")
+    result("Prototype comparison", "The hood let us tune the trajectory of each shot. The wider launcher fired several balls in a single cycle.")
     footer(project("launcher"), "View the launcher in 3D and see match photos", "Onshape   /   Prototyping   /   Mechanism design   /   Performance testing")
 
 
@@ -231,9 +237,9 @@ def lamp():
     start("Lotus Pearl Wall Lamp", "Georgia Tech  /  ME 1670  /  Fall 2026",
           "Individual designer and fabricator", "Design and fabrication")
     facts("pearl-lotus")
-    block(214, "Design constraints", "I wanted a dorm light that reflected my Chinese heritage. A lotus gave me a flat base for the wall and a place to hide the LED inside a dragon pearl.")
+    block(214, "Design constraints", "I wanted a dorm light that reflected my Chinese heritage. Zhou Dunyi’s essay On Loving the Lotus inspired the flat lily pad base and eight petals.")
     block(302, "Printing the petals", "I moved each petal’s mounting point in SOLIDWORKS to fit the print bed without losing the curve. I printed each part separately in PLA.")
-    block(391, "Access to the LED", "I split the pearl into two shells and chamfered their edges to guide the press fit. The pearl opens without disturbing the eight petals.")
+    block(391, "Access to the LED", "I split the dragon pearl into two thin shells and chamfered the edges to guide the press fit. The LED stays accessible without moving the petals.")
     photo("lotus/prototype.png", 361, 199, 186, 144, fill=True)
     photo("lotus/cad.png", 556, 199, 200, 144, (76, 0, 803, 601))
     caption(361, 357, "Assembled PLA prototype")
@@ -253,8 +259,8 @@ def timed():
     start("TiMED Modular Pill Dispenser", "HackGT 13  /  September 2026",
           "Mechanical lead  ·  Team of four", "Prototyping")
     facts("timed")
-    block(214, "Design constraint", "The rotating disk had to isolate one pill at a time without jamming. I designed seven parts for two printed modules that mount with magnets.")
-    block(302, "Fit and testing", "I adjusted the clearance between the disk and its housing over three iterations. I tested four capsule sizes and two tablet shapes.")
+    block(214, "Mechanical packaging", "I designed seven parts for two printed modules. Magnets hold them above a shared base that houses the ESP32, breadboard and wiring.")
+    block(302, "Fit and testing", "I adjusted disk clearance to prevent jams. I tested capsule sizes 000, 0E, 2 and 5, plus round and parallelogram-shaped tablets.")
     photo("timed/prototype.webp", 352, 201, 208, 154, fill=True)
     photo("timed/section.png", 574, 201, 182, 154, (440, 53, 602, 829))
     caption(352, 371, "Prototype and collection tray")
@@ -275,31 +281,86 @@ def timed():
     footer(project("timed"), "Explore the 3D dispenser and build photos", "SOLIDWORKS   /   Assembly modeling   /   FDM printing   /   Testing")
 
 
-def frc():
-    start("Competition Robot Mechanisms", "FIRST Robotics  /  Team 5160  /  2024–26",
-          "Mechanical team member, subteam lead and mechanical lead", "Robotics")
-    photo("handoff/pembroke.jpg", 36, 129, 205, 197, fill=True)
-    photo("handoff/side-plate.png", 243, 129, 133, 197, (383, 0, 860, 1280))
-    caption(36, 342, "Pembroke, 2024  ·  Chargers 5160")
-    link(36, 329, 195, 20, "https://www.instagram.com/p/C4qRHuIrUQd/?img_index=1")
-    caption(252, 342, "Serializer side plate")
-    label(399, 148, "2024   /   Material selection")
-    text(399, 178, "Polycord Handoff (Serializer)", 20, NAVY, "bold")
-    paragraph(399, 207, "The handoff had to carry game pieces from the intake to the scoring mechanism. I tested several materials and chose polycord for its balance of cost and durability.", 350, 4)
-    paragraph(399, 291, "The polycord lasted through competition without breaking.", 346, 2)
-    action(399, 340, "View the side plate in 3D", project("handoff"))
-    box(36, 363, 720, 1, RULE)
-    label(36, 390, "2024–26   /   Statics and mechanism design")
-    text(36, 421, "Cage Climbing Claw", 20, NAVY, "bold")
-    paragraph(36, 450, "To catch a swinging cage, I calculated how the claw would rotate under load and modeled a passive lock in Onshape.", 330, 4)
-    text(399, 419, "When was climbing worth it?", 15, NAVY, "bold")
-    paragraph(399, 450, "The claw locked on contact. I compared the points from climbing with the points we could earn by continuing to score. That helped the team decide when to climb.", 354, 4)
-    action(36, 520, "Read the claw design notes", project("climber"))
-    footer("experience/frc.html", "See my work with Team 5160", "Onshape   /   Moment calculations   /   Material selection   /   Testing")
+def climber():
+    start("Cage Climbing Claw", "FIRST Robotics  /  Team 5160  /  2024–26",
+          "Mechanical lead", "Robotics")
+    facts("climber")
+    block(214, "A moving target", "The cage could swing as our robot approached. I wanted the driver to capture it and start climbing in one approach.")
+    block(302, "Passive engagement", "I modeled a claw in Onshape that used contact with the cage to engage the lock as the robot moved into position.")
+    block(391, "Loading the pivot", "I calculated moments about the pivot to check which way the force on the claw would turn it as the robot put weight on the cage.")
+    photo("claw-moment.svg", 359, 199, 395, 235)
+    caption(376, 453, "Concept diagram  /  The moment arm is perpendicular to the force.")
+    result("Match strategy", "The claw locked on contact. I weighed the points for climbing against what we could score in the remaining match time.")
+    footer(project("climber"), "Read the climbing claw design notes", "Onshape   /   Statics   /   Moment calculations   /   Mechanism design")
+
+
+def handoff():
+    start("Polycord Handoff (Serializer)", "FIRST Robotics  /  Team 5160  /  2024",
+          "Mechanical team member", "Robotics")
+    facts("handoff")
+    block(214, "Intake to scoring", "The serializer carried game pieces from the intake to the scoring mechanism. A break in the drive material would interrupt that path.")
+    block(302, "Material testing", "I tested several materials in the handoff to see how well they held up while transferring game pieces between the two mechanisms.")
+    block(391, "Competition build", "I weighed the cost of each material against its durability and selected polycord for our competition robot.")
+    photo("handoff/pembroke.jpg", 353, 201, 220, 230, fill=True)
+    photo("handoff/side-plate.png", 582, 201, 174, 230, (383, 0, 860, 1280))
+    caption(353, 450, "Pembroke, March 2024  ·  Chargers 5160")
+    link(353, 435, 220, 22, "https://www.instagram.com/p/C4qRHuIrUQd/?img_index=1")
+    caption(615, 450, "Serializer side plate")
+    result("On the field", "The polycord ran through competition without breaking. The linked 3D model shows one of the serializer’s side plates.")
+    footer(project("handoff"), "View the serializer side plate in 3D", "Material selection   /   Design comparison   /   Prototyping   /   Testing")
+
+
+def pump():
+    start("Pump Flow Meshing", "Yellow Jacket Space Program  /  Georgia Tech  /  Fall 2026",
+          "Turbomachinery engineer", "Rocketry")
+    facts("pump-flow")
+    block(214, "Engineering objective", "Before simulating propellant flow, we need a model of the space the fluid occupies. My first task was to prepare that region for meshing.")
+    block(302, "Geometry preparation", "I worked through STAR-CCM+ tutorials with the turbomachinery team and prepared the geometry of the pump passages.")
+    block(391, "Generating the mesh", "I generated practice meshes that divide the flow region into cells. The diagram shows how cells can follow a curved passage wall.")
+    photo("mesh-concept.svg", 359, 199, 395, 235)
+    caption(384, 453, "Concept diagram  /  Mesh cells along a curved flow passage")
+    result("Next check", "Before running a simulation, I’d check how closely cells follow the walls and where the mesh needs more detail.")
+    footer(project("pump-flow"), "Explore the pump meshing project", "STAR-CCM+   /   Geometry preparation   /   Meshing   /   Computational fluid dynamics")
+
+
+def ct_scans():
+    start("CT Scan Classification", "Independent research  /  2023–24",
+          "Python development and model evaluation", "Data analysis")
+    facts("ct-scans")
+    block(214, "Research question", "How did different image classifiers compare at detecting abnormalities in CT scans? I needed a consistent way to evaluate each model.")
+    block(302, "Python pipeline", "I built a Python workflow for training and evaluating the classifiers. I kept the process the same as I changed models.")
+    block(391, "Reporting the comparison", "I documented how I trained each classifier and presented the results together in a research paper that I submitted for review.")
+    photo("ct-workflow.svg", 359, 199, 395, 235)
+    caption(390, 453, "Workflow  /  Comparing classifiers on the same task")
+    result("How this shaped my later research", "At the Akulian Lab I extended the comparison by changing the inputs to each model and measuring the effect.")
+    footer(project("ct-scans"), "Read the classification project notes", "Python   /   Image classification   /   Model evaluation   /   Technical writing")
+
+
+def research():
+    start("Predicting Pleural Fluid Culture Results", "Akulian Lab  /  UNC Chapel Hill  /  2025–26",
+          "Research intern", "Data analysis")
+    facts("model-comparison")
+    block(214, "Research question", "Could fewer variables predict positive and negative cultures as well as the full set? I led a retrospective comparison of five classifiers.")
+    block(302, "Preparing the data", "I excluded variables with more than 25% missing values and used chained equations to fill the remaining gaps.")
+    block(391, "Feature selection", "I used Markov boundary feature selection to build three smaller sets. One retained just five of the 77 candidate variables.")
+    label(378, 214, "Change in ROC AUC after feature selection")
+    for i, (name, change) in enumerate([
+        ("K-nearest neighbors", 6.3), ("Five-model mean", -2.9), ("Logistic regression", -6.9)
+    ]):
+        y = 251 + i*34
+        text(378, y, name, 11, NAVY, "bold" if i == 1 else "reg")
+        box(610+min(change, 0)*13, y-11, abs(change)*13, 13, BLUE if i == 1 else MUTED, 2)
+        text(755, y, f"{change:+.1f}%", 11, NAVY, "bold", True)
+    box(610, 232, 1, 94, NAVY)
+    label(378, 357, "Model evaluation")
+    paragraph(378, 379, "I retrained each classifier on all three subsets. I used bootstrap resampling to estimate 95% confidence intervals for ROC AUC, accuracy, precision, recall and F1 score.", 370, 4)
+    result("Fewer predictors affected the models differently", "With all predictors, mean ROC AUC was 0.70. It fell 2.9% on average with fewer predictors, while KNN improved 6.3%.")
+    action(322, 571, "Research abstract (PDF)", "Akulian-Lab-Abstract.pdf")
+    footer(project("model-comparison"), "Explore the five-model comparison", "Feature selection   /   Missing data imputation   /   Bootstrap resampling   /   Model evaluation")
 
 
 def experience():
-    start("Engineering and Teaching Experience", "Selected roles  /  2023–present",
+    start("Experience and Leadership", "Selected roles  /  2023–present",
           "Georgia Tech  ·  Mechanical engineering", "Experience")
     # Months since January 2023. The open end marks an ongoing role.
     roles = [
@@ -307,7 +368,7 @@ def experience():
         ("Champion Education", "Python instructor", 36, 41, "champion"),
         ("Akulian Lab", "Research intern", 28, 38, "akulian"),
         ("Carter Lab", "Research intern", 23, 37, "carter"),
-        ("FIRST Robotics Team 5160", "Mechanical team", 7, 41, "frc"),
+        ("FIRST Robotics Team 5160", "Mechanical lead", 7, 41, "frc"),
         ("Cary Chinese School", "Math instructor and TA", 7, 29, "cary"),
     ]
     for i in range(4):
@@ -331,58 +392,57 @@ def experience():
             c.circle(753, H-y+4.5, 6, fill=1, stroke=0)
     caption(36, 343, "Team 5160  /  The lighter segment marks my first year as a member. I later led a subteam and then the mechanical team.")
     box(36, 362, 720, 1, RULE)
-    label(36, 390, "Yellow Jacket Space Program   /   Fall 2026")
-    text(36, 421, "Pump Flow Meshing", 21, NAVY, "bold")
-    paragraph(36, 450, "On Georgia Tech’s turbomachinery team, I worked through STAR-CCM+ tutorials and prepared solid pump geometry for a propellant flow study.", 338, 4)
-    text(405, 418, "Next step  /  Mesh quality", 15, NAVY, "bold")
-    paragraph(405, 450, "I generated the mesh for practice. Before I can use it to simulate flow, I need to check the quality of the mesh elements.", 333, 4)
-    footer(project("pump-flow"), "Read the pump meshing notes", "STAR-CCM+   /   Meshing   /   Turbomachinery")
-
-
-def research():
-    start("Predicting Pleural Fluid Culture Results", "Akulian Lab  /  UNC Chapel Hill  /  2025–26",
-          "Research intern", "Data analysis")
-    facts("model-comparison")
-    block(216, "Research question", "Could we use fewer predictors to distinguish positive from negative cultures? I led a retrospective study comparing five classifiers.")
-    block(307, "Method", "I retrained each classifier on three reduced sets of predictors and used bootstrap resampling to estimate 95% confidence intervals.")
-    action(36, 390, "Read the research abstract (PDF)", "Akulian-Lab-Abstract.pdf")
-    label(378, 216, "Change in ROC AUC after feature selection")
-    for i, (name, change) in enumerate([
-        ("K-nearest neighbors", 6.3), ("Five-model mean", -2.9), ("Logistic regression", -6.9)
+    for i, (heading, note) in enumerate([
+        ("Rocketry", "I helped assemble the engine model in CAD and reviewed the team’s flow and hot-fire test procedures."),
+        ("Research", "At the Carter Lab I used Python to compare sequences with their reversals and PyMOL to examine molecular structures."),
+        ("Teaching", "I taught Python through small coding projects and used games to help math students practice mental arithmetic and check their answers."),
     ]):
-        y = 251 + i*34
-        text(378, y, name, 11, NAVY, "bold" if i == 1 else "reg")
-        box(610+min(change, 0)*13, y-11, abs(change)*13, 13, BLUE if i == 1 else MUTED, 2)
-        text(755, y, f"{change:+.1f}%", 11, NAVY, "bold", True)
-    box(610, 232, 1, 94, NAVY)
-    paragraph(378, 353, "Mean ROC AUC was 0.70 with all predictors. Reducing the feature set improved KNN performance but lowered logistic regression performance.", 377, 3, 12, 16)
-    box(36, 413, 720, 1, RULE)
-    label(36, 441, "Independent research   /   2023–24")
-    text(36, 473, "CT Scan Classification", 20, NAVY, "bold")
-    action(36, 506, "Read the project notes", project("ct-scans"))
-    paragraph(365, 451, "I built a Python pipeline to train and evaluate image classifiers for detecting abnormalities in CT scans. I used the same workflow for each model and submitted a paper describing the methods and results for review.", 391, 5)
-    footer(project("model-comparison"), "Explore the five-model comparison", "Python   /   Feature selection   /   Model evaluation   /   Statistics")
+        x = 36 + i*247
+        label(x, 392, heading)
+        paragraph(x, 416, note, 222, 6, 12, 16.5)
+    footer("#experience", "Explore my experience and coursework", "Mechanical design   /   Team leadership   /   Research   /   Teaching")
 
 
-pages = cover()
-rescue()
-launcher()
-lamp()
-timed()
-frc()
-experience()
-research()
+# Keep the PDF links, printed numbers and flipbook navigation in the same order.
+chapters = [
+    ("Cover and contents", cover),
+    ("Search and rescue robot", rescue),
+    ("Robot launcher prototypes", launcher),
+    ("Lotus Pearl wall lamp", lamp),
+    ("TiMED pill dispenser", timed),
+    ("Cage climbing claw", climber),
+    ("Polycord handoff", handoff),
+    ("Pump flow meshing", pump),
+    ("Pleural fluid culture prediction", research),
+    ("CT scan classification", ct_scans),
+    ("Experience and leadership", experience),
+]
+pages = [title for title, _ in chapters]
+for number, (title, render) in enumerate(chapters, 1):
+    render()
+    if c.getPageNumber() != number + 1:
+        raise ValueError(f"{title} must occupy exactly one page")
+
 document = c.getpdfdata()
-if not pdf.exists() or pdf.read_bytes() != document:
-    pdf.write_bytes(document)
-
-# Render on PDF regeneration so the static website needs no PDF runtime.
 previews = PUBLIC / "images/portfolio"
 previews.mkdir(exist_ok=True)
-subprocess.run([
-    "pdftoppm", "-scale-to", "1584", "-jpeg", "-jpegopt", "quality=93,optimize=y",
-    str(pdf), str(previews / "page"),
-], check=True)
+# Poppler zero-pads names at ten pages. The website uses page-1.jpg, page-2.jpg, etc.
+with TemporaryDirectory(dir=ROOT) as folder:
+    tmp = Path(folder)
+    source = tmp / pdf.name
+    source.write_bytes(document)
+    subprocess.run([
+        "pdftoppm", "-scale-to", "1584", "-jpeg", "-jpegopt", "quality=93,optimize=y",
+        str(source), str(tmp / "page"),
+    ], check=True)
+    rendered = {int(p.stem.split("-")[-1]): p for p in tmp.glob("page-*.jpg")}
+    if set(rendered) != set(range(1, len(pages)+1)):
+        raise ValueError("PDF page count does not match the portfolio contents")
+    if not pdf.exists() or pdf.read_bytes() != document:
+        source.replace(pdf)
+    for number, preview in rendered.items():
+        (previews / f"page-{number}.jpg").write_bytes(preview.read_bytes())
+
 (ROOT / "src/data/portfolioPages.json").write_text(
     json.dumps({"bytes": len(document), "pages": pages}, indent=2, ensure_ascii=False) + "\n",
     encoding="utf-8",
