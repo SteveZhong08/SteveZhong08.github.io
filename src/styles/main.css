@@ -625,7 +625,7 @@ section {
   color: var(--navy);
 }
 .time-row:hover,
-.breakdown a:hover {
+.breakdown a:is(:hover, :focus-visible) {
   background: var(--soft);
 }
 .time-row .identity {
@@ -843,7 +843,9 @@ section {
   align-items: center;
   grid-template-columns: 112px 1fr 34px;
   gap: 8px;
-  padding: 5px 0;
+  margin-inline: -10px;
+  padding: 6px 10px;
+  border-radius: 8px;
   font-size: 14px;
   color: var(--body);
 }

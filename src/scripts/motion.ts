@@ -140,6 +140,8 @@ if (motion.matches && "IntersectionObserver" in window) {
     0.35,
   );
   observe("card", ".project, .snapshot .chips", 0.22);
+  observe("role", ".role-card, .experience > p, .experience > ul > li", 0.2);
+  observe("portfolio", "#portfolio .reader", 0.18);
   observe("preview", ".preview", 0.55);
   observe("graph", ".radial", 0.3);
   observe(

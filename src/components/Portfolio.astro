@@ -22,6 +22,7 @@ const image = (index: number) =>
           <a
             href={pdf + "#page=" + (i + 1)}
             data-preview={image(i)}
+            style={{ "--delay": i * 50 + "ms" }}
             aria-current={i === 0 ? "page" : undefined}
           >
             <span>{String(i + 1).padStart(2, "0")}</span>
@@ -81,16 +82,30 @@ const image = (index: number) =>
   const sheet = reader.querySelector<HTMLAnchorElement>(".sheet")!;
   const image = sheet.querySelector("img")!;
   const open = reader.querySelector<HTMLAnchorElement>(".open-file")!;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   let current = 0;
+  let pageTurn: Animation | undefined;
 
   function show(index: number) {
     const chapter = chapters[index];
     if (!chapter || index === current) return;
+    const direction = index > current ? 1 : -1;
     chapters[current].removeAttribute("aria-current");
     chapter.setAttribute("aria-current", "page");
     current = index;
     sheet.href = open.href = chapter.href;
     image.alt = "Open portfolio PDF · " + select.options[index].text;
+    pageTurn?.cancel();
+    image.onload = () => {
+      if (!motion.matches) return;
+      pageTurn = image.animate(
+        [
+          { opacity: 0.4, transform: `translateX(${direction * 7}%)` },
+          { opacity: 1, transform: "translateX(0)" },
+        ],
+        { duration: 340, easing: "cubic-bezier(.2,.75,.25,1)" },
+      );
+    };
     image.src = chapter.dataset.preview!;
     select.selectedIndex = index;
     pager.querySelector("span")!.textContent =
@@ -228,6 +243,7 @@ const image = (index: number) =>
   }
   .sheet {
     display: block;
+    overflow: hidden;
     width: min(100%, max(560px, 76svh));
     box-shadow: 0 6px 24px color-mix(in srgb, var(--navy) 15%, transparent);
     background: white;
@@ -265,6 +281,27 @@ const image = (index: number) =>
   }
   select {
     display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .reader.entered .chapters a {
+      animation: chapter-in 0.4s var(--delay) ease-out backwards;
+    }
+    .reader.entered .sheet {
+      animation: sheet-in 0.55s cubic-bezier(0.22, 0.75, 0.25, 1);
+    }
+    @keyframes chapter-in {
+      from {
+        opacity: 0.25;
+        translate: -14px 0;
+      }
+    }
+    @keyframes sheet-in {
+      from {
+        opacity: 0.55;
+        translate: 0 18px;
+        scale: 0.96;
+      }
+    }
   }
   @media (max-width: 991px) {
     .reader {

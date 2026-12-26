@@ -333,6 +333,35 @@
   .time-row.entered .identity {
     animation: slide-in 0.55s var(--stagger) ease-out backwards;
   }
+  @keyframes line-in {
+    from {
+      opacity: 0.25;
+      translate: 0 14px;
+    }
+  }
+  .role-card.entered .role-heading,
+  .experience > p.entered,
+  .experience > ul > li.entered {
+    animation: line-in 0.46s var(--stagger) ease-out backwards;
+  }
+  .role-card.entered > p {
+    animation: line-in 0.5s calc(var(--stagger) + 90ms) ease-out backwards;
+  }
+  .role-card.entered > .chips {
+    animation: line-in 0.45s calc(var(--stagger) + 170ms) ease-out backwards;
+  }
+  .role-actions summary i {
+    transition: transform 0.25s ease;
+  }
+  .role-actions details[open] li {
+    animation: line-in 0.36s ease-out backwards;
+  }
+  .role-actions details[open] li:nth-child(2) {
+    animation-delay: 75ms;
+  }
+  .role-actions details[open] li:nth-child(3) {
+    animation-delay: 150ms;
+  }
   .time-row.entered .period,
   .breakdown .entered .stack {
     transform-origin: left;
