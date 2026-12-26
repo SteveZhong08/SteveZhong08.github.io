@@ -118,7 +118,7 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
       )}
     </div>
   </div>
-  {lamp && <Lamp media={p.media} />}
+  {lamp && <Lamp media={p.media} report={p.report} />}
   {p.video && (
     <ProjectViews
       title="Assembly views"

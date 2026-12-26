@@ -1,3 +1,12 @@
+export const levelLabels = [
+  "Unrated",
+  "Aware",
+  "Beginner",
+  "Proficient",
+  "Advanced",
+  "Expert",
+];
+
 // Keep the local preview and the published graph on the same scale.
 export function skillRadius(
   level: number,

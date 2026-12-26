@@ -13,7 +13,7 @@ import Experience from "../components/Experience.astro";
 import { experiences } from "../data/experience";
 import Stats from "../components/Stats.astro";
 import Breakdown from "../components/Breakdown.astro";
-import Chips from "../components/Chips.astro";
+import SkillGroups from "../components/SkillGroups.astro";
 import Radial from "../components/Radial.astro";
 import Project from "../components/Project.astro";
 import CadViewer from "../components/CadViewer.astro";
@@ -21,10 +21,9 @@ import ProjectGrid from "../components/ProjectGrid.astro";
 import Graph from "../components/Graph.astro";
 import Interest from "../components/Interest.astro";
 import { profile } from "../data/profile";
-import { disciplines, skills, demo, rated } from "../data/skills";
+import { disciplines, skills, demo } from "../data/skills";
 import {
   projects,
-  skillUsage,
   collectionURL,
   graphURL,
   topics,
@@ -40,13 +39,6 @@ const shortcuts = [
   ["diagram-3", "Skill graph", graphURL()],
   ["heart", "Interests", "#interests"],
 ];
-const top = skills
-  .map((skill) => ({
-    ...skill,
-    uses: skillUsage.get(skill.name)!.total,
-  }))
-  .sort((a, b) => b.level - a.level || b.uses - a.uses)
-  .slice(0, 12);
 function counts(p: number, r: number) {
   return [
     p && p + " project" + (p > 1 ? "s" : ""),
@@ -233,8 +225,10 @@ function counts(p: number, r: number) {
       </div>
       {credentialCards.length > credentialLimit && (
         <button
-          class="more-credentials"
+          class="more-list"
           aria-controls="credential-list"
+          data-expand="See more certifications"
+          data-collapse="Show fewer certifications"
           aria-expanded="false"
           hidden
         >
@@ -253,16 +247,7 @@ function counts(p: number, r: number) {
         <Stats />
         <div>
           <Breakdown />
-          <div>
-            <div class="caption">
-              {demo
-                ? "Strongest skills · demo"
-                : rated
-                  ? "Strongest skills"
-                  : "Most used across projects and roles"}
-            </div>
-            <Chips names={top.map((s) => s.name)} levels={rated} />
-          </div>
+          <SkillGroups />
         </div>
         <a class="action" data-graph href={graphURL()}>
           Explore the skill graph <i class="bi bi-arrow-right"></i>

@@ -20,6 +20,7 @@ export type Project = {
   roles?: string[];
   cover?: { file: string; caption: string };
   paper?: { file: string; title: string };
+  report?: string;
   media: {
     file: string;
     caption: string;

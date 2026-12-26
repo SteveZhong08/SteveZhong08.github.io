@@ -1,0 +1,59 @@
+---
+import type { Project } from "../data/work";
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const images = new Set(project.media.map((item) => item.file));
+if (project.cover) images.add(project.cover.file);
+if (project.architecture) images.add(project.architecture.image);
+const media = [
+  { icon: "images", label: "image", count: images.size },
+  { icon: "play-fill", label: "video", count: Number(!!project.video) },
+  {
+    icon: "file-earmark-pdf",
+    label: "PDF",
+    count: [project.paper, project.report].filter(Boolean).length,
+  },
+].filter((item) => item.count);
+const description = media
+  .map(({ count, label }) => count + " " + label + (count === 1 ? "" : "s"))
+  .join(", ");
+---
+
+{media.length > 0 && (
+  <span
+    class="media-counts"
+    role="img"
+    aria-label={description}
+    title={description}
+  >
+    {media.map(({ icon, count }) => (
+      <span aria-hidden="true">
+        <i class={"bi bi-" + icon}></i>
+        {count}
+      </span>
+    ))}
+  </span>
+)}
+
+<style>
+  .media-counts,
+  .media-counts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .media-counts {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    gap: 9px;
+    padding: 5px 9px;
+    border-radius: 24px;
+    background: rgb(13 37 68 / 86%);
+    color: white;
+    font: 600 13px/1.25 var(--copy);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

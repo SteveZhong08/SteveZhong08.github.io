@@ -3,9 +3,11 @@ import ProjectViews from "./ProjectViews.astro";
 import { base, type Project } from "../data/work";
 interface Props {
   media: Project["media"];
+  report?: string;
 }
 const {
   media: [photo, sketch],
+  report,
 } = Astro.props;
 const model = base + "images/lotus/cad.png";
 const parts = [
@@ -22,15 +24,15 @@ const parts = [
     labels={["Prototype", "Sketch to CAD", "Exploded view"]}
     title="Lamp views"
   >
-    <a
+    {report && <a
       aria-label="Download design report (PDF)"
       slot="action"
       download
-      href={base + "Lotus-Pearl-Wall-Lamp-Design-Report.pdf"}
+      href={base + report}
     >
       <i class="bi bi-file-earmark-pdf"></i>{" "}
       <span class="report-text">Design report</span>
-    </a>
+    </a>}
     <div class="stage">
       <button
         class="enlarge"

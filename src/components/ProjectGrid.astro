@@ -1,6 +1,7 @@
 ---
 import { base, projectURL, type Project } from "../data/work";
 import { skillByName } from "../data/skills";
+import MediaCounts from "./MediaCounts.astro";
 interface Props {
   items: Project[];
   featuredOnly?: boolean;
@@ -23,6 +24,7 @@ const { items, featuredOnly = false } = Astro.props;
           {featuredOnly && p.media.map((m) => m.hoverCover && (
             <img class="hover-cover" src={base + m.file} loading="lazy" alt="" />
           ))}
+          <MediaCounts project={p} />
           {p.featured && p.model && (
             <span class="model-badge">
               <i aria-hidden="true" class="bi bi-box"></i> 3D model

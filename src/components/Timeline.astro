@@ -1,5 +1,6 @@
 ---
 import OrganizationLogo from "./OrganizationLogo.astro";
+import RoleHighlights from "./RoleHighlights.astro";
 import { experiences, range, endTime, label, teamStart } from "../data/experience";
 import { base, roleURL } from "../data/work";
 import { profile } from "../data/profile";
@@ -108,4 +109,5 @@ const interval = (a: number, b: number) => ({
       </div>
     )}
   </div>
+  <RoleHighlights />
 </section>

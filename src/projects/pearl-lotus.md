@@ -9,6 +9,7 @@ summary: I designed and 3D-printed a bedside lamp with eight lotus petals and a 
 featured: true
 featuredOrder: 3
 model: models/lotus.glb
+report: Lotus-Pearl-Wall-Lamp-Design-Report.pdf
 skills:
   [
     "SOLIDWORKS",

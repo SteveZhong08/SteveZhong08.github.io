@@ -1,0 +1,167 @@
+---
+import { experiences, range } from "../data/experience";
+import { roleURL } from "../data/work";
+import Chips from "./Chips.astro";
+import OrganizationLogo from "./OrganizationLogo.astro";
+
+const highlights = ["yjsp", "akulian", "frc"];
+const roles = experiences.filter((role) => role.id !== "education");
+const featured = roles.filter((role) => highlights.includes(role.id));
+const extra = roles.filter((role) => !highlights.includes(role.id));
+---
+
+<div class="roles" id="role-list">
+  {[...featured, ...extra].map((role) => (
+    <article
+      class="role-card"
+      data-extra={!highlights.includes(role.id) || undefined}
+    >
+      <div class="role-heading">
+        <OrganizationLogo role={role} />
+        <div>
+          <h3>
+            <a
+              href={roleURL(role.id)}
+              data-role={role.id}
+              aria-haspopup="dialog"
+            >
+              {role.title}
+            </a>
+          </h3>
+          <span>
+            {role.name}
+            {role.location && " · " + role.location}
+          </span>
+        </div>
+        <span class="dates">{range(role)}</span>
+      </div>
+      <p>{role.summary}</p>
+      <Chips names={role.skills} levels />
+      <div class="role-actions">
+        <details>
+          <summary>
+            Highlights <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </summary>
+          <ul>
+            {role.details.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </details>
+        <a href={roleURL(role.id)} data-role={role.id} aria-haspopup="dialog">
+          View role <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </article>
+  ))}
+</div>
+{extra.length > 0 && (
+  <button
+    class="more-list"
+    aria-controls="role-list"
+    aria-expanded="false"
+    data-expand={`Show all ${roles.length} roles`}
+    data-collapse="Show fewer roles"
+    hidden
+  >
+    <span>Show all {roles.length} roles</span>
+    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+  </button>
+)}
+
+<style>
+  .roles {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .role-card {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: clamp(16px, 2vw, 24px);
+    font-size: 15px;
+  }
+  .role-heading {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 6px 14px;
+    align-items: center;
+    color: var(--muted);
+    --org-size: 48px;
+  }
+  h3 {
+    font-size: 21px;
+    margin-bottom: 3px;
+  }
+  h3 a {
+    color: var(--navy);
+  }
+  .dates {
+    border-radius: 20px;
+    padding: 4px 12px;
+    font: 600 14px/1.5 var(--copy);
+    background: var(--tint);
+    color: var(--accent);
+  }
+  p {
+    margin: 14px 0 12px;
+    max-width: 95ch;
+  }
+  .role-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    margin-top: 13px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  summary {
+    list-style: none;
+    width: fit-content;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary i {
+    display: inline-block;
+  }
+  details[open] i {
+    transform: rotate(180deg);
+  }
+  ul {
+    color: var(--body);
+    margin: 10px 0 0;
+    padding-left: 20px;
+    font-size: 15px;
+    font-weight: 400;
+  }
+  a:hover,
+  summary:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 680px) {
+    .role-heading {
+      grid-template-columns: auto 1fr;
+      font-size: 14px;
+      gap: 6px 10px;
+      --org-size: 38px;
+    }
+    .dates {
+      grid-column: 2;
+      justify-self: start;
+      padding: 2px 8px;
+      font-size: 13px;
+    }
+    h3 {
+      font-size: 18px;
+    }
+    details[open] {
+      grid-column: 1 / -1;
+    }
+    details[open] + a {
+      margin-top: 12px;
+    }
+  }
+</style>

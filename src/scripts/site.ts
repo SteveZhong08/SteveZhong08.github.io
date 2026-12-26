@@ -6,26 +6,25 @@ const lightbox = document.querySelector<HTMLDialogElement>(".lightbox")!;
 const sections = Array.from(document.querySelectorAll("section"));
 const home = !!drawer;
 
-const moreCredentials =
-  document.querySelector<HTMLButtonElement>(".more-credentials");
-if (moreCredentials) {
-  const extra = document.querySelectorAll<HTMLElement>(
-    ".credential-list > [data-extra]",
-  );
-  const showCredentials = (expanded: boolean) => {
+for (const button of document.querySelectorAll<HTMLButtonElement>(".more-list")) {
+  const list = document.getElementById(button.getAttribute("aria-controls")!)!;
+  const extra = list.querySelectorAll<HTMLElement>(":scope > [data-extra]");
+  const show = (expanded: boolean) => {
     extra.forEach((item) => (item.hidden = !expanded));
-    moreCredentials.setAttribute("aria-expanded", String(expanded));
-    moreCredentials.querySelector("span")!.textContent = expanded
-      ? "Show fewer certifications"
-      : "See more certifications";
+    button.setAttribute("aria-expanded", String(expanded));
+    button.querySelector("span")!.textContent =
+      (expanded ? button.dataset.collapse : button.dataset.expand)!;
   };
-  showCredentials(false);
-  moreCredentials.hidden = false;
-  moreCredentials.onclick = (event) => {
-    const expand = moreCredentials.getAttribute("aria-expanded") === "false";
-    showCredentials(expand);
-    if (expand && event.detail === 0) extra[0].focus();
-    if (!expand) moreCredentials.scrollIntoView({ block: "nearest" });
+  show(false);
+  button.hidden = false;
+  button.onclick = (event) => {
+    const expand = button.getAttribute("aria-expanded") === "false";
+    show(expand);
+    if (expand) {
+      const first = extra[0];
+      if (event.detail === 0) (first.querySelector("a") ?? first).focus();
+      first.scrollIntoView({ block: "nearest" });
+    } else button.scrollIntoView({ block: "nearest" });
     updateNav();
   };
 }
