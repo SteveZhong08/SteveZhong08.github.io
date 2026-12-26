@@ -1,5 +1,5 @@
 import savedRatings from "./ratings.json";
-import { examples, exampleLevels } from "./demo";
+import { skillNotes } from "./skillNotes";
 
 const groups: Record<string, Record<string, string[]>> = {
   Mechanical: {
@@ -25,28 +25,32 @@ const groups: Record<string, Record<string, string[]>> = {
       "Moment calculations",
       "Material selection",
       "Propulsion",
+      "Sprocket drives",
+      "Shafts and keys",
     ],
   },
-  Electrical: { "Circuit wiring": ["Arduino", "ESP32"] },
+  Electrical: { "Circuit wiring": ["Arduino", "ESP32", "Breadboarding"] },
   Software: {
-    Programming: ["Python", "MATLAB", "Debugging", "PyMOL", "Excel"],
+    Programming: ["Python", "MATLAB", "R", "Debugging", "PyMOL", "Excel"],
     "Machine learning": [
       "Classification",
       "Model evaluation",
       "Feature selection",
+      "Missing data imputation",
     ],
   },
   Systems: {
-    Testing: ["Design comparison", "Performance testing"],
+    Testing: ["Design comparison", "Performance testing", "Clearance checks"],
     CFD: ["STAR-CCM+", "Meshing"],
   },
   Other: {
-    "Data analysis": ["Statistics", "Visualization"],
+    "Data analysis": ["Statistics", "Visualization", "Bootstrap resampling"],
     Communication: [
       "Mentoring",
       "Teaching",
       "Problem solving",
       "Technical writing",
+      "Team leadership",
     ],
   },
 };
@@ -58,12 +62,10 @@ for (const [name, level] of Object.entries(ratings)) {
   if (level < 1 || level > 5 || !Number.isInteger(level * 2))
     throw new Error("Invalid rating for " + name);
 }
-export const demo =
-  import.meta.env.DEV && import.meta.env.PUBLIC_DEMO === "true";
 export const disciplines = Object.keys(groups).map((name, i) => ({
   name,
   color: colors[i],
-  branches: { ...groups[name], ...(demo ? examples[name] : {}) },
+  branches: groups[name],
 }));
 export const skills = disciplines
   .flatMap(({ name: discipline, color, branches }) =>
@@ -71,12 +73,12 @@ export const skills = disciplines
       [branch, ...leaves].map((name) => ({ name, discipline, color, branch })),
     ),
   )
-  .map((skill, i) => ({
-    ...skill,
-    level: demo
-      ? exampleLevels[i % exampleLevels.length]
-      : (ratings[skill.name] ?? 0),
-  }));
+  .map((skill) => {
+    const description = skillNotes[skill.name];
+    if (!description)
+      throw new Error("Missing skill description: " + skill.name);
+    return { ...skill, description, level: ratings[skill.name] ?? 0 };
+  });
 export const rated = skills.some((skill) => skill.level > 0);
 export type Skill = (typeof skills)[number];
 export const skillByName = new Map(skills.map((s) => [s.name, s]));

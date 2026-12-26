@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" font-family="Segoe UI, Arial, sans-serif" fill="#19376d">
+  <title>Image classification workflow</title>
+  <rect width="600" height="440" fill="#f6f9ff"/>
+  <g fill="#e3edff" stroke="#294e94" stroke-width="4">
+    <rect x="68" y="132" width="92" height="96" rx="11"/>
+    <rect x="80" y="144" width="92" height="96" rx="11"/>
+    <rect x="92" y="156" width="92" height="96" rx="11" fill="white"/>
+    <circle cx="138" cy="204" r="29" fill="#b8d1ff" stroke="none"/>
+    <circle cx="138" cy="204" r="16" fill="#466bc9" stroke="none"/>
+    <path d="M190 196H221Q236 196 236 181V134Q236 119 251 119H270 M221 196H270 M221 196Q236 196 236 211V258Q236 273 251 273H270 M354 119H373Q388 119 388 134V181Q388 196 403 196H434 M354 196H403 M354 273H373Q388 273 388 258V211Q388 196 403 196" fill="none" stroke="#8ba7d4"/>
+    <g fill="white">
+      <rect x="270" y="95" width="84" height="48" rx="10"/>
+      <rect x="270" y="172" width="84" height="48" rx="10"/>
+      <rect x="270" y="249" width="84" height="48" rx="10"/>
+    </g>
+    <path d="M286 129L306 109L338 126 M286 210L315 181L338 210 M286 273H305L316 261L333 284" fill="none" stroke="#3658ce" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="477" cy="187" r="45" fill="#c9ddff"/>
+    <path d="M511 221L542 252" stroke-width="14" stroke-linecap="round"/>
+    <path d="M459 173H496M459 187H496M459 201H483" stroke-linecap="round"/>
+  </g>
+  <g font-size="24" font-weight="600" text-anchor="middle">
+    <text x="126" y="354">CT images</text>
+    <text x="312" y="354">Train</text>
+    <text x="479" y="354">Compare</text>
+  </g>
+</svg>

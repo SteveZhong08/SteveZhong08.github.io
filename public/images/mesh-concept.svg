@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" font-family="Segoe UI, Arial, sans-serif" fill="#19376d">
+  <title>Conceptual mesh in a curved flow passage</title>
+  <defs>
+    <path id="spoke" d="M0 85V222"/>
+    <g id="arc">
+      <use href="#spoke"/>
+      <use href="#spoke" transform="rotate(-6)"/>
+      <use href="#spoke" transform="rotate(-12)"/>
+      <use href="#spoke" transform="rotate(-18)"/>
+      <use href="#spoke" transform="rotate(-24)"/>
+    </g>
+  </defs>
+  <rect width="600" height="440" fill="#f6f9ff"/>
+  <g transform="translate(251 135)">
+    <path d="M-174 85H0A85 85 0 0 0 85 0V-48H222V0A222 222 0 0 1 0 222H-174Z" fill="#deebff"/>
+    <g stroke="#567ed0" fill="none" stroke-width="1.5">
+      <use href="#arc"/><use href="#arc" transform="rotate(-30)"/><use href="#arc" transform="rotate(-60)"/>
+      <path d="M85 0H222 M-174 93H0A93 93 0 0 0 93 0V-48 M-174 104H0A104 104 0 0 0 104 0V-48 M-174 118H0A118 118 0 0 0 118 0V-48 M-174 135H0A135 135 0 0 0 135 0V-48 M-174 154H0A154 154 0 0 0 154 0V-48 M-174 173H0A173 173 0 0 0 173 0V-48 M-174 190H0A190 190 0 0 0 190 0V-48 M-174 204H0A204 204 0 0 0 204 0V-48 M-174 215H0A215 215 0 0 0 215 0V-48"/>
+      <path d="M-16 85V222M-32 85V222M-48 85V222M-64 85V222M-80 85V222M-96 85V222M-112 85V222M-128 85V222M-144 85V222M-160 85V222M85-16H222M85-32H222"/>
+    </g>
+    <path d="M-174 85H0A85 85 0 0 0 85 0V-48M222-48V0A222 222 0 0 1 0 222H-174" stroke="#19376d" fill="none" stroke-width="5"/>
+    <path d="M-80 135h16v19h-16Z" fill="#3658ce"/>
+  </g>
+  <path d="M179 280L126 190V150M288 212L253 165" fill="none" stroke="#19376d" stroke-width="2"/>
+  <circle cx="288" cy="212" r="5"/>
+  <g font-size="24" font-weight="600">
+    <text x="81" y="138">Mesh cell</text>
+    <text x="221" y="155">Wall</text>
+  </g>
+</svg>

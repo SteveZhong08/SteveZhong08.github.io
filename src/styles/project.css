@@ -1,3 +1,16 @@
+.study-figure {
+  margin: 24px auto;
+  max-width: 540px;
+  text-align: center;
+}
+.study-figure img {
+  width: 100%;
+  border-radius: 14px;
+}
+.study-figure figcaption {
+  font-size: 14px;
+  color: var(--body);
+}
 .project-actions,
 .tag-row,
 .view-bar,

@@ -1,13 +1,22 @@
 ---
 import { roles } from "../data/profile";
-import { disciplines, skills, demo, rated } from "../data/skills";
+import { credentials, credentialURL } from "../data/credentials";
+import { disciplines, skills, rated } from "../data/skills";
 import RatingEditor from "./RatingEditor.astro";
 import { projects, projectURL, roleURL, skillUsage } from "../data/work";
 import Radial from "./Radial.astro";
 import Stats from "./Stats.astro";
 import Breakdown from "./Breakdown.astro";
 import "../styles/graph.css";
-const preview = import.meta.env.DEV && !demo;
+const preview = import.meta.env.DEV;
+const courses = credentials
+  .filter((cert) => cert.skill)
+  .map(({ id, name, skill }) => ({
+    id,
+    name,
+    skill,
+    href: credentialURL(id),
+  }));
 const work = [
   ...projects.map((p) => ({
     key: "project",
@@ -38,10 +47,10 @@ const featured = [...skills]
   .slice(0, 6);
 ---
 
-<div class="explorer" data-records={JSON.stringify({ skills, work })}>
+<div class="explorer" data-records={JSON.stringify({ skills, work, courses })}>
   <div class="graph-intro">
     <p>
-      Select a skill to see where I used it.
+      Select a skill to see how I’ve used it.
       <small>
         Thicker lines show use across more projects and roles.
         {(rated || preview) && (
@@ -50,7 +59,6 @@ const featured = [...skills]
           </span>
         )}
       </small>
-      {demo && <small>Preview includes sample skills and ratings.</small>}
     </p>
     <Stats />
   </div>

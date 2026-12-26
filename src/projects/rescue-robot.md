@@ -17,6 +17,10 @@ skills:
     "Assembly modeling",
     "Engineering drawings",
     "Parametric modeling",
+    "Sprocket drives",
+    "Shafts and keys",
+    "Clearance checks",
+    "CAD",
   ]
 interests: ["robotics", "design"]
 video: images/rescue-robot/tread-assembly.mp4

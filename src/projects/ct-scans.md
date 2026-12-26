@@ -5,7 +5,7 @@ date: "2024"
 period: "2023–24"
 contribution: Independent researcher
 context: Independent research
-summary: A Python pipeline for training and comparing image classifiers.
+summary: I built a Python workflow to compare how image classifiers detected abnormalities in CT scans and wrote up the study for review.
 featured: false
 skills:
   [
@@ -14,21 +14,25 @@ skills:
     "Classification",
     "Model evaluation",
     "Technical writing",
+    "Programming",
+    "Data analysis",
   ]
 interests: ["computing"]
-media: []
+media:
+  - file: images/ct-workflow.svg
+    caption: The same Python workflow trained and evaluated each image classifier for comparison.
 ---
 
 ## Research objective
 
-I wanted to compare image classifiers for detecting abnormalities in CT scans. I needed a consistent way to train and evaluate each model.
+I wanted to compare how different image classifiers detected abnormalities in CT scans. To make the comparison meaningful, I needed to keep the training and evaluation process consistent when I changed classifiers.
 
 ## Analysis methods
 
-- I built a **Python** pipeline for the CT images.
-- I trained and evaluated **image classifiers** using the same workflow.
-- I documented the methods and results in a research paper.
+- I built a **Python pipeline** that put image classification, training and evaluation in one workflow.
+- I ran each classifier through the same steps so I could compare the results across models.
+- I documented how I trained the models and reported the comparison in a research paper.
 
-## Findings
+## Research paper
 
-I submitted the paper for review with the classifier comparison and the methods behind it.
+I **submitted the paper for review**. In this study I changed the classifier while keeping the workflow consistent. Later, at the Akulian Lab, I also tested how changing the inputs affected each classifier.

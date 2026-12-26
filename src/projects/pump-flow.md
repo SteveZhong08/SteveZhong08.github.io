@@ -6,23 +6,24 @@ date: "2026-09"
 period: "Fall 2026"
 contribution: Turbomachinery engineer
 context: Yellow Jacket Space Program
-summary: Practice meshes for studying how propellant flows through a pump.
+summary: I prepared pump geometry in STAR-CCM+ and generated practice meshes for the Yellow Jacket Space Program’s turbomachinery team.
 featured: false
 skills: ["STAR-CCM+", "CFD", "Meshing", "Propulsion"]
 interests: ["space"]
-media: []
+media:
+  - file: images/mesh-concept.svg
+    caption: Concept diagram of mesh cells following a curved passage wall. The grid illustrates the meshing step before a simulation.
 ---
 
 ## Engineering objective
 
-I joined the turbomachinery team to learn how engineers study propellant flow. My first task was to turn solid pump geometry into a computational mesh.
+Before we can simulate propellant flow through a pump, we need to describe the space the fluid occupies. My first assignment on the turbomachinery team was to learn that step using tutorial geometry.
 
 ## Geometry preparation and meshing
 
-- I worked through introductory **STAR-CCM+** tutorials with the team.
-- I prepared the pump geometry for meshing.
-- I generated **practice meshes** for a pump flow study.
+- I worked through the team’s **STAR-CCM+** tutorials to learn how geometry preparation affects the mesh.
+- I prepared the geometry of the pump passages and generated **practice meshes** that divide the flow region into cells.
 
-## Results
+## Mesh review
 
-I completed the workflow from solid geometry to a mesh. The next step would be to check mesh quality before running a flow simulation.
+I completed the practice meshes. Before running a flow simulation, I’d check how well the cells follow the passage walls and where the mesh needs more detail.

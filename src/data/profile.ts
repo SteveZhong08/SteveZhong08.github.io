@@ -2,8 +2,8 @@ export const profile = {
   name: "Steve Zhong",
   portrait: "images/steve-zhong.png",
   intro: [
-    "I design and build mechanisms for robots and study rocketry at Georgia Tech. For our search and rescue robot, I modeled the entire track assembly from scratch, including the camera and light mount.",
-    "On my FIRST Robotics team, I built launchers and a climbing claw. Now I’m learning how propellant pumps work with the Yellow Jacket Space Program. Away from the workbench, I play clarinet and table tennis, and I crochet.",
+    "For my FIRST Robotics team, I built a launcher that could fire several balls at once. At HackGT, I had the opposite problem. How could I get a dispenser to release just one capsule at a time without jamming?",
+    "Recently, I designed a 124-link track for a search and rescue robot. I’m also learning how propellant pumps work with the Yellow Jacket Space Program. Outside the shop, I play clarinet and table tennis, and I crochet.",
   ],
   email: "szhong78@gatech.edu",
   linkedin: "https://www.linkedin.com/in/steve-zhong-gt/",
@@ -30,37 +30,37 @@ export const interests = [
     "design",
     "Mechanical Design",
     "tools",
-    "I like taking a sketch all the way to a working assembly, especially when the first set of parts doesn’t quite fit.",
+    "I like working out how parts fit together. For my lotus lamp, the pearl had to stay closed on the wall but open easily enough to reach the LED.",
   ],
   [
     "space",
     "Aerospace",
     "rocket-takeoff-fill",
-    "I’m interested in how turbomachinery moves propellant through a liquid rocket engine.",
+    "I’m interested in the pumps that feed a liquid rocket engine. At Georgia Tech, I’m learning how to turn the passages inside a pump into a mesh for flow analysis.",
   ],
   [
     "robotics",
     "Robotics",
     "robot",
-    "I love the moment when a mechanism that worked in CAD has to deal with a bouncing ball or a swinging target.",
+    "I like seeing what happens when a mechanism leaves CAD and meets a moving target. Our climbing claw had to catch a cage that could swing as the robot approached.",
   ],
   [
     "fabrication",
     "Fabrication",
     "nut",
-    "I enjoy comparing the part I drew with the one that came off the printer or cutter.",
+    "I enjoy finding out how a part changes between CAD and the workbench. On TiMED, I adjusted the gap around a printed disk over three iterations to reduce jams.",
   ],
   [
     "computing",
     "Data Analysis",
     "bar-chart-line",
-    "I use programming to compare models and find patterns in research data.",
+    "I’m interested in what an average can hide. In my culture prediction study, reducing the number of predictors helped one classifier and hurt another.",
   ],
   [
     "teaching",
     "Teaching",
     "people",
-    "I like helping students find their own way through a math problem or a bug in their code.",
+    "I’ve taught Python through small coding projects and mental math through games. I like helping students learn to check their own work.",
   ],
   [
     "music",
@@ -72,7 +72,7 @@ export const interests = [
     "craft",
     "Crochet",
     "heart",
-    "Crochet is another way I enjoy making things by hand.",
+    "I like making things by hand. With crochet, I can build a shape one stitch at a time.",
   ],
 ].map(([id, name, icon, description]) => ({ id, name, icon, description }));
 
@@ -86,10 +86,10 @@ export const roles = [
     end: "",
     logo: "images/experience/yjsp.webp",
     summary:
-      "I’m learning how pumps work in liquid rocket propulsion systems on Georgia Tech’s turbomachinery team.",
+      "On Georgia Tech’s turbomachinery team, I prepare practice meshes for pump flow analysis and help assemble the engine model in CAD.",
     details: [
-      "Prepared geometry and generated practice meshes in STAR-CCM+ for pump flow analysis.",
-      "Helped assemble an engine model in CAD and reviewed HETS flow and hot-fire test procedures.",
+      "Worked through STAR-CCM+ tutorials to turn the pump’s internal flow region into a mesh.",
+      "Reviewed the team’s HETS flow and hot-fire test procedures alongside the engine assembly work.",
     ],
     skills: [
       "STAR-CCM+",
@@ -109,10 +109,10 @@ export const roles = [
     start: "2026-01",
     end: "2026-05",
     logo: "images/experience/champion.png",
-    summary: "I taught Python to students writing their first programs.",
+    summary: "I taught beginning Python students how to turn short exercises into projects and debug their own code.",
     details: [
-      "Broke new concepts into short coding exercises and guided students as they built their own projects.",
-      "Helped students identify common errors and practice debugging independently.",
+      "Introduced each concept with a short exercise students could use in their own programs.",
+      "Guided students through finding an error, trying a fix and checking the program’s output.",
     ],
     skills: ["Python", "Debugging", "Teaching", "Communication"],
     interests: ["teaching"],
@@ -128,8 +128,9 @@ export const roles = [
     summary:
       "I led a machine learning study on predicting pleural fluid culture results using data from 1,599 patients.",
     details: [
-      "Compared three reduced feature sets across five models.",
-      "Used bootstrap confidence intervals to compare model performance with the baseline.",
+      "Excluded variables with more than 25% missing values and used chained equations to fill the remaining gaps.",
+      "Compared three smaller sets of predictors with the original 77 variables. One set contained just five predictors.",
+      "Estimated 95% confidence intervals by bootstrapping. Mean ROC AUC fell 2.9% across the five classifiers, although k-nearest neighbors improved.",
     ],
     skills: [
       "Machine learning",
@@ -137,6 +138,9 @@ export const roles = [
       "Model evaluation",
       "Data analysis",
       "Statistics",
+      "Classification",
+      "Missing data imputation",
+      "Bootstrap resampling",
     ],
     interests: ["computing"],
   },
@@ -150,9 +154,10 @@ export const roles = [
     end: "2026-05",
     logo: "images/experience/frc5160.png",
     summary:
-      "I joined Team 5160 as a member during my sophomore year. I first led a mechanical subteam and later took responsibility for the entire mechanical team. I also designed and built mechanisms for our competition robot, including the ball handoff and climbing claw.",
+      "I joined Team 5160 as a sophomore and worked on the handoff between the intake and scoring mechanism. I went on to lead a mechanical subteam and then the entire mechanical team.",
     details: [
       "Compared the exit velocity and throughput of two launcher prototypes.",
+      "Designed a passive claw to catch a swinging cage and compared the points from climbing with the points we could earn by continuing to score.",
       "Evaluated transfer materials for cost and durability. The polycord handoff ran through competition without breaking.",
       "Mentored newer team members in CAD, fabrication and prototyping.",
     ],
@@ -166,6 +171,10 @@ export const roles = [
       "Mechanisms",
       "Testing",
       "Mentoring",
+      "Team leadership",
+      "Design comparison",
+      "Material selection",
+      "Performance testing",
     ],
     interests: ["design", "robotics", "fabrication", "teaching"],
   },
@@ -178,10 +187,10 @@ export const roles = [
     end: "2026-01-15",
     logo: "images/experience/unc.png",
     summary:
-      "I used Python and PyMOL to study patterns in biological sequences and structures.",
+      "I used Python and PyMOL to compare sequence patterns and molecular structures in a study of the Ohno–Rodin hypothesis.",
     details: [
-      "Compared sequences with their reversals as part of a study of the Ohno–Rodin hypothesis.",
-      "Visualized molecular structures in PyMOL to help interpret sequence patterns.",
+      "Wrote Python code to compare nucleotide sequences with their reversals and count potential base pairs.",
+      "Compared aminoacyl-tRNA synthetase structures in PyMOL to help interpret the sequence patterns.",
     ],
     skills: ["Python", "PyMOL", "Data analysis", "Visualization"],
     interests: ["computing"],
@@ -197,7 +206,8 @@ export const roles = [
     summary:
       "I taught foundational math through games and hands-on classroom activities.",
     details: [
-      "Helped students build mental math skills, try different approaches and check their own work.",
+      "Used classroom games to give students practice with mental arithmetic.",
+      "Asked students to solve problems in more than one way and compare answers to check their work.",
     ],
     skills: ["Teaching", "Communication", "Problem solving"],
     interests: ["teaching"],

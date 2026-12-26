@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" font-family="Segoe UI, Arial, sans-serif" fill="#19376d">
+  <title>Moment about a pivot</title>
+  <rect width="600" height="440" fill="#f6f9ff"/>
+  <g stroke="#7790b7" stroke-width="2" stroke-dasharray="6 6">
+    <path d="M155 127V159M155 200V299M432 127V299"/>
+  </g>
+  <path d="M155 143H432" stroke="#4466a3" stroke-width="2"/>
+  <path d="M155 143l14-6v12zM432 143l-14-6v12z" fill="#4466a3"/>
+  <path d="M123 344l32-68 32 68z" fill="#c3d7f6" stroke="#19376d" stroke-width="4"/>
+  <path d="M99 345H211" stroke="#19376d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M155 280H432" stroke="#274a86" stroke-width="48" stroke-linecap="round"/>
+  <circle cx="155" cy="280" r="19" fill="#fff"/>
+  <circle cx="155" cy="280" r="10" fill="#3b58c5"/>
+  <circle cx="432" cy="280" r="11" fill="#fff"/>
+  <path d="M432 170V229" stroke="#c95418" stroke-width="8" stroke-linecap="round"/>
+  <path d="M432 252l-15-30h30z" fill="#c95418"/>
+  <path d="M85 292A71 71 0 0 1 205 230" fill="none" stroke="#3658ce" stroke-width="5"/>
+  <path d="M214 241l-23-8 15-13z" fill="#3658ce"/>
+  <g font-size="24" font-weight="600">
+    <text x="294" y="122" text-anchor="middle">Moment arm</text>
+    <text x="155" y="383" text-anchor="middle">Pivot</text>
+    <text x="449" y="201" fill="#a73d0a">Force</text>
+    <text x="104" y="189" fill="#3658ce">Rotation</text>
+  </g>
+</svg>

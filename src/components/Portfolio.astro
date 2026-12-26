@@ -40,16 +40,15 @@ const image = (index: number) =>
       </div>
     </div>
     <div class="viewer">
-      <a
+      <div
         class="sheet"
-        href={pdf}
-        target="_blank"
-        rel="noopener"
-        draggable="false"
+        role="group"
+        aria-label="Portfolio preview. Swipe or use the left and right arrow keys to change pages."
+        tabindex="0"
       >
         <img
           src={image(0)}
-          alt={"Open portfolio PDF · " + pages[0]}
+          alt={pages[0]}
           draggable="false"
           width="1584"
           height="1224"
@@ -73,7 +72,7 @@ const image = (index: number) =>
             ></span>
           )),
         )}
-      </a>
+      </div>
       <div class="pager" hidden>
         <button aria-label="Previous page" disabled>
           <i class="bi bi-chevron-left" aria-hidden="true"></i>
@@ -105,7 +104,7 @@ const image = (index: number) =>
   const pager = reader.querySelector<HTMLElement>(".pager")!;
   const [prev, next] = pager.querySelectorAll("button");
   const select = pager.querySelector("select")!;
-  const sheet = reader.querySelector<HTMLAnchorElement>(".sheet")!;
+  const sheet = reader.querySelector<HTMLElement>(".sheet")!;
   const image = sheet.querySelector("img")!;
   const turn = sheet.querySelector<HTMLElement>(".turn")!;
   const open = reader.querySelector<HTMLAnchorElement>(".open-file")!;
@@ -117,15 +116,18 @@ const image = (index: number) =>
   const preview = (index: number) => chapters[index].dataset.preview!;
   const corners = sheet.querySelectorAll<HTMLElement>("[data-corner]");
   let peeling: HTMLElement | undefined;
+  const flickWindow = 90; // ms
   let drag:
     | {
         pointer: number;
+        corner: boolean;
         step: number;
         upper: boolean;
         x: number;
         y: number;
         tip: { pull: number; lift: number };
         moved: boolean;
+        samples: { x: number; time: number }[];
         bounds: DOMRect;
       }
     | undefined;
@@ -160,8 +162,8 @@ const image = (index: number) =>
     chapters[current].removeAttribute("aria-current");
     chapter.setAttribute("aria-current", "page");
     current = index;
-    sheet.href = open.href = chapter.href;
-    image.alt = "Open portfolio PDF · " + select.options[index].text;
+    open.href = chapter.href;
+    image.alt = select.options[index].text;
     image.src = chapter.dataset.preview!;
     select.selectedIndex = index;
     pager.querySelector("span")!.textContent =
@@ -221,39 +223,83 @@ const image = (index: number) =>
     };
   });
 
-  // Capture only corners. The middle remains a link and supports normal scrolling.
-  let cornerClick = false;
+  // Corners lift immediately. Elsewhere the first horizontal pull picks a page.
   sheet.onpointerdown = (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (
+      !event.isPrimary ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey
+    )
+      return;
     const corner = (event.target as HTMLElement).closest<HTMLElement>(
       "[data-corner]",
     );
-    cornerClick = false;
-    if (!corner || event.ctrlKey || event.metaKey) return;
-    cornerClick = true;
-    event.preventDefault();
-    const { step, upper } = startFold(corner);
-    peeling = undefined;
     const bounds = sheet.getBoundingClientRect();
+    const { step, upper } = corner
+      ? startFold(corner)
+      : {
+          step: 0,
+          upper: event.clientY < bounds.top + bounds.height / 2,
+        };
+    peeling = undefined;
     sheet.setPointerCapture(event.pointerId);
     sheet.classList.add("dragging");
     drag = {
       pointer: event.pointerId,
+      corner: !!corner,
       step,
       upper,
       x: event.clientX,
       y: event.clientY,
       moved: false,
+      samples: [{ x: event.clientX, time: event.timeStamp }],
       bounds,
-      tip: fold.grab(bounds.width),
+      tip: corner ? fold.grab(bounds.width) : { pull: 0, lift: 0 },
     };
   };
-  sheet.onpointermove = (event) => {
+  // Keep one point before the window so a flick can start after a long hold.
+  function trackPointer(event: PointerEvent) {
     if (!drag || drag.pointer !== event.pointerId) return;
-    const { bounds, step, upper, tip } = drag;
-    const travel = Math.hypot(event.clientX - drag.x, event.clientY - drag.y);
+    const dx = drag.x - event.clientX;
+    const dy = drag.y - event.clientY;
+    if (!drag.corner && Math.abs(dx) > Math.max(6, Math.abs(dy))) {
+      const direction = Math.sign(dx);
+      if (direction !== drag.step && chapters[current + direction]) {
+        drag.step = direction;
+        if (motion.matches)
+          fold.start(
+            preview(current),
+            preview(current + direction),
+            direction,
+            drag.upper,
+          );
+      }
+    }
+    const { samples, step } = drag;
+    const last = samples[samples.length - 1];
+    // Pulling back toward the starting edge cancels earlier inward momentum.
+    if ((event.clientX - last.x) * step > 3) samples.length = 0;
+    samples.push({ x: event.clientX, time: event.timeStamp });
+    while (
+      samples.length > 1 &&
+      samples[1].time <= event.timeStamp - flickWindow
+    )
+      samples.shift();
+    const travel = Math.hypot(dx, dy);
     if (travel > 5) drag.moved = true;
-    if (!drag.moved || !motion.matches) return;
+    return travel;
+  }
+  sheet.onpointermove = (event) => {
+    const travel = trackPointer(event);
+    if (travel === undefined || !drag?.moved || !motion.matches) return;
+    const { bounds, step, upper, tip } = drag;
+    if (!step) return;
+    if (!drag.corner) {
+      const distance = Math.max(0, (drag.x - event.clientX) * step);
+      fold.drag(distance * 2, distance * 0.26, bounds.width);
+      return;
+    }
     const pull =
       step === 1 ? bounds.right - event.clientX : event.clientX - bounds.left;
     const lift = upper
@@ -269,11 +315,26 @@ const image = (index: number) =>
   };
   sheet.onpointerup = (event) => {
     if (!drag || drag.pointer !== event.pointerId) return;
-    const { step, x, moved, bounds } = drag;
+    trackPointer(event);
+    const { step, x, y, moved, bounds, samples, corner } = drag;
     drag = undefined;
     sheet.classList.remove("dragging");
-    const commit = !moved || (x - event.clientX) * step > bounds.width * 0.3;
-    if (motion.matches) fold.settle(commit, !moved ? 1050 : commit ? 640 : 320);
+    if (!step) return;
+    const distance = (x - event.clientX) * step;
+    const elapsed = Math.max(
+      16,
+      Math.min(flickWindow, event.timeStamp - samples[0].time),
+    );
+    const recentPull = (samples[0].x - event.clientX) * step;
+    const speed = Math.max(0, recentPull / elapsed);
+    const flick = distance >= 18 && recentPull >= 18 && speed >= 0.55;
+    const threshold = corner ? bounds.width * 0.3 : 45;
+    const horizontal = corner || distance > Math.abs(y - event.clientY);
+    const commit = !moved || (horizontal && (distance > threshold || flick));
+    // Ease from a slow release to a quick flick without skipping the fold.
+    const duration = 180 + 460 / (1 + (speed / 1.2) ** 2);
+    if (motion.matches)
+      fold.settle(commit, !moved ? 1050 : commit ? duration : 320);
     if (commit) show(current + step, true);
   };
   sheet.onlostpointercapture = (event) => {
@@ -282,27 +343,6 @@ const image = (index: number) =>
   window.addEventListener("keydown", (event) => {
     if (drag && event.key === "Escape") cancelDrag();
   });
-  sheet.onclick = (event) => {
-    if (cornerClick && event.detail) event.preventDefault();
-  };
-  let start: Touch | undefined;
-  sheet.ontouchstart = ({ touches, target }) => {
-    start =
-      touches.length === 1 && !(target as HTMLElement).closest("[data-corner]")
-        ? touches[0]
-        : undefined;
-  };
-  sheet.ontouchend = (event) => {
-    if (!start) return;
-    const end = event.changedTouches[0];
-    const dx = end.clientX - start.clientX;
-    const dy = end.clientY - start.clientY;
-    start = undefined;
-    if (Math.abs(dx) > Math.max(45, 2 * Math.abs(dy))) {
-      if (event.cancelable) event.preventDefault();
-      show(current + (dx < 0 ? 1 : -1));
-    }
-  };
   reader.onkeydown = (event) => {
     if (
       event.target === select ||
@@ -407,7 +447,8 @@ const image = (index: number) =>
     width: min(100%, max(560px, 76svh));
     box-shadow: 0 6px 24px color-mix(in srgb, var(--navy) 15%, transparent);
     background: white;
-    cursor: zoom-in;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
     user-select: none;
     -webkit-user-select: none;
   }

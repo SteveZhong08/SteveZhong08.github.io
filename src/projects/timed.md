@@ -18,6 +18,13 @@ skills:
     "Testing",
     "Fits and tolerances",
     "Prototyping",
+    "Clearance checks",
+    "Fabrication",
+    "Team leadership",
+    "CAD",
+    "Circuit wiring",
+    "ESP32",
+    "Breadboarding",
   ]
 interests: ["design", "fabrication", "robotics"]
 cover:
@@ -56,13 +63,13 @@ architecture:
 
 ## Design requirements and constraints
 
-Our four-person team had 36 hours at HackGT to build a voice-controlled pill dispenser. My challenge was to isolate one pill at a time without letting different shapes jam the rotating disk.
+Our four-person team had 36 hours at HackGT to build a voice-controlled pill dispenser. I led the mechanical design. My challenge was to isolate one pill at a time without letting different shapes jam the rotating disk. The base also had to fit our team’s ESP32, breadboard and wiring beneath the two modules.
 
 ## Prototyping and testing
 
 - I modeled **seven custom parts** in SOLIDWORKS and 3D-printed two dispensing modules that attach to the base with magnets.
 - Across **three iterations**, I adjusted the clearance between the rotating disk and its housing to reduce jams.
-- I tested **four of the ten capsule sizes** I designed for, plus round and parallelogram-shaped tablets.
+- I tested capsule sizes **000, 0E, 2 and 5**, plus round and parallelogram-shaped tablets. Each shape had to drop from the hopper into the disk pocket and clear the chute.
 
 ## Test results
 

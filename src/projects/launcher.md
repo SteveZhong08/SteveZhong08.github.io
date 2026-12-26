@@ -18,6 +18,8 @@ skills:
     "Testing",
     "Design comparison",
     "Performance testing",
+    "CAD",
+    "Fabrication",
   ]
 interests: ["robotics", "design", "fabrication"]
 cover:
@@ -52,4 +54,4 @@ Our robot needed to score game pieces quickly. I wanted to see how controlling t
 
 ## Prototype comparison
 
-The two prototypes demonstrated different advantages. The hood let us adjust the shot angle, while the wider launcher fired several balls in one cycle.
+The **adjustable hood** let us change the trajectory by varying the launch angle. The **wider launcher** fired several balls in one cycle. Comparing exit velocity with throughput let us distinguish how fast each ball left the launcher from how many balls we could send downfield in a given time.

@@ -21,6 +21,9 @@ skills:
     "FDM printing",
     "Slicer setup",
     "Prototyping",
+    "Fabrication",
+    "Technical writing",
+    "CAD",
   ]
 interests: ["design", "fabrication"]
 cover:

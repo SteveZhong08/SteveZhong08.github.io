@@ -19,6 +19,26 @@
     ["3", "design iterations"],
     ["4 of 10", "capsule sizes tested"]
   ],
+  "climber": [
+    ["Swinging cage", "climbing target"],
+    ["Passive lock", "engages on contact"],
+    ["Moments", "rotation under load"]
+  ],
+  "pump-flow": [
+    ["STAR-CCM+", "meshing software"],
+    ["Pump passages", "flow region"],
+    ["Practice mesh", "completed stage"]
+  ],
+  "ct-scans": [
+    ["CT scans", "image data"],
+    ["Python", "training and evaluation"],
+    ["Paper", "submitted for review"]
+  ],
+  "handoff": [
+    ["Polycord", "selected material"],
+    ["2024", "competition season"],
+    ["0", "polycord breaks in competition"]
+  ],
   "model-comparison": [
     ["1,599", "patient records"],
     ["5", "classifiers"],

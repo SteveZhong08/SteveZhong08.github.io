@@ -21,6 +21,9 @@ skills:
     "Statistics",
     "Model evaluation",
     "Data analysis",
+    "Classification",
+    "Missing data imputation",
+    "Bootstrap resampling",
   ]
 interests: ["computing"]
 media: []
@@ -32,6 +35,7 @@ Could a smaller set of variables distinguish positive from negative pleural flui
 
 ## Comparison methods
 
+- I excluded variables with more than **25% missing values** and used chained equations to fill the remaining gaps. One of the reduced sets retained **five of the 77 candidate variables**.
 - I compared **five classifiers** using the full set of predictors. These included logistic regression, random forest, XGBoost, support vector machines and k-nearest neighbors (KNN).
 - I used two algorithms, Peter-Clark and Hill Climb, for **Markov boundary feature selection**. I retrained each model with three sets of variables selected by both algorithms, either algorithm or Hill Climb alone.
 - I used **bootstrap resampling** to estimate 95% confidence intervals for ROC AUC, accuracy, precision, recall and F1 score.

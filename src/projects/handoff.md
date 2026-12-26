@@ -5,12 +5,12 @@ title: Polycord Handoff (Serializer)
 date: "2024"
 contribution: Mechanical team member
 context: FIRST Robotics · Team 5160
-summary: I tested materials for the mechanism that carried game pieces from the intake to the scoring system.
+summary: I chose polycord for the link between intake and scoring after comparing materials. It lasted through competition without breaking.
 featured: false
 model: models/serializer-side-plate.glb
 modelTitle: Serializer side plate
 modelNote: The 3D model shows one side plate of the serializer.
-skills: ["Material selection", "Testing", "Mechanisms", "Prototyping"]
+skills: ["Material selection", "Testing", "Mechanisms", "Prototyping", "Design comparison"]
 interests: ["robotics", "design"]
 media:
   - file: images/handoff/pembroke.jpg
@@ -25,14 +25,13 @@ media:
 
 ## Design requirements and constraints
 
-The robot needed to transfer game pieces from the intake to the scoring mechanism. I had to choose a material that balanced cost with durability.
+Our intake and scoring mechanism depended on a handoff, also called a serializer. If its drive material broke, the robot could still pick up a game piece but would lose the path to the scoring mechanism.
 
 ## Material selection and testing
 
-- I tested several materials at the **handoff** between the two mechanisms.
-- I compared their cost and durability under use.
-- I selected **polycord** for the competition robot.
+- I tested several materials in the handoff to see how they held up while moving game pieces.
+- I weighed **durability against cost** and selected polycord for the competition robot.
 
 ## Results
 
-The polycord ran through competition **without breaking**.
+The **polycord ran through competition without breaking**. The field photo shows the robot at Pembroke in March 2024. The interactive model isolates one of the serializer’s side plates.

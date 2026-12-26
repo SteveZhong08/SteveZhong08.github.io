@@ -103,26 +103,7 @@ header {
     padding-inline: calc((100% - 1296px) / 2);
   }
 }
-.brand-mark {
-  display: none;
-}
 @media (min-width: 1200px) {
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    font: 700 17px/1 var(--title);
-    letter-spacing: -0.05em;
-    border-radius: 11px;
-    color: white;
-    background: linear-gradient(140deg, var(--accent), var(--navy));
-  }
   header nav .graph-nav {
     margin-left: 12px;
     color: var(--accent);

@@ -13,7 +13,6 @@ export type Credential = {
   file?: string;
   // Left edge of the certificate in the supplied Coursera screenshot.
   proofX?: number;
-  demo?: boolean;
 };
 
 export const credentialURL = (id: string) =>
@@ -25,28 +24,16 @@ export const cswa = {
   name: "Certified SOLIDWORKS Associate (CSWA)",
   issuer: "Dassault Systèmes",
   logo: "images/solidworks.png",
-  status: "SOLIDWORKS certification",
+  status: "Mechanical design · Associate",
   description:
-    "I use SOLIDWORKS to model individual parts, define how they fit together in assemblies and create dimensioned drawings.",
+    "I used SOLIDWORKS to model the 124 links in each rescue robot track, check the fit of the lamp shells and design the rotating disk in TiMED.",
   skill: "SOLIDWORKS",
 };
 
 const mathWorksLogo = "images/mathworks.png";
 
-// Put the highest qualification first. Samples only appear in local detail tabs.
-// Once earned, replace the sample details and remove demo to promote the card and hero badge.
-const entries: Credential[] = [
-  {
-    id: "sample-cswp",
-    shortName: "CSWP",
-    issuer: cswa.issuer,
-    name: "Certified SOLIDWORKS Professional (CSWP)",
-    logo: cswa.logo,
-    status: "Sample only",
-    description:
-      "Preview of a professional CAD certification. No credential has been issued here.",
-    demo: true,
-  },
+// List the highest earned qualification first within each issuer.
+export const credentials: Credential[] = [
   cswa,
   {
     id: "applied-cfd",
@@ -54,7 +41,7 @@ const entries: Credential[] = [
     issuer: "Siemens",
     status: "Coursera · Completed November 2026",
     description:
-      "Computational fluid dynamics (CFD) and the use of numerical models to study fluid flow.",
+      "I studied how a computational mesh divides a fluid region into cells for numerical analysis. On the Yellow Jacket Space Program team, I practiced preparing pump geometry and generating meshes in STAR-CCM+.",
     proofX: 36,
     logo: "images/siemens.svg",
     skill: "CFD",
@@ -66,7 +53,8 @@ const entries: Credential[] = [
     product: "MATLAB",
     status: "Learning path completed",
     description:
-      "Programming in MATLAB builds on the fundamentals of writing scripts, working with data and organizing code into functions.",
+      "I used scripts to repeat calculations on data and organized reusable steps into MATLAB functions.",
+    skill: "MATLAB",
     logo: mathWorksLogo,
   },
   {
@@ -76,19 +64,9 @@ const entries: Credential[] = [
     product: "MATLAB",
     status: "Course completed",
     description:
-      "An introduction to MATLAB through hands-on exercises with arrays, calculations and plots.",
+      "I worked with arrays, performed calculations and plotted the results in MATLAB.",
+    skill: "MATLAB",
     logo: mathWorksLogo,
-  },
-  {
-    id: "sample-simulink",
-    issuer: "MathWorks",
-    product: "Simulink",
-    name: "Simulink Onramp",
-    logo: mathWorksLogo,
-    status: "Sample only",
-    description:
-      "Preview of a Simulink course entry. This example does not represent a completed course.",
-    demo: true,
   },
   {
     id: "export-compliance",
@@ -96,7 +74,7 @@ const entries: Credential[] = [
     issuer: "CITI Program",
     status: "Issued September 2026 · Expires September 2029",
     description:
-      "Training in export compliance for research and the handling of technical information.",
+      "This course covered how export controls affect the way researchers handle and share technical information.",
     logo: "images/citi-program.svg",
   },
   {
@@ -105,7 +83,8 @@ const entries: Credential[] = [
     issuer: "Google",
     status: "Coursera · Completed December 2024",
     description:
-      "Working with data in R, from preparing datasets to visualizing the results.",
+      "I practiced preparing data for analysis in R and using plots to communicate the results.",
+    skill: "R",
     proofX: 613,
     logo: "images/google.png",
   },
@@ -115,28 +94,21 @@ const entries: Credential[] = [
     issuer: "IBM",
     status: "Coursera · Completed August 2023",
     description:
-      "An introduction to data science tools and the ways practitioners use them to answer questions with data.",
+      "I studied how data scientists turn a research question into a choice of data, analysis tools and methods.",
     proofX: 1189,
     logo: "images/ibm.svg",
   },
 ];
 
-export const credentials = entries.filter(
-  (cert) => !cert.demo || import.meta.env.DEV,
-);
 export const issuerCredentials = (issuer: string) =>
-  credentials
-    .filter((cert) => cert.issuer === issuer)
-    .sort((a, b) => Number(!!a.demo) - Number(!!b.demo));
+  credentials.filter((cert) => cert.issuer === issuer);
 
 export const featuredSolidworks = issuerCredentials(cswa.issuer)[0];
 
 export const credentialCards = [
-  ...new Set(
-    credentials.filter((cert) => !cert.demo).map((cert) => cert.issuer),
-  ),
+  ...new Set(credentials.map((cert) => cert.issuer)),
 ].map((issuer) => {
-  const completed = issuerCredentials(issuer).filter((cert) => !cert.demo);
+  const completed = issuerCredentials(issuer);
   const primary = completed[0];
   const products = [
     ...new Set(completed.map((cert) => cert.product).filter(Boolean)),

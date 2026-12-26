@@ -237,7 +237,14 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
       </div>
     </div>
   )}
-  {gallery.length > 0 && (
+  {gallery.length === 1 ? (
+    <figure class="study-figure">
+      <button class="enlarge" aria-label={"Enlarge " + gallery[0].caption}>
+        <img loading="lazy" src={base + gallery[0].file} alt={gallery[0].caption} />
+      </button>
+      <figcaption>{gallery[0].caption}</figcaption>
+    </figure>
+  ) : gallery.length > 1 && (
     <div class="gallery notebook">
       <h2>Design documentation</h2>
       <ProjectViews labels={groups} title="Image categories">

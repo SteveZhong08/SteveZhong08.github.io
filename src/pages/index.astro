@@ -22,7 +22,7 @@ import Portfolio from "../components/Portfolio.astro";
 import Graph from "../components/Graph.astro";
 import Interest from "../components/Interest.astro";
 import { profile } from "../data/profile";
-import { disciplines, skills, demo } from "../data/skills";
+import { disciplines, skills } from "../data/skills";
 import {
   projects,
   collectionURL,
@@ -174,7 +174,7 @@ function counts(p: number, r: number) {
       </div>
       <div class="soft preview">
         <div class="caption">
-          Skill graph {demo && <small>Demo skills & ratings</small>}
+          Skill graph
         </div>
         <div class="mini-layout">
           <Radial mini />
@@ -241,8 +241,7 @@ function counts(p: number, r: number) {
     <section id="skills">
       <h2>Skills</h2>
       <p class="subtitle">
-        A snapshot of the tools and techniques I use.
-        {demo && " This preview includes demo skills and ratings."}
+        Select a skill to see how I’ve used it, or group skills by my current level.
       </p>
       <div class="panel snapshot">
         <Stats />
@@ -259,7 +258,7 @@ function counts(p: number, r: number) {
     <section id="interests">
       <h2>Interests</h2>
       <p class="subtitle">
-        Pick an interest to see the projects and work behind it.
+        Explore my engineering interests and what I do outside the lab.
       </p>
       <div class="topics">
         {topics.map((t) => (

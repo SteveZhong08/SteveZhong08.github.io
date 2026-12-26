@@ -9,9 +9,15 @@ type Work = {
 };
 
 function init(root: HTMLElement) {
-  const { skills, work }: { skills: Skill[]; work: Work[] } = JSON.parse(
-    root.dataset.records!,
-  );
+  const {
+    skills,
+    work,
+    courses,
+  }: {
+    skills: Skill[];
+    work: Work[];
+    courses: { id: string; name: string; skill: string; href: string }[];
+  } = JSON.parse(root.dataset.records!);
   const modal = root.closest("dialog");
   let rated = skills.some((s) => s.level > 0);
   const usage = (s: Skill) =>
@@ -252,29 +258,31 @@ function init(root: HTMLElement) {
         add(
           selection,
           "p",
-          selected.level
-            ? (import.meta.env.DEV && import.meta.env.PUBLIC_DEMO === "true"
-                ? "Demo level "
-                : "Level ") +
-                selected.level +
-                " / 5"
-            : "Unrated",
+          selected.level ? "Level " + selected.level + " / 5" : "Unrated",
         );
+      add(selection, "p", selected.description);
       const uses = work.filter((w) => w.skills.includes(selected.name));
       const projects = uses.filter((w) => w.key === "project").length;
       const roles = uses.length - projects;
-      add(
-        selection,
-        "p",
-        projects +
-          " project" +
-          (projects === 1 ? "" : "s") +
-          " · " +
-          roles +
-          " role" +
-          (roles === 1 ? "" : "s"),
-      );
+      if (uses.length)
+        add(
+          selection,
+          "p",
+          projects +
+            " project" +
+            (projects === 1 ? "" : "s") +
+            " · " +
+            roles +
+            " role" +
+            (roles === 1 ? "" : "s"),
+        );
       uses.forEach(related);
+      for (const course of courses) {
+        if (course.skill !== selected.name) continue;
+        const link = add(selection, "a", course.name + " →");
+        link.href = course.href;
+        link.dataset.cert = course.id;
+      }
       const children = skills.filter(
         (s) => s.branch === selected.name && s.name !== selected.name,
       );
