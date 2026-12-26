@@ -21,6 +21,7 @@ Open [the local site](http://127.0.0.1:4321/). Press Ctrl+C to stop. Local previ
 - Add earned certifications to `profile.certifications` in `src/data/profile.ts`. The skill name links the credential to projects that use that skill.
 
 - Update the downloadable public résumé at `public/Steve-Zhong-Resume.pdf`. Keep the full copy with private contact details outside the repository.
+- Project highlights in `src/data/projectHighlights.json` appear on the website and in the PDF. Edit the print layout and condensed project descriptions in `scripts/build_portfolio.py`. To regenerate the PDF and homepage preview on Windows with Segoe UI, install `reportlab` and `Pillow` in your Python environment and put Poppler’s `pdftoppm` on your PATH. Run `python scripts/build_portfolio.py` before `npm run build`. Commit `public/Steve-Zhong-Portfolio.pdf`, `public/images/portfolio/` and `src/data/portfolioPages.json` together.
 - To connect a project to one or more roles, add `roles: [frc]` or another list of role IDs to the project's Markdown frontmatter. The role and project pages link to one another automatically.
 - The timeline uses `YYYY-MM` or `YYYY-MM-DD` dates in `src/data/profile.ts`. Leave a role’s end date empty for an ongoing position. A future end date draws a dashed segment.
 

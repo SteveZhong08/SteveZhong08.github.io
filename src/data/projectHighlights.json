@@ -1,0 +1,27 @@
+{
+  "rescue-robot": [
+    ["124", "links per track"],
+    ["2", "leg mounts per track"],
+    ["8", "engineering drawings"]
+  ],
+  "launcher": [
+    ["2", "launcher prototypes"],
+    ["Adjustable hood", "launch angle control"],
+    ["Wider launcher", "multiple balls per shot"]
+  ],
+  "pearl-lotus": [
+    ["5", "part designs"],
+    ["12", "printed pieces"],
+    ["2", "shells around the LED"]
+  ],
+  "timed": [
+    ["36 h", "build window"],
+    ["3", "design iterations"],
+    ["4 of 10", "capsule sizes tested"]
+  ],
+  "model-comparison": [
+    ["1,599", "patient records"],
+    ["5", "classifiers"],
+    ["−2.9%", "mean change in ROC AUC"]
+  ]
+}

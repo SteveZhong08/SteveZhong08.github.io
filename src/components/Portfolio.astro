@@ -1,0 +1,311 @@
+---
+import { pages, bytes } from "../data/portfolioPages.json";
+import { base } from "../data/work";
+
+const file = "Steve-Zhong-Portfolio.pdf";
+const pdf = base + file;
+const size = (bytes / 1_000_000).toFixed(1);
+const image = (index: number) =>
+  base + "images/portfolio/page-" + (index + 1) + ".jpg";
+---
+
+<section id="portfolio" aria-labelledby="portfolio-title">
+  <h2 id="portfolio-title">Portfolio</h2>
+  <div class="reader panel">
+    <div class="contents">
+      <div class="file-info">
+        <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+        PDF · {pages.length} pages · {size} MB
+      </div>
+      <div class="chapters" role="group" aria-label="Portfolio contents">
+        {pages.map((title, i) => (
+          <a
+            href={pdf + "#page=" + (i + 1)}
+            data-preview={image(i)}
+            aria-current={i === 0 ? "page" : undefined}
+          >
+            <span>{String(i + 1).padStart(2, "0")}</span>
+            {title}
+          </a>
+        ))}
+      </div>
+      <div class="file-actions">
+        <a class="action open-file" href={pdf} target="_blank" rel="noopener">
+          Open PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <a class="action outline" href={pdf} download>
+          <i class="bi bi-download" aria-hidden="true"></i> Download
+        </a>
+      </div>
+    </div>
+    <div class="viewer">
+      <a class="sheet" href={pdf} target="_blank" rel="noopener">
+        <img
+          src={image(0)}
+          alt={"Open portfolio PDF · " + pages[0]}
+          width="1584"
+          height="1224"
+          loading="lazy"
+        />
+      </a>
+      <div class="pager" hidden>
+        <button aria-label="Previous page" disabled>
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <span aria-live="polite" aria-atomic="true">
+          1 / {pages.length}
+        </span>
+        <select aria-label="Go to portfolio page">
+          {pages.map((title, i) => (
+            <option>
+              {i + 1} · {title}
+            </option>
+          ))}
+        </select>
+        <button aria-label="Next page">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const reader = document.querySelector<HTMLElement>("#portfolio")!;
+  const chapters = Array.from(
+    reader.querySelectorAll<HTMLAnchorElement>("[data-preview]"),
+  );
+  const pager = reader.querySelector<HTMLElement>(".pager")!;
+  const [prev, next] = pager.querySelectorAll("button");
+  const select = pager.querySelector("select")!;
+  const sheet = reader.querySelector<HTMLAnchorElement>(".sheet")!;
+  const image = sheet.querySelector("img")!;
+  const open = reader.querySelector<HTMLAnchorElement>(".open-file")!;
+  let current = 0;
+
+  function show(index: number) {
+    const chapter = chapters[index];
+    if (!chapter || index === current) return;
+    chapters[current].removeAttribute("aria-current");
+    chapter.setAttribute("aria-current", "page");
+    current = index;
+    sheet.href = open.href = chapter.href;
+    image.alt = "Open portfolio PDF · " + select.options[index].text;
+    image.src = chapter.dataset.preview!;
+    select.selectedIndex = index;
+    pager.querySelector("span")!.textContent =
+      index + 1 + " / " + chapters.length;
+    const focused = document.activeElement;
+    prev.disabled = index === 0;
+    next.disabled = index === chapters.length - 1;
+    if (focused === prev && prev.disabled) next.focus({ preventScroll: true });
+    if (focused === next && next.disabled) prev.focus({ preventScroll: true });
+  }
+
+  pager.hidden = false;
+  chapters.forEach((chapter, index) => {
+    chapter.onclick = (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+      show(index);
+    };
+  });
+  prev.onclick = () => show(current - 1);
+  next.onclick = () => show(current + 1);
+  select.onchange = () => show(select.selectedIndex);
+  let start: Touch | undefined;
+  sheet.ontouchstart = ({ touches }) => {
+    start = touches.length === 1 ? touches[0] : undefined;
+  };
+  sheet.ontouchend = (event) => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = undefined;
+    if (Math.abs(dx) > Math.max(45, 2 * Math.abs(dy))) {
+      if (event.cancelable) event.preventDefault();
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  };
+  reader.onkeydown = (event) => {
+    if (
+      event.target === select ||
+      event.altKey ||
+      event.metaKey ||
+      event.ctrlKey
+    )
+      return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const inList = chapters.includes(
+      document.activeElement as HTMLAnchorElement,
+    );
+    show(current + (event.key === "ArrowLeft" ? -1 : 1));
+    if (inList) chapters[current].focus();
+  };
+</script>
+
+<style>
+  .reader {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: minmax(340px, 33%) 1fr;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .contents {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 18px;
+    padding: 26px 20px;
+  }
+  .file-info,
+  .file-actions,
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .file-info {
+    padding-inline: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .file-info i {
+    color: var(--accent);
+    font-size: 22px;
+  }
+  .chapters {
+    display: grid;
+    align-content: space-evenly;
+    gap: 3px;
+  }
+  .chapters a {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--body);
+    font: 500 15px/1.35 var(--copy);
+  }
+  .chapters span {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .chapters a:hover {
+    background: var(--soft);
+  }
+  .chapters a[aria-current] {
+    background: var(--active);
+    color: var(--accent);
+    font-weight: 650;
+  }
+  .chapters a[aria-current] span {
+    color: inherit;
+  }
+  .file-actions {
+    justify-content: center;
+  }
+  .file-actions .action {
+    font-size: 15px;
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+  .viewer {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 16px;
+    background: var(--soft);
+    border-radius: 0 18px 18px 0;
+    padding: 26px 28px 16px;
+    min-width: 0;
+  }
+  .sheet {
+    display: block;
+    width: min(100%, max(560px, 76svh));
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--navy) 15%, transparent);
+    background: white;
+    cursor: zoom-in;
+  }
+  .sheet img {
+    width: 100%;
+    aspect-ratio: 22 / 17;
+  }
+  .pager {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .pager span {
+    text-align: center;
+    min-width: 60px;
+  }
+  .pager button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: white;
+    flex: none;
+  }
+  .pager button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .pager button:hover:enabled {
+    background: var(--accent);
+    color: white;
+  }
+  select {
+    display: none;
+  }
+  @media (max-width: 991px) {
+    .reader {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .viewer {
+      grid-row: 1;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+    }
+    .contents {
+      grid-template-rows: auto auto;
+      padding: 12px;
+      gap: 8px;
+    }
+    .file-info {
+      justify-content: center;
+    }
+    .chapters,
+    .pager span {
+      display: none;
+    }
+    .pager {
+      width: min(100%, 420px);
+      min-width: 0;
+    }
+    select {
+      display: block;
+      min-width: 0;
+      flex: 1;
+      padding: 10px 4px;
+      border: none;
+      background: transparent;
+      font: inherit;
+      text-overflow: ellipsis;
+      color: inherit;
+    }
+    .file-actions .action {
+      font-size: 14px;
+      gap: 6px;
+      padding-inline: 12px;
+    }
+  }
+</style>

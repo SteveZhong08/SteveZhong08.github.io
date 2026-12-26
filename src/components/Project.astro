@@ -1,5 +1,6 @@
 ---
 import OrganizationLogo from "./OrganizationLogo.astro";
+import highlights from "../data/projectHighlights.json";
 import {
   projects,
   collectionURL,
@@ -20,6 +21,8 @@ interface Props {
   standalone?: boolean;
 }
 const { project: p, standalone } = Astro.props;
+const projectHighlights: Record<string, string[][]> = highlights;
+const facts = projectHighlights[p.id];
 const { Content } = p;
 const i = projects.indexOf(p);
 const linked = roles.filter((role) => p.roles?.includes(role.id));
@@ -118,6 +121,15 @@ const groups = [...new Set(gallery.map((m) => m.group ?? "Gallery"))];
       )}
     </div>
   </div>
+  {facts && (
+    <ul class="project-highlights" aria-label="Project highlights">
+      {facts.map(([value, label]) => (
+        <li>
+          <strong>{value}</strong> {label}
+        </li>
+      ))}
+    </ul>
+  )}
   {lamp && <Lamp media={p.media} report={p.report} />}
   {p.video && (
     <ProjectViews
