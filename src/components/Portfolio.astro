@@ -40,10 +40,17 @@ const image = (index: number) =>
       </div>
     </div>
     <div class="viewer">
-      <a class="sheet" href={pdf} target="_blank" rel="noopener">
+      <a
+        class="sheet"
+        href={pdf}
+        target="_blank"
+        rel="noopener"
+        draggable="false"
+      >
         <img
           src={image(0)}
           alt={"Open portfolio PDF · " + pages[0]}
+          draggable="false"
           width="1584"
           height="1224"
           loading="lazy"
@@ -53,6 +60,19 @@ const image = (index: number) =>
           <span class="back"></span>
           <span class="crease"></span>
         </span>
+        {[-1, 1].map((step) =>
+          ["top", "bottom"].map((edge) => (
+            <span
+              data-corner={step}
+              class={edge}
+              title={
+                step === 1 ? "Drag for next page" : "Drag for previous page"
+              }
+              aria-hidden="true"
+              hidden
+            ></span>
+          )),
+        )}
       </a>
       <div class="pager" hidden>
         <button aria-label="Previous page" disabled>
@@ -77,6 +97,7 @@ const image = (index: number) =>
 </section>
 
 <script>
+  import { pageFold } from "../scripts/pageFold";
   const reader = document.querySelector<HTMLElement>("#portfolio")!;
   const chapters = Array.from(
     reader.querySelectorAll<HTMLAnchorElement>("[data-preview]"),
@@ -92,68 +113,47 @@ const image = (index: number) =>
   let current = 0;
   let displayed = 0;
 
-  function finishTurn() {
-    turn.hidden = true;
-    turn
-      .getAnimations({ subtree: true })
-      .forEach((animation) => animation.cancel());
-    turn.style.removeProperty("--paper");
-    turn.style.backgroundImage = "";
-  }
-  motion.addEventListener("change", finishTurn);
+  const fold = pageFold(turn);
+  const preview = (index: number) => chapters[index].dataset.preview!;
+  const corners = sheet.querySelectorAll<HTMLElement>("[data-corner]");
+  let drag:
+    | {
+        pointer: number;
+        step: number;
+        upper: boolean;
+        x: number;
+        y: number;
+        moved: boolean;
+        bounds: DOMRect;
+      }
+    | undefined;
 
-  function flip(from: number, to: number) {
-    const forward = to > from;
-    const page = (i: number) => `url("${chapters[i].dataset.preview}")`;
-    turn.style.backgroundImage = page(forward ? to : from);
-    turn.style.setProperty("--paper", page(forward ? from : to));
-    turn.hidden = false;
-
-    // Reflect the turning sheet across a diagonal fold. Both faces share
-    // the same crease, in percentages so the fold scales with the preview.
-    const angle = (7 * Math.PI) / 180;
-    const aspect = image.width / image.height;
-    const slope = (100 * Math.tan(angle)) / aspect;
-    const edges = [100 + slope, 0];
-    const timing: KeyframeAnimationOptions = {
-      duration: 1050,
-      easing: "cubic-bezier(.4,.08,.47,.98)",
-      direction: forward ? "normal" : "reverse",
-      fill: "both",
-    };
-    const front = turn.querySelector(".front")!.animate(
-      edges.map((x) => ({
-        clipPath: `polygon(0 0, ${x}% 0, ${x - slope}% 100%, 0 100%)`,
-      })),
-      timing,
-    );
-    turn.querySelector(".back")!.animate(
-      edges.map((x) => ({
-        clipPath: `polygon(${x}% 0, 100% 0, 100% 100%, ${x - slope}% 100%)`,
-        transform: `translate(${x * (1 + Math.cos(2 * angle))}%, ${x * Math.sin(2 * angle) * aspect}%) rotate(${2 * angle}rad) scaleX(-1)`,
-      })),
-      timing,
-    );
-    turn.querySelector(".crease")!.animate(
-      [0, 0.1, 0.9, 1].map((offset) => ({
-        offset,
-        opacity: offset === 0 || offset === 1 ? 0 : 1,
-        transform: `translateX(${(1 - offset) * edges[0]}%) rotate(${angle}rad) translate(-50%, -25%)`,
-      })),
-      timing,
-    );
-    front.onfinish = finishTurn;
+  function cancelDrag() {
+    if (drag && sheet.hasPointerCapture(drag.pointer))
+      sheet.releasePointerCapture(drag.pointer);
+    drag = undefined;
+    sheet.classList.remove("dragging");
+    fold.clear();
   }
+  motion.addEventListener("change", cancelDrag);
 
   image.onload = () => {
-    if (motion.matches && displayed !== current) flip(displayed, current);
+    if (motion.matches && displayed !== current && !drag) {
+      fold.start(
+        preview(displayed),
+        preview(current),
+        Math.sign(current - displayed),
+      );
+      fold.settle(true, 1050);
+    }
     displayed = current;
   };
 
-  function show(index: number) {
+  function show(index: number, fromDrag = false) {
     const chapter = chapters[index];
     if (!chapter || index === current) return;
-    finishTurn();
+    if (fromDrag) displayed = index;
+    else cancelDrag();
     chapters[current].removeAttribute("aria-current");
     chapter.setAttribute("aria-current", "page");
     current = index;
@@ -166,10 +166,17 @@ const image = (index: number) =>
     const focused = document.activeElement;
     prev.disabled = index === 0;
     next.disabled = index === chapters.length - 1;
+    updateCorners();
     if (focused === prev && prev.disabled) next.focus({ preventScroll: true });
     if (focused === next && next.disabled) prev.focus({ preventScroll: true });
   }
 
+  function updateCorners() {
+    corners.forEach((corner) => {
+      corner.hidden = !chapters[current + Number(corner.dataset.corner)];
+    });
+  }
+  updateCorners();
   pager.hidden = false;
   chapters.forEach((chapter, index) => {
     chapter.onclick = (event) => {
@@ -182,9 +189,74 @@ const image = (index: number) =>
   prev.onclick = () => show(current - 1);
   next.onclick = () => show(current + 1);
   select.onchange = () => show(select.selectedIndex);
+
+  // Capture only corners. The middle remains a link and supports normal scrolling.
+  let cornerClick = false;
+  sheet.onpointerdown = (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const corner = (event.target as HTMLElement).closest<HTMLElement>(
+      "[data-corner]",
+    );
+    cornerClick = false;
+    if (!corner || event.ctrlKey || event.metaKey) return;
+    cornerClick = true;
+    event.preventDefault();
+    const step = Number(corner.dataset.corner);
+    const upper = corner.classList.contains("top");
+    sheet.setPointerCapture(event.pointerId);
+    sheet.classList.add("dragging");
+    drag = {
+      pointer: event.pointerId,
+      step,
+      upper,
+      x: event.clientX,
+      y: event.clientY,
+      moved: false,
+      bounds: sheet.getBoundingClientRect(),
+    };
+    if (motion.matches)
+      fold.start(preview(current), preview(current + step), step, upper);
+  };
+  sheet.onpointermove = (event) => {
+    if (!drag || drag.pointer !== event.pointerId) return;
+    const { bounds, step, upper } = drag;
+    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 5)
+      drag.moved = true;
+    if (!drag.moved || !motion.matches) return;
+    const pull =
+      step === 1 ? bounds.right - event.clientX : event.clientX - bounds.left;
+    const lift = upper
+      ? event.clientY - bounds.top
+      : bounds.bottom - event.clientY;
+    fold.drag(pull, lift, bounds.width);
+  };
+  sheet.onpointerup = (event) => {
+    if (!drag || drag.pointer !== event.pointerId) return;
+    const { step, x, moved, bounds } = drag;
+    drag = undefined;
+    sheet.classList.remove("dragging");
+    const commit = (x - event.clientX) * step > bounds.width * 0.3;
+    if (!moved) show(current + step);
+    else {
+      if (motion.matches) fold.settle(commit, commit ? 640 : 320);
+      if (commit) show(current + step, true);
+    }
+  };
+  sheet.onlostpointercapture = (event) => {
+    if (drag?.pointer === event.pointerId) cancelDrag();
+  };
+  window.addEventListener("keydown", (event) => {
+    if (drag && event.key === "Escape") cancelDrag();
+  });
+  sheet.onclick = (event) => {
+    if (cornerClick && event.detail) event.preventDefault();
+  };
   let start: Touch | undefined;
-  sheet.ontouchstart = ({ touches }) => {
-    start = touches.length === 1 ? touches[0] : undefined;
+  sheet.ontouchstart = ({ touches, target }) => {
+    start =
+      touches.length === 1 && !(target as HTMLElement).closest("[data-corner]")
+        ? touches[0]
+        : undefined;
   };
   sheet.ontouchend = (event) => {
     if (!start) return;
@@ -302,6 +374,61 @@ const image = (index: number) =>
     box-shadow: 0 6px 24px color-mix(in srgb, var(--navy) 15%, transparent);
     background: white;
     cursor: zoom-in;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  [data-corner] {
+    position: absolute;
+    right: 0;
+    width: clamp(48px, 13%, 88px);
+    aspect-ratio: 1;
+    cursor: grab;
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
+  [data-corner="-1"] {
+    left: 0;
+    right: auto;
+    scale: -1 1;
+  }
+  [data-corner].bottom {
+    bottom: 0;
+  }
+  [data-corner].top {
+    top: 0;
+    transform: scaleY(-1);
+  }
+  [data-corner]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 16px;
+    aspect-ratio: 1;
+    background: linear-gradient(
+      135deg,
+      #cadcf0,
+      #ecf4ff 48%,
+      #96b5d7 50%,
+      var(--soft) 56%
+    );
+    box-shadow: -2px -2px 5px #13447f24;
+    transform-origin: bottom right;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-corner]::after {
+      transition: scale 0.2s ease;
+    }
+    [data-corner]:hover::after {
+      scale: 1.65;
+    }
+  }
+  .sheet.dragging {
+    cursor: grabbing;
+  }
+  .sheet.dragging [data-corner],
+  .turn:not([hidden]) ~ [data-corner]::after {
+    visibility: hidden;
   }
   .sheet img {
     width: 100%;
