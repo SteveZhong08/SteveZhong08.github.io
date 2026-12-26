@@ -48,6 +48,11 @@ const image = (index: number) =>
           height="1224"
           loading="lazy"
         />
+        <span class="turn" aria-hidden="true" hidden>
+          <span class="front"></span>
+          <span class="back"></span>
+          <span class="crease"></span>
+        </span>
       </a>
       <div class="pager" hidden>
         <button aria-label="Previous page" disabled>
@@ -81,31 +86,79 @@ const image = (index: number) =>
   const select = pager.querySelector("select")!;
   const sheet = reader.querySelector<HTMLAnchorElement>(".sheet")!;
   const image = sheet.querySelector("img")!;
+  const turn = sheet.querySelector<HTMLElement>(".turn")!;
   const open = reader.querySelector<HTMLAnchorElement>(".open-file")!;
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   let current = 0;
-  let pageTurn: Animation | undefined;
+  let displayed = 0;
+
+  function finishTurn() {
+    turn.hidden = true;
+    turn
+      .getAnimations({ subtree: true })
+      .forEach((animation) => animation.cancel());
+    turn.style.removeProperty("--paper");
+    turn.style.backgroundImage = "";
+  }
+  motion.addEventListener("change", finishTurn);
+
+  function flip(from: number, to: number) {
+    const forward = to > from;
+    const page = (i: number) => `url("${chapters[i].dataset.preview}")`;
+    turn.style.backgroundImage = page(forward ? to : from);
+    turn.style.setProperty("--paper", page(forward ? from : to));
+    turn.hidden = false;
+
+    // Reflect the turning sheet across a diagonal fold. Both faces share
+    // the same crease, in percentages so the fold scales with the preview.
+    const angle = (7 * Math.PI) / 180;
+    const aspect = image.width / image.height;
+    const slope = (100 * Math.tan(angle)) / aspect;
+    const edges = [100 + slope, 0];
+    const timing: KeyframeAnimationOptions = {
+      duration: 1050,
+      easing: "cubic-bezier(.4,.08,.47,.98)",
+      direction: forward ? "normal" : "reverse",
+      fill: "both",
+    };
+    const front = turn.querySelector(".front")!.animate(
+      edges.map((x) => ({
+        clipPath: `polygon(0 0, ${x}% 0, ${x - slope}% 100%, 0 100%)`,
+      })),
+      timing,
+    );
+    turn.querySelector(".back")!.animate(
+      edges.map((x) => ({
+        clipPath: `polygon(${x}% 0, 100% 0, 100% 100%, ${x - slope}% 100%)`,
+        transform: `translate(${x * (1 + Math.cos(2 * angle))}%, ${x * Math.sin(2 * angle) * aspect}%) rotate(${2 * angle}rad) scaleX(-1)`,
+      })),
+      timing,
+    );
+    turn.querySelector(".crease")!.animate(
+      [0, 0.1, 0.9, 1].map((offset) => ({
+        offset,
+        opacity: offset === 0 || offset === 1 ? 0 : 1,
+        transform: `translateX(${(1 - offset) * edges[0]}%) rotate(${angle}rad) translate(-50%, -25%)`,
+      })),
+      timing,
+    );
+    front.onfinish = finishTurn;
+  }
+
+  image.onload = () => {
+    if (motion.matches && displayed !== current) flip(displayed, current);
+    displayed = current;
+  };
 
   function show(index: number) {
     const chapter = chapters[index];
     if (!chapter || index === current) return;
-    const direction = index > current ? 1 : -1;
+    finishTurn();
     chapters[current].removeAttribute("aria-current");
     chapter.setAttribute("aria-current", "page");
     current = index;
     sheet.href = open.href = chapter.href;
     image.alt = "Open portfolio PDF · " + select.options[index].text;
-    pageTurn?.cancel();
-    image.onload = () => {
-      if (!motion.matches) return;
-      pageTurn = image.animate(
-        [
-          { opacity: 0.4, transform: `translateX(${direction * 7}%)` },
-          { opacity: 1, transform: "translateX(0)" },
-        ],
-        { duration: 340, easing: "cubic-bezier(.2,.75,.25,1)" },
-      );
-    };
     image.src = chapter.dataset.preview!;
     select.selectedIndex = index;
     pager.querySelector("span")!.textContent =
@@ -242,6 +295,7 @@ const image = (index: number) =>
     min-width: 0;
   }
   .sheet {
+    position: relative;
     display: block;
     overflow: hidden;
     width: min(100%, max(560px, 76svh));
@@ -252,6 +306,32 @@ const image = (index: number) =>
   .sheet img {
     width: 100%;
     aspect-ratio: 22 / 17;
+  }
+  .turn,
+  .turn span {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-size: 100% 100%;
+    transform-origin: top left;
+  }
+  .front {
+    background-image: var(--paper);
+  }
+  .back {
+    background-image: linear-gradient(#f9fbfff2, #eaf0f9e8), var(--paper);
+  }
+  .crease {
+    height: 200%;
+    background-image: linear-gradient(
+      90deg,
+      transparent 34%,
+      #ffffffaa 43%,
+      #29497422 48%,
+      #10274855 49.9%,
+      #10274833 50%,
+      transparent 62%
+    );
   }
   .pager {
     font-size: 15px;
