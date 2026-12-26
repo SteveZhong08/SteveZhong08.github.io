@@ -64,21 +64,38 @@ export function pageFold(turn: HTMLElement) {
     draw();
   }
 
-  function settle(complete: boolean, duration: number) {
+  function animate(target: number, duration: number) {
+    cancelAnimationFrame(frame);
     const from = progress;
-    const target = complete ? 1 : 0;
     const started = performance.now();
     function tick(now: number) {
-      const t = Math.max(0, (now - started) / duration);
-      if (t >= 1) return clear();
+      const t = Math.min(1, Math.max(0, (now - started) / duration));
+      if (t === 1 && (target === 0 || target === 1)) return clear();
       // Ease in from rest for automatic turns, or ease out from a live drag.
       const ease = from === 0 ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 3;
       progress = from + (target - from) * ease;
       draw();
-      frame = requestAnimationFrame(tick);
+      if (t < 1) frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
   }
 
-  return { start, drag, settle, clear };
+  function settle(complete: boolean, duration: number) {
+    animate(complete ? 1 : 0, duration);
+  }
+
+  function peek() {
+    slope = 0.8;
+    animate(0.052, 290);
+  }
+
+  // Recover the tip's position even if the user grabs it mid-peel.
+  function grab(width: number) {
+    cancelAnimationFrame(frame);
+    const depth = progress * width * (1 + slope / aspect);
+    const pull = (2 * depth) / (1 + slope * slope);
+    return { pull, lift: pull * slope };
+  }
+
+  return { start, drag, settle, peek, grab, clear };
 }

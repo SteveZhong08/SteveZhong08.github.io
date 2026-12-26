@@ -116,6 +116,7 @@ const image = (index: number) =>
   const fold = pageFold(turn);
   const preview = (index: number) => chapters[index].dataset.preview!;
   const corners = sheet.querySelectorAll<HTMLElement>("[data-corner]");
+  let peeling: HTMLElement | undefined;
   let drag:
     | {
         pointer: number;
@@ -123,6 +124,7 @@ const image = (index: number) =>
         upper: boolean;
         x: number;
         y: number;
+        tip: { pull: number; lift: number };
         moved: boolean;
         bounds: DOMRect;
       }
@@ -132,6 +134,7 @@ const image = (index: number) =>
     if (drag && sheet.hasPointerCapture(drag.pointer))
       sheet.releasePointerCapture(drag.pointer);
     drag = undefined;
+    peeling = undefined;
     sheet.classList.remove("dragging");
     fold.clear();
   }
@@ -190,6 +193,34 @@ const image = (index: number) =>
   next.onclick = () => show(current + 1);
   select.onchange = () => show(select.selectedIndex);
 
+  function startFold(corner: HTMLElement) {
+    const step = Number(corner.dataset.corner);
+    const upper = corner.classList.contains("top");
+    if (motion.matches && (corner !== peeling || turn.hidden))
+      fold.start(preview(current), preview(current + step), step, upper);
+    return { step, upper };
+  }
+
+  corners.forEach((corner) => {
+    corner.onpointerenter = (event) => {
+      if (
+        !motion.matches ||
+        event.pointerType === "touch" ||
+        event.buttons ||
+        drag ||
+        displayed !== current ||
+        (!turn.hidden && !peeling)
+      )
+        return;
+      startFold(corner);
+      peeling = corner;
+      fold.peek();
+    };
+    corner.onpointerleave = () => {
+      if (corner === peeling && !turn.hidden) fold.settle(false, 220);
+    };
+  });
+
   // Capture only corners. The middle remains a link and supports normal scrolling.
   let cornerClick = false;
   sheet.onpointerdown = (event) => {
@@ -201,8 +232,9 @@ const image = (index: number) =>
     if (!corner || event.ctrlKey || event.metaKey) return;
     cornerClick = true;
     event.preventDefault();
-    const step = Number(corner.dataset.corner);
-    const upper = corner.classList.contains("top");
+    const { step, upper } = startFold(corner);
+    peeling = undefined;
+    const bounds = sheet.getBoundingClientRect();
     sheet.setPointerCapture(event.pointerId);
     sheet.classList.add("dragging");
     drag = {
@@ -212,35 +244,37 @@ const image = (index: number) =>
       x: event.clientX,
       y: event.clientY,
       moved: false,
-      bounds: sheet.getBoundingClientRect(),
+      bounds,
+      tip: fold.grab(bounds.width),
     };
-    if (motion.matches)
-      fold.start(preview(current), preview(current + step), step, upper);
   };
   sheet.onpointermove = (event) => {
     if (!drag || drag.pointer !== event.pointerId) return;
-    const { bounds, step, upper } = drag;
-    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 5)
-      drag.moved = true;
+    const { bounds, step, upper, tip } = drag;
+    const travel = Math.hypot(event.clientX - drag.x, event.clientY - drag.y);
+    if (travel > 5) drag.moved = true;
     if (!drag.moved || !motion.matches) return;
     const pull =
       step === 1 ? bounds.right - event.clientX : event.clientX - bounds.left;
     const lift = upper
       ? event.clientY - bounds.top
       : bounds.bottom - event.clientY;
-    fold.drag(pull, lift, bounds.width);
+    // Ease from the lifted tip to the pointer anywhere in the grab area.
+    const follow = Math.min(1, travel / (bounds.width * 0.2));
+    fold.drag(
+      tip.pull + (pull - tip.pull) * follow,
+      tip.lift + (lift - tip.lift) * follow,
+      bounds.width,
+    );
   };
   sheet.onpointerup = (event) => {
     if (!drag || drag.pointer !== event.pointerId) return;
     const { step, x, moved, bounds } = drag;
     drag = undefined;
     sheet.classList.remove("dragging");
-    const commit = (x - event.clientX) * step > bounds.width * 0.3;
-    if (!moved) show(current + step);
-    else {
-      if (motion.matches) fold.settle(commit, commit ? 640 : 320);
-      if (commit) show(current + step, true);
-    }
+    const commit = !moved || (x - event.clientX) * step > bounds.width * 0.3;
+    if (motion.matches) fold.settle(commit, !moved ? 1050 : commit ? 640 : 320);
+    if (commit) show(current + step, true);
   };
   sheet.onlostpointercapture = (event) => {
     if (drag?.pointer === event.pointerId) cancelDrag();
@@ -369,7 +403,7 @@ const image = (index: number) =>
   .sheet {
     position: relative;
     display: block;
-    overflow: hidden;
+    overflow: visible;
     width: min(100%, max(560px, 76svh));
     box-shadow: 0 6px 24px color-mix(in srgb, var(--navy) 15%, transparent);
     background: white;
@@ -380,7 +414,7 @@ const image = (index: number) =>
   [data-corner] {
     position: absolute;
     right: 0;
-    width: clamp(48px, 13%, 88px);
+    width: clamp(64px, 18%, 120px);
     aspect-ratio: 1;
     cursor: grab;
     touch-action: none;
@@ -398,6 +432,12 @@ const image = (index: number) =>
     top: 0;
     transform: scaleY(-1);
   }
+  /* Catch near misses just beyond the paper without moving the folded tip. */
+  [data-corner]::before {
+    content: "";
+    position: absolute;
+    inset: 0 -12px -12px 0;
+  }
   [data-corner]::after {
     content: "";
     position: absolute;
@@ -413,15 +453,6 @@ const image = (index: number) =>
       var(--soft) 56%
     );
     box-shadow: -2px -2px 5px #13447f24;
-    transform-origin: bottom right;
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    [data-corner]::after {
-      transition: scale 0.2s ease;
-    }
-    [data-corner]:hover::after {
-      scale: 1.65;
-    }
   }
   .sheet.dragging {
     cursor: grabbing;
@@ -441,6 +472,9 @@ const image = (index: number) =>
     pointer-events: none;
     background-size: 100% 100%;
     transform-origin: top left;
+  }
+  .turn {
+    overflow: hidden;
   }
   .front {
     background-image: var(--paper);
