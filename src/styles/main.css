@@ -983,9 +983,6 @@ section {
 .project[data-project="pearl-lotus"] .project-cover img:first-child {
   scale: 1.28;
 }
-.featured .project[data-project="timed"] .model-badge {
-  inset: 9px auto auto 9px;
-}
 .project[data-project="timed"] .project-cover img:first-child,
 .related a[data-project="timed"] img {
   object-fit: contain;
