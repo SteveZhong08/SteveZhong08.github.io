@@ -74,17 +74,20 @@ def action(x, y, title, target, size=11):
     link(x, y-size-2, w, size+9, target)
 
 
-def photo(name, x, y, w, h, area=None, fill=False):
+def photo(name, x, y, w, h, area=None, fill=False, jpeg=False):
     """Place an original asset, clipping the page viewport for detail views."""
     source = str(PUBLIC / "images" / name)
-    if name.endswith(".svg"):
-        # Render the same diagrams as the website at print resolution.
-        png = subprocess.check_output([
-            "node", "-e",
-            "require('sharp')(process.argv[1], {density: 216}).png().pipe(process.stdout)",
-            source,
-        ], cwd=ROOT)
-        img = ImageReader(BytesIO(png))
+    if jpeg or name.endswith(".svg"):
+        # ReportLab otherwise embeds decoded PNG/WebP photos as large RGB streams.
+        # Keep full resolution and color detail for photos, and lossless diagrams.
+        encode = (
+            "require('sharp')(process.argv[1]).jpeg({quality: 97, chromaSubsampling: '4:4:4'})"
+            if jpeg else "require('sharp')(process.argv[1], {density: 216}).png()"
+        )
+        data = subprocess.check_output(
+            ["node", "-e", encode + ".pipe(process.stdout)", source], cwd=ROOT
+        )
+        img = ImageReader(BytesIO(data))
     else:
         img = ImageReader(source)
     iw, ih = img.getSize()
@@ -240,7 +243,7 @@ def lamp():
     block(214, "Design constraints", "I wanted a dorm light that reflected my Chinese heritage. Zhou Dunyi’s essay On Loving the Lotus inspired the flat lily pad base and eight petals.")
     block(302, "Printing the petals", "I moved each petal’s mounting point in SOLIDWORKS to fit the print bed without losing the curve. I printed each part separately in PLA.")
     block(391, "Access to the LED", "I split the dragon pearl into two thin shells and chamfered the edges to guide the press fit. The LED stays accessible without moving the petals.")
-    photo("lotus/prototype.png", 361, 199, 186, 144, fill=True)
+    photo("lotus/prototype.png", 361, 199, 186, 144, fill=True, jpeg=True)
     photo("lotus/cad.png", 556, 199, 200, 144, (76, 0, 803, 601))
     caption(361, 357, "Assembled PLA prototype")
     caption(598, 357, "LED seat inside the pearl")
@@ -261,7 +264,7 @@ def timed():
     facts("timed")
     block(214, "Mechanical packaging", "I designed seven parts for two printed modules. Magnets hold them above a shared base that houses the ESP32, breadboard and wiring.")
     block(302, "Fit and testing", "I adjusted disk clearance to prevent jams. I tested capsule sizes 000, 0E, 2 and 5, plus round and parallelogram-shaped tablets.")
-    photo("timed/prototype.webp", 352, 201, 208, 154, fill=True)
+    photo("timed/prototype.webp", 352, 201, 208, 154, fill=True, jpeg=True)
     photo("timed/section.png", 574, 201, 182, 154, (440, 53, 602, 829))
     caption(352, 371, "Prototype and collection tray")
     caption(590, 371, "Hoppers and dispensing disks")
