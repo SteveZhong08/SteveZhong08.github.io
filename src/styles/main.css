@@ -1002,17 +1002,17 @@ section {
 .featured .project-cover {
   aspect-ratio: 1.45;
 }
-.featured .project-cover .hover-cover {
+.project-cover .hover-cover {
   position: absolute;
   inset: 0;
   opacity: 0;
   transition: opacity 0.25s ease, transform 0.32s ease;
 }
-.featured .project:focus-visible .hover-cover {
+.project:focus-visible .hover-cover {
   opacity: 1;
 }
 @media (hover: hover) {
-  .featured .project:hover .hover-cover {
+  .project:hover .hover-cover {
     opacity: 1;
   }
 }
