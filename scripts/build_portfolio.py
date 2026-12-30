@@ -413,10 +413,10 @@ chapters = [
     ("Robot launcher prototypes", launcher),
     ("Lotus Pearl wall lamp", lamp),
     ("TiMED pill dispenser", timed),
-    ("Cage climbing claw", climber),
     ("Polycord handoff", handoff),
-    ("Pump flow meshing", pump),
     ("Pleural fluid culture prediction", research),
+    ("Cage climbing claw", climber),
+    ("Pump flow meshing", pump),
     ("CT scan classification", ct_scans),
     ("Experience and leadership", experience),
 ]

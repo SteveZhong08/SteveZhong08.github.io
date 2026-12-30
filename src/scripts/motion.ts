@@ -152,13 +152,14 @@ if (motion.matches && "IntersectionObserver" in window) {
 }
 
 for (const card of document.querySelectorAll<HTMLElement>(".project")) {
+  const tilt = card.closest(".featured") ? 1.4 : 1;
   card.onpointermove = (event) => {
     if (!motion.matches || event.pointerType !== "mouse") return;
     const box = card.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width - 0.5;
     const y = (event.clientY - box.top) / box.height - 0.5;
-    card.style.setProperty("--tilt-x", -y * 7 + "deg");
-    card.style.setProperty("--tilt-y", x * 8 + "deg");
+    card.style.setProperty("--tilt-x", -y * 7 * tilt + "deg");
+    card.style.setProperty("--tilt-y", x * 8 * tilt + "deg");
   };
   card.onpointerleave = () => {
     card.style.removeProperty("--tilt-x");
