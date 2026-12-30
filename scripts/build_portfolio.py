@@ -113,10 +113,6 @@ def qr(target):
     link(707, 551, 53, 53, target)
 
 
-def project(key):
-    return f"projects/{key}.html"
-
-
 def start(title, context="", role="", section=""):
     n = c.getPageNumber()
     c.bookmarkPage(f"page{n}")
@@ -139,6 +135,15 @@ def footer(target, title, skills):
     action(561, 580, "stevezhong08.github.io", "", 10)
     qr(target)
     c.showPage()
+
+
+# Record project pages in print order, excluding the cover and experience.
+project_ids = []
+
+
+def project_footer(key, title, skills):
+    project_ids.append(key)
+    footer(f"projects/{key}.html", title, skills)
 
 
 def facts(key, y=122):
@@ -217,7 +222,7 @@ def rescue():
     caption(405, 459, "Team assembly")
     caption(603, 459, "Exploded drive")
     result("Design review", "I revised both leg adapters after finding interference in CAD. I still need to check clearance through a full track cycle.")
-    footer(project("rescue-robot"), "Explore the 3D track, animation and drawings", "SOLIDWORKS   /   Sprocket drives   /   Assembly modeling   /   Clearance checks   /   GD&T")
+    project_footer("rescue-robot", "Explore the 3D track, animation and drawings", "SOLIDWORKS   /   Sprocket drives   /   Assembly modeling   /   Clearance checks   /   GD&T")
 
 
 def launcher():
@@ -233,7 +238,7 @@ def launcher():
     caption(549, 450, "Wake County  ·  Photo by Evan Garcia")
     link(549, 436, 207, 22, "https://www.instagram.com/p/DWK9KBPgEym/?img_index=3")
     result("Prototype comparison", "The hood let us tune the trajectory of each shot. The wider launcher fired several balls in a single cycle.")
-    footer(project("launcher"), "View the launcher in 3D and see match photos", "Onshape   /   Prototyping   /   Mechanism design   /   Performance testing")
+    project_footer("launcher", "View the launcher in 3D and see match photos", "Onshape   /   Prototyping   /   Mechanism design   /   Performance testing")
 
 
 def lamp():
@@ -255,7 +260,7 @@ def lamp():
     text(549, 456, "Top face, 0.0197 in to datum A", 10.5)
     result("Prototype evaluation", "All 12 pieces fit together. On the next build, I’d test the joint and light transmission on a small print first.")
     action(322, 571, "Design report (PDF)", "Lotus-Pearl-Wall-Lamp-Design-Report.pdf")
-    footer(project("pearl-lotus"), "See the sketches, drawings and 3D model", "SOLIDWORKS   /   GD&T   /   Fits and tolerances   /   FDM printing")
+    project_footer("pearl-lotus", "See the sketches, drawings and 3D model", "SOLIDWORKS   /   GD&T   /   Fits and tolerances   /   FDM printing")
 
 
 def timed():
@@ -281,7 +286,7 @@ def timed():
         if i < 3:
             text(x+155, 425, "→", 20, BLUE, "bold")
     result("Demo results", "Both modules dispensed successfully in every demo. Six of the ten planned capsule sizes still need testing.")
-    footer(project("timed"), "Explore the 3D dispenser and build photos", "SOLIDWORKS   /   Assembly modeling   /   FDM printing   /   Testing")
+    project_footer("timed", "Explore the 3D dispenser and build photos", "SOLIDWORKS   /   Assembly modeling   /   FDM printing   /   Testing")
 
 
 def climber():
@@ -294,7 +299,7 @@ def climber():
     photo("claw-moment.svg", 359, 199, 395, 235)
     caption(376, 453, "Concept diagram  /  The moment arm is perpendicular to the force.")
     result("Match strategy", "The claw locked on contact. I weighed the points for climbing against what we could score in the remaining match time.")
-    footer(project("climber"), "Read the climbing claw design notes", "Onshape   /   Statics   /   Moment calculations   /   Mechanism design")
+    project_footer("climber", "Read the climbing claw design notes", "Onshape   /   Statics   /   Moment calculations   /   Mechanism design")
 
 
 def handoff():
@@ -310,7 +315,7 @@ def handoff():
     link(353, 435, 220, 22, "https://www.instagram.com/p/C4qRHuIrUQd/?img_index=1")
     caption(615, 450, "Serializer side plate")
     result("On the field", "The polycord ran through competition without breaking. The linked 3D model shows one of the serializer’s side plates.")
-    footer(project("handoff"), "View the serializer side plate in 3D", "Material selection   /   Design comparison   /   Prototyping   /   Testing")
+    project_footer("handoff", "View the serializer side plate in 3D", "Material selection   /   Design comparison   /   Prototyping   /   Testing")
 
 
 def pump():
@@ -323,7 +328,7 @@ def pump():
     photo("mesh-concept.svg", 359, 199, 395, 235)
     caption(384, 453, "Concept diagram  /  Mesh cells along a curved flow passage")
     result("Next check", "Before running a simulation, I’d check how closely cells follow the walls and where the mesh needs more detail.")
-    footer(project("pump-flow"), "Explore the pump meshing project", "STAR-CCM+   /   Geometry preparation   /   Meshing   /   Computational fluid dynamics")
+    project_footer("pump-flow", "Explore the pump meshing project", "STAR-CCM+   /   Geometry preparation   /   Meshing   /   Computational fluid dynamics")
 
 
 def ct_scans():
@@ -336,7 +341,7 @@ def ct_scans():
     photo("ct-workflow.svg", 359, 199, 395, 235)
     caption(390, 453, "Workflow  /  Comparing classifiers on the same task")
     result("How this shaped my later research", "At the Akulian Lab I extended the comparison by changing the inputs to each model and measuring the effect.")
-    footer(project("ct-scans"), "Read the classification project notes", "Python   /   Image classification   /   Model evaluation   /   Technical writing")
+    project_footer("ct-scans", "Read the classification project notes", "Python   /   Image classification   /   Model evaluation   /   Technical writing")
 
 
 def research():
@@ -359,7 +364,7 @@ def research():
     paragraph(378, 379, "I retrained each classifier on all three subsets. I used bootstrap resampling to estimate 95% confidence intervals for ROC AUC, accuracy, precision, recall and F1 score.", 370, 4)
     result("Fewer predictors affected the models differently", "With all predictors, mean ROC AUC was 0.70. It fell 2.9% on average with fewer predictors, while KNN improved 6.3%.")
     action(322, 571, "Research abstract (PDF)", "Akulian-Lab-Abstract.pdf")
-    footer(project("model-comparison"), "Explore the five-model comparison", "Feature selection   /   Missing data imputation   /   Bootstrap resampling   /   Model evaluation")
+    project_footer("model-comparison", "Explore the five-model comparison", "Feature selection   /   Missing data imputation   /   Bootstrap resampling   /   Model evaluation")
 
 
 def experience():
@@ -447,6 +452,7 @@ with TemporaryDirectory(dir=ROOT) as folder:
         (previews / f"page-{number}.jpg").write_bytes(preview.read_bytes())
 
 (ROOT / "src/data/portfolioPages.json").write_text(
-    json.dumps({"bytes": len(document), "pages": pages}, indent=2, ensure_ascii=False) + "\n",
+    json.dumps({"bytes": len(document), "pages": pages, "projectIds": project_ids},
+               indent=2, ensure_ascii=False) + "\n",
     encoding="utf-8",
 )

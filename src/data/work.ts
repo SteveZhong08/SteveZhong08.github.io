@@ -1,5 +1,6 @@
 import { skillByName, skills } from "./skills";
 import { roles, interests } from "./profile";
+import { projectIds } from "./portfolioPages.json";
 
 export type Project = {
   id: string;
@@ -42,11 +43,14 @@ const entries = import.meta.glob<{
   frontmatter: Project;
   Content: import("astro").MarkdownInstance<Project>["Content"];
 }>("../projects/*.md", { eager: true });
+// Projects outside the PDF follow the printed chapters in their usual order.
+const printOrder = new Map(projectIds.map((id, index) => [id, index]));
 export const projects = Object.values(entries)
   .filter(({ frontmatter }) => !frontmatter.draft)
   .map(({ frontmatter, Content }) => ({ ...frontmatter, Content }))
   .sort(
     (a, b) =>
+      (printOrder.get(a.id) ?? Infinity) - (printOrder.get(b.id) ?? Infinity) ||
       Number(!!b.featured) - Number(!!a.featured) ||
       (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity) ||
       b.date.localeCompare(a.date),

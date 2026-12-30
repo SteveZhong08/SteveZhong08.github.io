@@ -12,5 +12,16 @@
     "Pump flow meshing",
     "CT scan classification",
     "Experience and leadership"
+  ],
+  "projectIds": [
+    "rescue-robot",
+    "launcher",
+    "pearl-lotus",
+    "timed",
+    "handoff",
+    "model-comparison",
+    "climber",
+    "pump-flow",
+    "ct-scans"
   ]
 }
