@@ -12,7 +12,7 @@ export const profile = {
   degree: "B.S. in Mechanical Engineering",
   gpa: "4.00",
   start: "2026-08",
-  graduation: "2029-05",
+  graduation: "2028-12",
   focus: [
     ["tools", "Mechanical Design", "From CAD to printed assemblies", "design"],
     [
@@ -154,12 +154,15 @@ export const roles = [
     end: "2026-05",
     logo: "images/experience/frc5160.png",
     summary:
-      "I joined Team 5160 as a sophomore and worked on the handoff between the intake and scoring mechanism. I went on to lead a mechanical subteam and then the entire mechanical team.",
+      "I joined Team 5160 as a sophomore, designing the handoff between the intake and scoring mechanisms. I later led a subteam, then the full mechanical team of about 10 students.",
     details: [
+      "Assigned design and fabrication tasks around each student’s availability and kept the team on schedule for manufacturing deadlines.",
+      "Led design reviews and voted with the team on which designs to approve for fabrication.",
+      "Worked with the electrical and programming teams to place motors and leave room for electronics and wiring.",
+      "Mentored newer members in CAD, fabrication and prototyping.",
       "Compared the exit velocity and throughput of two launcher prototypes.",
       "Designed a passive claw to catch a swinging cage and compared the points from climbing with the points we could earn by continuing to score.",
       "Evaluated transfer materials for cost and durability. The polycord handoff ran through competition without breaking.",
-      "Mentored newer team members in CAD, fabrication and prototyping.",
     ],
     skills: [
       "Onshape",

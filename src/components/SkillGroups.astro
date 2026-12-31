@@ -10,9 +10,8 @@ const sorted = skills
 const groups = levelLabels
   .map((label, level) => ({
     label,
-    level,
     names: sorted
-      .filter((s) => Math.floor(s.level) === level)
+      .filter((s) => Math.round(s.level) === level)
       .map((s) => s.name),
   }))
   .reverse();
@@ -31,8 +30,7 @@ const groups = levelLabels
     <Chips names={sorted.slice(0, 12).map((s) => s.name)} levels={rated} />
   </div>
   <div id="skill-levels" hidden>
-    {groups.map(({ label, level, names }) => {
-      const title = level ? `Lv ${level} · ${label}` : label;
+    {groups.map(({ label: title, names }) => {
       return names.length ? (
         <details>
           <summary>
@@ -40,7 +38,7 @@ const groups = levelLabels
             <b>{names.length}</b>
             <i class="bi bi-chevron-down" aria-hidden="true"></i>
           </summary>
-          <Chips names={names} levels />
+          <Chips names={names} />
         </details>
       ) : (
         <div class="empty">

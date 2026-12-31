@@ -1,5 +1,5 @@
 {
-  "bytes": 2992501,
+  "bytes": 2992541,
   "pages": [
     "Cover and contents",
     "Search and rescue robot",
@@ -23,5 +23,10 @@
     "climber",
     "pump-flow",
     "ct-scans"
-  ]
+  ],
+  "application": {
+    "file": "Steve-Zhong-Application-Portfolio.pdf",
+    "pages": 7,
+    "bytes": 1719738
+  }
 }

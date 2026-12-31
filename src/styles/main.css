@@ -314,6 +314,13 @@ section {
   font-weight: 500;
   color: var(--muted);
 }
+.hero-title .availability {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 10px;
+  text-wrap: balance;
+}
 .bio p {
   margin-bottom: 12px;
 }
@@ -863,8 +870,8 @@ section {
   width: 14px;
 }
 .chips small {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--muted);
 }
 .action {
@@ -1041,6 +1048,12 @@ section {
 .featured .description small {
   display: block;
   min-height: 1.5em;
+}
+.featured .project-highlight {
+  margin-top: 7px;
+  font: 600 13px/1.45 var(--copy);
+  color: var(--accent);
+  text-wrap: balance;
 }
 .featured .description .quick-look {
   display: grid;

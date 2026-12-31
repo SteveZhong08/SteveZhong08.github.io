@@ -1,5 +1,5 @@
 ---
-import { pages, bytes } from "../data/portfolioPages.json";
+import { pages, bytes, application } from "../data/portfolioPages.json";
 import { base } from "../data/work";
 
 const file = "Steve-Zhong-Portfolio.pdf";
@@ -15,7 +15,7 @@ const image = (index: number) =>
     <div class="contents">
       <div class="file-info">
         <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-        PDF · {pages.length} pages · {size} MB
+        Full PDF · {pages.length} pages · {size} MB
       </div>
       <div class="chapters" role="group" aria-label="Portfolio contents">
         {pages.map((title, i) => (
@@ -34,10 +34,17 @@ const image = (index: number) =>
         <a class="action open-file" href={pdf} target="_blank" rel="noopener">
           Open PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
         </a>
-        <a class="action outline" href={pdf} download>
+        <a class="action outline" href={pdf} download aria-label="Download full portfolio PDF">
           <i class="bi bi-download" aria-hidden="true"></i> Download
         </a>
       </div>
+      <a class="application-download" href={base + application.file} download>
+        <i class="bi bi-download" aria-hidden="true"></i>
+        <span>
+          Download application portfolio
+          <small>PDF · {application.pages} pages · {(application.bytes / 1_000_000).toFixed(1)} MB</small>
+        </span>
+      </a>
     </div>
     <div class="viewer">
       <div
@@ -371,7 +378,7 @@ const image = (index: number) =>
   }
   .contents {
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr auto auto;
     gap: 18px;
     padding: 26px 20px;
   }
@@ -424,6 +431,27 @@ const image = (index: number) =>
   }
   .file-actions {
     justify-content: center;
+  }
+  .application-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 12px;
+    padding: 10px;
+    background: var(--soft);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .application-download:hover {
+    background: var(--active);
+  }
+  .application-download small {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
   }
   .file-actions .action {
     font-size: 15px;

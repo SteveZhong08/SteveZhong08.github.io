@@ -1,5 +1,6 @@
 ---
 import { skillByName } from "../data/skills";
+import { levelLabel } from "../data/skillDisplay";
 import { graphURL } from "../data/work";
 interface Props {
   names: string[];
@@ -15,7 +16,7 @@ const { names, levels = false } = Astro.props;
       <a data-graph href={graphURL("skill", name)}>
         <i class="dot" style={{ background: skill.color }}></i>
         {name}
-        {levels && !!skill.level && <small>{skill.level}</small>}
+        {levels && !!skill.level && <small>{levelLabel(skill.level)}</small>}
       </a>
     );
   })}

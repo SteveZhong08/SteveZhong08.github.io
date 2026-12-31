@@ -27,9 +27,7 @@ rl_config.useA85 = 0
 for key, face in [("reg", "segoeui"), ("bold", "segoeuib")]:
     pdfmetrics.registerFont(TTFont(key, f"C:/Windows/Fonts/{face}.ttf"))
 pdf = PUBLIC / "Steve-Zhong-Portfolio.pdf"
-c = Canvas(str(pdf), pagesize=(W, H), pageCompression=1, invariant=1)
-c.setTitle("Steve Zhong | Mechanical Engineering Portfolio")
-c.setAuthor("Steve Zhong")
+application_pdf = PUBLIC / "Steve-Zhong-Application-Portfolio.pdf"
 
 
 # Coordinates throughout are measured from the top left of a landscape letter page.
@@ -77,7 +75,12 @@ def action(x, y, title, target, size=11):
 def photo(name, x, y, w, h, area=None, fill=False, jpeg=False):
     """Place an original asset, clipping the page viewport for detail views."""
     source = str(PUBLIC / "images" / name)
-    if jpeg or name.endswith(".svg"):
+    if compact and (jpeg or name.endswith(".jpg")) and not area:
+        # Limit full-frame photos to about 240 dpi for uploads. Keep line art lossless.
+        encode = ("require('sharp')(process.argv[1]).resize({width:740,withoutEnlargement:true})"
+                  ".jpeg({quality:88}).pipe(process.stdout)")
+        img = ImageReader(BytesIO(subprocess.check_output(["node", "-e", encode, source], cwd=ROOT)))
+    elif jpeg or name.endswith(".svg"):
         # ReportLab otherwise embeds decoded PNG/WebP photos as large RGB streams.
         # Keep full resolution and color detail for photos, and lossless diagrams.
         encode = (
@@ -171,25 +174,31 @@ def caption(x, y, title):
     text(x, y, title, 9.5, MUTED)
 
 
-def cover():
+def cover(summaries=None):
     start("Steve Zhong | Contents")
     label(36, 42, "Mechanical engineering portfolio", 12)
     text(33, 111, "Steve Zhong", 54, NAVY, "bold")
     text(36, 144, "Georgia Tech", 19, BLUE, "bold")
-    text(36, 167, "B.S. in Mechanical Engineering  ·  Expected May 2029", 13)
+    text(36, 167, "B.S. in Mechanical Engineering  ·  Expected Dec 2028", 13)
     text(36, 190, "4.00 GPA    /    Certified SOLIDWORKS Associate", 12, MUTED)
-    paragraph(36, 228, "I design and build mechanisms. For FIRST Robotics, I built a launcher that fired several balls at once. At HackGT, I had to release just one capsule at a time without jamming the dispenser.", 305, 5, 14, 20)
+    if summaries:
+        label(36, 226, "Summer 2027 internships")
+        paragraph(36, 250, "I’m seeking a mechanical design role in robotics or aerospace. I led about 10 students on a robotics team and built two dispensing modules in 36 hours at HackGT.", 305, 5, 14, 20)
+    else:
+        paragraph(36, 228, "I design and build mechanisms. For FIRST Robotics, I built a launcher that fired several balls at once. At HackGT, I had to release just one capsule at a time without jamming the dispenser.", 305, 5, 14, 20)
     photo("rescue-robot/exploded.png", 365, 29, 395, 288)
     caption(422, 317, "Rescue robot track  /  Drive, side plates and camera mount")
     box(36, 343, 720, 2, BLUE)
-    label(36, 373, "Contents")
+    label(36, 373, "Selected work" if summaries else "Contents")
     rows = len(pages) // 2
     for i, title in enumerate(pages[1:]):
         page = i + 2
-        x, y = 36 + (i//rows)*369, 400 + (i%rows)*29
+        x, y = 36 + (i//rows)*369, 400 + (i%rows)*(50 if summaries else 29)
         text(x, y, f"{page:02d}", 12, BLUE, "bold")
         text(x+34, y, title, 13, NAVY, "bold")
-        link(x, y-16, 340, 25, page)
+        if summaries:
+            text(x+34, y+17, summaries[title], 11, MUTED)
+        link(x, y-16, 340, 40 if summaries else 25, page)
     box(36, 540, 720, 1, RULE)
     action(36, 578, EMAIL, "mailto:"+EMAIL, 12)
     action(240, 578, "LinkedIn", "https://www.linkedin.com/in/steve-zhong-gt/", 12)
@@ -402,8 +411,8 @@ def experience():
     box(36, 362, 720, 1, RULE)
     for i, (heading, note) in enumerate([
         ("Rocketry", "I helped assemble the engine model in CAD and reviewed the team’s flow and hot-fire test procedures."),
-        ("Research", "At the Carter Lab I used Python to compare sequences with their reversals and PyMOL to examine molecular structures."),
-        ("Teaching", "I taught Python through small coding projects and used games to help math students practice mental arithmetic and check their answers."),
+        ("Mechanical leadership", "I led about 10 students, assigned work around their availability and tracked manufacturing deadlines. I mentored new members and led design reviews."),
+        ("Design decisions", "I worked with the electrical and programming teams to place motors and reserve space for wiring and electronics. We voted on final designs."),
     ]):
         x = 36 + i*247
         label(x, 392, heading)
@@ -425,13 +434,36 @@ chapters = [
     ("CT scan classification", ct_scans),
     ("Experience and leadership", experience),
 ]
-pages = [title for title, _ in chapters]
-for number, (title, render) in enumerate(chapters, 1):
-    render()
-    if c.getPageNumber() != number + 1:
-        raise ValueError(f"{title} must occupy exactly one page")
+def build(selected, summaries=None):
+    global c, pages, compact
+    compact = bool(summaries)
+    c = Canvas(BytesIO(), pagesize=(W, H), pageCompression=1, invariant=1)
+    c.setTitle("Steve Zhong | " + ("Selected Mechanical Projects" if summaries else "Mechanical Engineering Portfolio"))
+    c.setAuthor("Steve Zhong")
+    project_ids.clear()
+    pages = [title for title, _ in selected]
+    for number, (title, render) in enumerate(selected, 1):
+        if render is cover:
+            cover(summaries)
+        else:
+            render()
+        if c.getPageNumber() != number + 1:
+            raise ValueError(f"{title} must occupy exactly one page")
+    return c.getpdfdata(), pages, project_ids.copy()
 
-document = c.getpdfdata()
+
+summaries = {
+    "Search and rescue robot": "124 links per track and eight engineering drawings",
+    "Robot launcher prototypes": "Adjustable launch angle vs. multiple balls per shot",
+    "Lotus Pearl wall lamp": "12 printed parts, press fits and GD&T",
+    "TiMED pill dispenser": "Three iterations of a rotating dispensing disk",
+    "Polycord handoff": "Material selection for a competition robot",
+    "Experience and leadership": "Robotics, rocketry, research and teaching",
+}
+selection = [(title, render) for title, render in chapters if render is cover or title in summaries]
+application, selected_pages, _ = build(selection, summaries)
+application_pdf.write_bytes(application)
+document, pages, full_ids = build(chapters)
 previews = PUBLIC / "images/portfolio"
 previews.mkdir(exist_ok=True)
 # Poppler zero-pads names at ten pages. The website uses page-1.jpg, page-2.jpg, etc.
@@ -452,7 +484,8 @@ with TemporaryDirectory(dir=ROOT) as folder:
         (previews / f"page-{number}.jpg").write_bytes(preview.read_bytes())
 
 (ROOT / "src/data/portfolioPages.json").write_text(
-    json.dumps({"bytes": len(document), "pages": pages, "projectIds": project_ids},
+    json.dumps({"bytes": len(document), "pages": pages, "projectIds": full_ids,
+                "application": {"file": application_pdf.name, "pages": len(selected_pages), "bytes": len(application)}},
                indent=2, ensure_ascii=False) + "\n",
     encoding="utf-8",
 )

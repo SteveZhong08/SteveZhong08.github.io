@@ -1,6 +1,6 @@
 ---
 import { skills, disciplines, rated } from "../data/skills";
-import { levelSegments } from "../data/skillDisplay";
+import { levelLabel, levelOrder, levelSegments } from "../data/skillDisplay";
 import { graphURL } from "../data/work";
 const rows = disciplines.map((d) => ({
   ...d,
@@ -45,10 +45,10 @@ const { preview = false } = Astro.props;
   ))}
   {(rated || preview) && (
     <div class="key" data-rated hidden={!rated}>
-      {["Lv 4–5", "Lv 3", "Lv 2", "Lv 1", "Not rated"].map((t, i) => (
+      {levelOrder.map((level) => (
         <span>
-          <i style={{ opacity: 1 - i * 0.2 }}></i>
-          {t}
+          <i style={{ opacity: 0.2 + level * 0.16 }}></i>
+          {levelLabel(level)}
         </span>
       ))}
     </div>

@@ -1,4 +1,4 @@
-import { levelSegments, skillRadius } from "../data/skillDisplay";
+import { levelLabel, levelSegments, skillRadius } from "../data/skillDisplay";
 import type { Skill } from "../data/skills";
 type Work = {
   key: string;
@@ -156,7 +156,7 @@ function init(root: HTMLElement) {
         (!state.has("discipline") ||
           s.discipline === state.get("discipline")) &&
         (!state.has("level") ||
-          Math.floor(s.level) === Number(state.get("level"))) &&
+          Math.round(s.level) === Number(state.get("level"))) &&
         selectedWork.every((w) => w.skills.includes(s.name)) &&
         (!query ||
           s.name.toLowerCase().includes(query) ||
@@ -230,7 +230,7 @@ function init(root: HTMLElement) {
                 : "100%";
             if (value || !rated) bar.style.background = s.color;
             else bar.style.border = "1px dashed " + s.color;
-            add(row, "small", value || !rated ? String(value) : "N/A");
+            add(row, "small", rated ? levelLabel(value) : String(value));
           }
         } else {
           for (const branch of new Set(list.map((s) => s.branch))) {
@@ -258,7 +258,7 @@ function init(root: HTMLElement) {
         add(
           selection,
           "p",
-          selected.level ? "Level " + selected.level + " / 5" : "Unrated",
+          levelLabel(selected.level),
         );
       add(selection, "p", selected.description);
       const uses = work.filter((w) => w.skills.includes(selected.name));
@@ -340,7 +340,7 @@ function init(root: HTMLElement) {
           : label +
             " · " +
             name +
-            (skill?.level ? " · " + skill.level + "/5" : "") +
+            (skill?.level ? " · " + levelLabel(skill.level) : "") +
             " · " +
             count +
             (count === 1 ? " use" : " uses");

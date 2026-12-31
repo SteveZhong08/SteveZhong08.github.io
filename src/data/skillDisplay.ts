@@ -1,11 +1,13 @@
 export const levelLabels = [
   "Unrated",
-  "Aware",
-  "Beginner",
+  "Learning",
+  "Familiar",
+  "Intermediate",
   "Proficient",
   "Advanced",
-  "Expert",
 ];
+export const levelOrder = [5, 4, 3, 2, 1, 0];
+export const levelLabel = (level: number) => levelLabels[Math.round(level)];
 
 // Keep the local preview and the published graph on the same scale.
 export function skillRadius(
@@ -20,16 +22,13 @@ export function skillRadius(
 }
 
 export function levelSegments(levels: number[], rated: boolean, max: number) {
-  return [4, 3, 2, 1, 0].map((n) => {
-    const count = levels.filter(
-      (level) => Math.min(Math.floor(level), 4) === n,
-    ).length;
+  return levelOrder.map((n) => {
+    const count = levels.filter((level) => Math.round(level) === n).length;
     return {
       count,
       width: (count / max) * 100 + "%",
-      opacity: rated ? 0.2 + n * 0.2 : 0.75,
-      title:
-        count + " " + (n ? "at level " + n + (n === 4 ? "–5" : "") : "unrated"),
+      opacity: rated ? 0.2 + n * 0.16 : 0.75,
+      title: count + " · " + levelLabel(n),
     };
   });
 }

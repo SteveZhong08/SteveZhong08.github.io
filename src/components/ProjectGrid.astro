@@ -7,6 +7,12 @@ interface Props {
   featuredOnly?: boolean;
 }
 const { items, featuredOnly = false } = Astro.props;
+const highlights: Record<string, string> = {
+  "rescue-robot": "124 links per track · 8 drawings",
+  launcher: "2 prototypes · Competition robot",
+  "pearl-lotus": "12 printed parts · GD&T",
+  timed: "36 hours · 3 design iterations",
+};
 ---
 
 <div class:list={["projects", { featured: featuredOnly }]}>
@@ -40,6 +46,9 @@ const { items, featuredOnly = false } = Astro.props;
           {p.period ?? p.date.slice(0, 4)} · {p.context}
         </small>
         <h3>{p.title}</h3>
+        {featuredOnly && highlights[p.id] && (
+          <span class="project-highlight">{highlights[p.id]}</span>
+        )}
         {featuredOnly ? (
           <div class="quick-look">
             <div>

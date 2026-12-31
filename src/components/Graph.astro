@@ -2,6 +2,7 @@
 import { roles } from "../data/profile";
 import { credentials, credentialURL } from "../data/credentials";
 import { disciplines, skills, rated } from "../data/skills";
+import { levelLabel, levelOrder } from "../data/skillDisplay";
 import RatingEditor from "./RatingEditor.astro";
 import { projects, projectURL, roleURL, skillUsage } from "../data/work";
 import Radial from "./Radial.astro";
@@ -34,11 +35,11 @@ const work = [
   })),
 ];
 const meanings = [
-  ["Aware", "I know what it’s used for."],
-  ["Beginner", "I can use it with guidance."],
-  ["Proficient", "I can work independently."],
-  ["Advanced", "I’ve used it across projects and can teach it."],
-  ["Expert", "Others come to me for help."],
+  "I’m learning the basics.",
+  "I can use it with guidance.",
+  "I can complete familiar tasks independently.",
+  "I can apply it across projects and troubleshoot problems.",
+  "I can make design decisions with it and teach it to others.",
 ];
 const uses = (name: string) => skillUsage.get(name)!.total;
 const featured = [...skills]
@@ -55,7 +56,7 @@ const featured = [...skills]
         Thicker lines show use across more projects and roles.
         {(rated || preview) && (
           <span data-rated hidden={!rated}>
-            Larger circles show higher self-ratings. Hollow circles are unrated.
+            Larger circles show greater proficiency. Hollow circles are unrated.
           </span>
         )}
       </small>
@@ -111,9 +112,9 @@ const featured = [...skills]
     {(rated || preview) && (
       <div class="filters" data-rated hidden={!rated}>
         <span>Level</span>
-        {[1, 2, 3, 4, 5, 0].map((n) => (
+        {levelOrder.map((n) => (
           <button data-filter="level" value={String(n)}>
-            {n ? "Lv " + n : "Unrated"}
+            {levelLabel(n)}
           </button>
         ))}
       </div>
@@ -121,13 +122,13 @@ const featured = [...skills]
     {(rated || preview) && (
       <details class="guide" data-rated hidden={!rated}>
         <summary>
-          What the levels mean · half steps sit between two levels
+          How I assess my skills
         </summary>
         <div>
-          {meanings.map(([name, desc], i) => (
+          {meanings.map((desc, i) => (
             <div>
               <b>
-                Lv {i + 1} · {name}
+                {levelLabel(i + 1)}
               </b>
               {desc}
             </div>
